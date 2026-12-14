@@ -1,0 +1,1581 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>K-ONVERSA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#00a884; --green-dark:#008069; --accent:#25d366;
+  --bg:#ffffff; --bg2:#f0f2f5; --panel:#ffffff; --chat-bg:#efeae2; --text:#111b21; --muted:#667781; --line:#e9edef;
+  --bubble-out:#d9fdd3; --bubble-in:#ffffff; --header:#f0f2f5; --input:#f0f2f5;
+  --shadow:0 1px 3px rgba(11,20,26,.13); --hover:rgba(0,0,0,.06); --danger:#ea0038;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:#111b21; --bg2:#202c33; --panel:#111b21; --chat-bg:#0b141a; --text:#e9edef; --muted:#8696a0; --line:#222d34; --bubble-out:#005c4b; --bubble-in:#202c33; --header:#202c33; --input:#202c33; --hover:rgba(255,255,255,.08); --green-dark:#00a884; }
+}
+:root[data-theme="dark"]{ --bg:#111b21; --bg2:#202c33; --panel:#111b21; --chat-bg:#0b141a; --text:#e9edef; --muted:#8696a0; --line:#222d34; --bubble-out:#005c4b; --bubble-in:#202c33; --header:#202c33; --input:#202c33; --hover:rgba(255,255,255,.08); --green-dark:#00a884; }
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:Inter,Roboto,system-ui,sans-serif;background:#d1d7db;color:var(--text);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+@media(prefers-color-scheme:dark){body{background:#0b141a}}
+:root[data-theme="dark"] body{background:#0b141a}
+:root[data-theme="light"] body{background:#d1d7db}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit;min-height:36px;min-width:36px}
+input,textarea,select{font-family:inherit}
+svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+svg.ic.sm{width:20px;height:20px}
+svg.ic.lg{width:28px;height:28px}
+.app{max-width:1400px;margin:0 auto;height:100dvh;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+@media(min-width:900px){.app{flex-direction:row}}
+
+/* SIDEBAR */
+.sidebar{display:flex;flex-direction:column;width:100%;height:100%;background:var(--bg);border-right:1px solid var(--line)}
+@media(min-width:900px){.sidebar{width:420px;flex-shrink:0}}
+.topbar{min-height:60px;background:var(--header);display:flex;align-items:center;gap:8px;padding:6px 12px;flex-shrink:0}
+.my-avatar{width:40px;height:40px;border-radius:50%;background:#6a7175;color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;overflow:hidden;cursor:pointer;flex-shrink:0}
+.my-avatar img{width:100%;height:100%;object-fit:cover}
+.brand{flex:1;min-width:0}
+.brand h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em;color:var(--green-dark)}
+.brand p{margin:0;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#54656f;position:relative}
+@media(prefers-color-scheme:dark){.icon-btn{color:#aebac1}}
+:root[data-theme="dark"] .icon-btn{color:#aebac1}
+:root[data-theme="light"] .icon-btn{color:#54656f}
+.icon-btn:hover{background:var(--hover)}
+.search-wrap{padding:8px 12px;background:var(--bg)}
+.search-box{background:var(--bg2);border-radius:10px;display:flex;align-items:center;gap:10px;padding:0 12px;height:38px;color:var(--muted)}
+.search-box input{flex:1;border:0;outline:0;background:transparent;font-size:14px;color:var(--text);min-width:0}
+.filters{display:flex;gap:8px;padding:6px 12px 10px;overflow:auto;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;padding:6px 14px;border-radius:999px;background:var(--bg2);font-size:13.5px;font-weight:500;color:var(--muted);min-height:32px}
+.chip.active{background:#d9fdd3;color:#008069}
+@media(prefers-color-scheme:dark){.chip.active{background:#00a884;color:#111b21}}
+:root[data-theme="dark"] .chip.active{background:#00a884;color:#111b21}
+:root[data-theme="light"] .chip.active{background:#d9fdd3;color:#008069}
+.chat-list{flex:1;overflow-y:auto}
+.chat-item{display:flex;gap:12px;padding:12px 16px;cursor:pointer;align-items:flex-start}
+.chat-item:hover,.chat-item.active{background:var(--bg2)}
+.avatar{width:49px;height:49px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;color:#fff;font-weight:600;font-size:17px;overflow:hidden;position:relative}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.chat-main{flex:1;min-width:0;border-bottom:1px solid var(--line);padding-bottom:12px}
+.chat-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.chat-name{font-size:16.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-time{font-size:12px;color:var(--muted);white-space:nowrap}
+.chat-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:2px}
+.last-msg{font-size:13.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:4px}
+.ticks{font-size:12px;color:#8696a0;letter-spacing:-3px}
+.empty-list{padding:40px 28px;text-align:center;color:var(--muted)}
+.empty-list .big{width:84px;height:84px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;margin:0 auto 16px;color:var(--green)}
+.empty-list h3{color:var(--text);margin:0 0 8px;font-size:17px}
+.empty-list p{font-size:14px;line-height:1.55;margin:0 0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;background:var(--green);color:#fff;font-weight:700;font-size:15px;min-height:46px}
+.btn.full{width:100%}
+.btn.ghost{background:var(--bg2);color:var(--text)}
+.btn.danger{background:var(--danger)}
+.btn:disabled{opacity:.5;cursor:default}
+
+/* BOTTOM NAV mobile */
+.bottom-nav{display:flex;background:var(--bg);border-top:1px solid var(--line);padding:6px 4px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:900px){.bottom-nav{display:none}}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--muted);padding:6px 2px;border-radius:12px;position:relative}
+.nav-item .ni{display:grid;place-items:center;padding:4px 18px;border-radius:999px}
+.nav-item.active{color:var(--text)}
+.nav-item.active .ni{background:#d9fdd3;color:#008069}
+@media(prefers-color-scheme:dark){.nav-item.active .ni{background:#004d3b;color:#00a884}}
+:root[data-theme="dark"] .nav-item.active .ni{background:#004d3b;color:#00a884}
+:root[data-theme="light"] .nav-item.active .ni{background:#d9fdd3;color:#008069}
+
+/* MAIN */
+.main{flex:1;display:none;flex-direction:column;background:var(--chat-bg);min-width:0;height:100%}
+@media(min-width:900px){.main{display:flex}}
+.main.open{display:flex}
+@media(max-width:899px){.sidebar.hidden{display:none}.main{height:100dvh}}
+.empty-state{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;background:#f8f9fa}
+@media(prefers-color-scheme:dark){.empty-state{background:#222e35}}
+:root[data-theme="dark"] .empty-state{background:#222e35}
+:root[data-theme="light"] .empty-state{background:#f8f9fa}
+.empty-illu{width:120px;height:120px;border-radius:50%;background:#d9fdd3;color:#008069;display:grid;place-items:center;margin-bottom:22px}
+@media(prefers-color-scheme:dark){.empty-illu{background:#004d3b;color:#00a884}}
+:root[data-theme="dark"] .empty-illu{background:#004d3b;color:#00a884}
+:root[data-theme="light"] .empty-illu{background:#d9fdd3;color:#008069}
+.empty-state h2{font-size:27px;font-weight:300;margin:0 0 10px}
+.empty-state p{color:var(--muted);max-width:430px;line-height:1.6;font-size:14px;margin:0 0 8px}
+.conv-header{min-height:60px;background:var(--header);display:flex;align-items:center;gap:6px;padding:6px 10px;flex-shrink:0;z-index:3;position:relative}
+.conv-header .avatar{width:40px;height:40px;font-size:15px;cursor:pointer}
+.conv-info{flex:1;min-width:0;cursor:pointer}
+.conv-info b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.conv-info span{font-size:12.5px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.messages{flex:1;overflow-y:auto;padding:16px 6% 10px;background-image:radial-gradient(rgba(0,0,0,.045) 1px,transparent 1px);background-size:18px 18px;display:flex;flex-direction:column;gap:3px}
+.date-chip{align-self:center;background:var(--panel);color:var(--muted);font-size:12px;font-weight:600;padding:6px 12px;border-radius:8px;box-shadow:var(--shadow);margin:10px 0 12px;text-transform:uppercase}
+.msg{max-width:68%;padding:7px 9px 6px;border-radius:8px;font-size:14.5px;line-height:19px;position:relative;box-shadow:0 1px 1px rgba(0,0,0,.08);word-break:break-word;white-space:pre-wrap}
+@media(max-width:600px){.msg{max-width:86%}}
+.msg.in{align-self:flex-start;background:var(--bubble-in);border-top-left-radius:0}
+.msg.out{align-self:flex-end;background:var(--bubble-out);border-top-right-radius:0}
+.msg.deleted{font-style:italic;color:var(--muted)}
+.msg-meta{float:right;margin:10px 0 0 10px;font-size:11px;color:#667781;display:flex;gap:3px;align-items:center}
+.msg .sender{font-size:12.5px;font-weight:700;margin-bottom:2px}
+.msg img.photo{max-width:280px;width:100%;border-radius:6px;display:block;cursor:pointer}
+.msg video.photo{max-width:280px;width:100%;border-radius:6px;display:block;background:#000}
+.msg-menu-btn{position:absolute;top:2px;right:2px;width:26px;height:26px;min-width:26px;min-height:26px;border-radius:50%;background:rgba(0,0,0,.08);display:none;place-items:center;font-size:14px;color:var(--text)}
+.msg:hover .msg-menu-btn{display:grid}
+.reply-quote{background:rgba(0,0,0,.05);border-left:4px solid var(--green);border-radius:6px;padding:6px 8px;margin-bottom:6px;font-size:13px;white-space:normal}
+.reply-quote b{display:block;font-size:12.5px;color:var(--green-dark)}
+.reply-quote span{color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
+.doc-msg{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.05);border-radius:8px;padding:10px;min-width:210px}
+.doc-msg .di{width:40px;height:40px;border-radius:8px;background:#ea0038;color:#fff;display:grid;place-items:center;flex-shrink:0}
+.doc-msg b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+.doc-msg span{font-size:12px;color:var(--muted)}
+.loc-msg{display:block;text-decoration:none;color:inherit}
+.loc-pin{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.05);border-radius:8px;padding:12px;min-width:210px}
+.loc-pin .di{width:40px;height:40px;border-radius:50%;background:#ea0038;color:#fff;display:grid;place-items:center;flex-shrink:0}
+.audio-msg{display:flex;align-items:center;gap:10px;min-width:220px}
+.audio-play{width:38px;height:38px;min-width:38px;border-radius:50%;background:#8696a0;color:#fff;display:grid;place-items:center;flex-shrink:0}
+.audio-track{flex:1;height:5px;border-radius:99px;background:rgba(0,0,0,.18);position:relative;cursor:pointer}
+.audio-fill{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--green-dark);width:0%}
+.audio-dur{font-size:12px;color:var(--muted);min-width:34px;text-align:right}
+.composer{padding:8px 10px calc(8px + max(env(safe-area-inset-bottom,0px),0px));display:flex;align-items:flex-end;gap:8px;flex-shrink:0;position:relative}
+.composer-box{flex:1;background:var(--panel);border-radius:24px;display:flex;align-items:flex-end;padding:4px 6px;box-shadow:var(--shadow)}
+.composer-box textarea{flex:1;border:0;outline:0;resize:none;background:transparent;font-family:inherit;font-size:15px;max-height:110px;padding:9px 6px;color:var(--text)}
+.send-btn{width:48px;height:48px;min-width:48px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;flex-shrink:0;box-shadow:var(--shadow)}
+.reply-bar{display:none;margin:0 10px;background:var(--panel);border-radius:12px 12px 0 0;padding:9px 12px;box-shadow:var(--shadow);border-left:4px solid var(--green);align-items:center;gap:10px}
+.reply-bar.open{display:flex}
+.reply-bar .rb{flex:1;min-width:0}
+.reply-bar b{font-size:13px;color:var(--green-dark);display:block}
+.reply-bar span{font-size:13px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rec-bar{display:none;flex:1;background:var(--panel);border-radius:24px;box-shadow:var(--shadow);align-items:center;gap:10px;padding:6px 10px}
+.rec-bar.open{display:flex}
+.rec-dot{width:12px;height:12px;border-radius:50%;background:var(--danger);animation:blink 1s infinite;flex-shrink:0}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.rec-time{font-variant-numeric:tabular-nums;font-weight:600;min-width:48px}
+.attach-menu,.emoji-panel,.dropdown{position:absolute;background:var(--panel);border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.22);padding:8px;z-index:30;display:none}
+.attach-menu.open,.emoji-panel.open,.dropdown.open{display:block}
+.attach-menu{bottom:74px;left:12px;width:250px}
+.attach-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px;border-radius:10px;font-size:14.5px;font-weight:500}
+.attach-item:hover{background:var(--bg2)}
+.attach-item .ai{width:42px;height:42px;border-radius:50%;color:#fff;display:grid;place-items:center;flex-shrink:0}
+.emoji-panel{bottom:74px;left:12px;width:min(330px,calc(100vw - 24px))}
+.emoji-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;max-height:220px;overflow-y:auto}
+.emoji-grid button{font-size:23px;padding:5px;border-radius:8px;min-height:40px}
+.emoji-grid button:hover{background:var(--bg2)}
+.dropdown{right:8px;top:56px;width:230px}
+.dropdown button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 10px;border-radius:8px;font-size:14.5px}
+.dropdown button:hover{background:var(--bg2)}
+.dropdown button.dgr{color:var(--danger)}
+.msg-dropdown{position:absolute;top:30px;right:4px;width:190px;z-index:20}
+
+/* VIEWS */
+.view{display:none;flex:1;overflow-y:auto;background:var(--bg);flex-direction:column}
+.view.active{display:flex}
+.section-title{padding:18px 16px 8px;font-size:14px;font-weight:600;color:var(--green-dark)}
+.status-row{display:flex;align-items:center;gap:12px;padding:10px 16px;cursor:pointer;width:100%;text-align:left}
+.status-row:hover{background:var(--bg2)}
+.ring{padding:2px;border-radius:50%;border:2.5px solid #25d366;flex-shrink:0}
+.status-add{position:absolute;bottom:-1px;right:-1px;width:20px;height:20px;background:var(--green);color:#fff;border-radius:50%;border:2px solid var(--bg);display:grid;place-items:center;font-size:14px;font-weight:700}
+.call-row{display:flex;align-items:center;gap:12px;padding:10px 16px;cursor:pointer;width:100%;text-align:left}
+.call-row:hover{background:var(--bg2)}
+.call-icon{color:#00a884;display:grid;place-items:center}
+.fab{position:fixed;right:18px;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:56px;height:56px;min-width:56px;border-radius:16px;background:var(--green);color:#fff;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:5}
+.kai-fab{position:fixed;right:18px;bottom:calc(164px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:56px;height:56px;min-width:56px;border-radius:50%;background:none;display:grid;place-items:center;z-index:5}
+@media(min-width:900px){.kai-fab{bottom:92px;right:auto;left:346px}}
+.kai-ring{width:52px;height:52px;border-radius:50%;padding:3px;background:conic-gradient(from 210deg,#00a884,#0288d1,#7c3aed,#e91e63,#ef6c00,#00a884);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25);flex-shrink:0}
+.kai-ring.sm{width:40px;height:40px;padding:2.5px;box-shadow:none}
+.kai-core{width:100%;height:100%;border-radius:50%;background:var(--panel);color:var(--green-dark);display:grid;place-items:center;font-weight:800;font-size:19px}
+.kai-personas{display:flex;gap:8px;padding:8px 12px;overflow-x:auto;background:var(--header);scrollbar-width:none;flex-shrink:0}
+.kai-personas::-webkit-scrollbar{display:none}
+.kai-quick{display:flex;gap:8px;padding:8px 12px 2px;overflow-x:auto;scrollbar-width:none;flex-shrink:0}
+.kai-quick::-webkit-scrollbar{display:none}
+.pchip{white-space:nowrap;padding:6px 13px;border-radius:999px;background:var(--bg2);font-size:13px;font-weight:600;color:var(--muted);min-height:32px}
+.pchip.active{background:#d9fdd3;color:#008069}
+@media(prefers-color-scheme:dark){.pchip.active{background:#00a884;color:#111b21}}
+:root[data-theme="dark"] .pchip.active{background:#00a884;color:#111b21}
+:root[data-theme="light"] .pchip.active{background:#d9fdd3;color:#008069}
+#kaiWakeBtn.on{background:#ffe1e6;color:var(--danger)}
+@media(prefers-color-scheme:dark){#kaiWakeBtn.on{background:#4a1020;color:#ff8fa3}}
+:root[data-theme="dark"] #kaiWakeBtn.on{background:#4a1020;color:#ff8fa3}
+:root[data-theme="light"] #kaiWakeBtn.on{background:#ffe1e6;color:var(--danger)}
+@media(min-width:900px){.fab{bottom:24px;right:auto;left:346px}}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:end center;z-index:50}
+.modal.open{display:grid}
+@media(min-width:700px){.modal{place-items:center}}
+.sheet{background:var(--panel);width:100%;max-width:520px;max-height:88dvh;overflow:auto;border-radius:20px 20px 0 0;padding:20px;color:var(--text)}
+@media(min-width:700px){.sheet{border-radius:20px}}
+.sheet h3{margin:0 0 14px;font-size:19px}
+.sheet p.sub{color:var(--muted);font-size:14px;line-height:1.55;margin:0 0 14px}
+.field{margin-bottom:12px}.field label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.field input,.field textarea,.field select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px;font-size:15px;background:var(--bg);color:var(--text);outline:0}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;padding:10px;border-radius:10px;background:var(--bg2);font-weight:600;font-size:14px}
+.seg button.active{background:#d9fdd3;color:#008069}
+@media(prefers-color-scheme:dark){.seg button.active{background:#00a884;color:#111b21}}
+:root[data-theme="dark"] .seg button.active{background:#00a884;color:#111b21}
+:root[data-theme="light"] .seg button.active{background:#d9fdd3;color:#008069}
+.profile-hero{text-align:center;padding:26px 16px 18px;background:var(--header)}
+.profile-hero .avatar{width:96px;height:96px;font-size:36px;margin:0 auto 10px}
+.photo-edit{position:relative;width:96px;margin:0 auto}
+.photo-edit .cam{position:absolute;right:-2px;bottom:8px;width:34px;height:34px;min-width:34px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;border:2px solid var(--header)}
+.menu-list{padding:8px 0}
+.menu-item{display:flex;gap:16px;align-items:center;width:100%;text-align:left;padding:14px 16px;font-size:15px;color:var(--text)}
+.menu-item:hover{background:var(--bg2)}
+.menu-item .mi{color:var(--green-dark);display:grid;place-items:center;width:28px}
+.menu-item small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.swatches{display:flex;gap:10px;padding:4px 16px 14px;flex-wrap:wrap}
+.conn-row{display:flex;gap:12px;align-items:center;padding:10px 16px}
+.conn-row .mi{color:var(--green-dark);display:grid;place-items:center;width:28px;flex-shrink:0}
+.conn-row .ct{flex:1;min-width:0;font-size:15px}
+.conn-row .ct small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.dot{width:10px;height:10px;border-radius:50%;background:#b8c2c7;flex-shrink:0}
+.dot.on{background:var(--accent)}
+.conn-btn{padding:8px 16px;border-radius:999px;background:var(--bg2);font-weight:600;font-size:13.5px;min-height:36px;flex-shrink:0}
+.conn-btn.on{background:#d9fdd3;color:#008069}
+@media(prefers-color-scheme:dark){.conn-btn.on{background:#004d3b;color:#00a884}}
+:root[data-theme="dark"] .conn-btn.on{background:#004d3b;color:#00a884}
+:root[data-theme="light"] .conn-btn.on{background:#d9fdd3;color:#008069}
+.swatch{width:44px;height:44px;min-width:44px;border-radius:12px;border:2.5px solid transparent;cursor:pointer}
+.swatch.active{border-color:var(--green)}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(20px);background:#111b21;color:#fff;padding:11px 18px;border-radius:999px;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.call-screen{position:fixed;inset:0;background:#0b141a;color:#fff;display:none;flex-direction:column;align-items:center;z-index:80;text-align:center;overflow:hidden}
+.call-screen.open{display:flex}
+.call-screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.call-screen.hasvideo video{display:block}
+.call-top{position:relative;z-index:2;padding:56px 20px 0;display:flex;flex-direction:column;align-items:center}
+.call-top .avatar{width:110px;height:110px;font-size:40px;margin:14px 0 10px}
+.call-actions{position:relative;z-index:2;margin-top:auto;display:flex;gap:20px;padding:0 20px calc(38px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.call-actions button{width:62px;height:62px;min-width:62px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center}
+.call-actions button.off{background:#fff;color:#111b21}
+.call-actions .end{background:#ea0038}
+.status-viewer{position:fixed;inset:0;background:#000;z-index:90;display:none;flex-direction:column}
+.status-viewer.open{display:flex}
+.sv-progress{display:flex;gap:5px;padding:calc(12px + env(safe-area-inset-top,0px)) 12px 8px}
+.sv-progress i{flex:1;height:3px;border-radius:99px;background:rgba(255,255,255,.35);overflow:hidden;position:relative}
+.sv-progress i b{position:absolute;left:0;top:0;bottom:0;background:#fff;width:0%}
+.sv-head{display:flex;align-items:center;gap:10px;padding:6px 12px;color:#fff}
+.sv-body{flex:1;display:grid;place-items:center;overflow:hidden;position:relative}
+.sv-body img,.sv-body video{max-width:100%;max-height:100%;object-fit:contain}
+.sv-text{font-size:26px;font-weight:700;color:#fff;text-align:center;padding:30px;line-height:1.35}
+.img-viewer{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:95;display:none;place-items:center}
+.img-viewer.open{display:grid}
+.img-viewer img{max-width:96vw;max-height:92dvh;object-fit:contain}
+.img-viewer .close-x{position:absolute;top:14px;right:14px;color:#fff;background:rgba(255,255,255,.15);border-radius:50%;width:42px;height:42px;display:grid;place-items:center}
+.cam-modal video{width:100%;border-radius:14px;background:#000;max-height:55dvh}
+.search-conv{display:none;padding:8px 12px;background:var(--header);gap:8px;align-items:center}
+.search-conv.open{display:flex}
+.search-conv input{flex:1;border:0;outline:0;background:var(--panel);border-radius:999px;padding:9px 14px;font-size:14px;color:var(--text)}
+mark{background:#ffe58a;color:#111;border-radius:2px}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="topbar">
+      <div class="my-avatar" id="myAvatar" onclick="showView('profile')" title="Meu perfil">V</div>
+      <div class="brand"><h1>K-ONVERSA</h1><p id="myAboutLine">Toque no avatar para editar seu perfil</p></div>
+      <button class="icon-btn" onclick="importContacts()" title="Contatos do aparelho"><svg class="ic" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><circle cx="12" cy="8" r="2.4"/><path d="M8.6 15.4c.6-1.7 1.8-2.6 3.4-2.6s2.8.9 3.4 2.6"/></svg></button>
+      <button class="icon-btn" onclick="openNew('person')" title="Nova conversa"><svg class="ic" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M12 8v6M9 11h6"/></svg></button>
+      <button class="icon-btn" onclick="showView('profile')" title="Perfil e ajustes"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg></button>
+    </div>
+
+    <!-- CHATS VIEW -->
+    <div class="view active" id="view-chats">
+      <div class="search-wrap"><div class="search-box"><svg class="ic sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="searchInput" placeholder="Pesquisar conversas" oninput="renderChats()"></div></div>
+      <div class="filters">
+        <button class="chip active" data-f="all" onclick="setFilter(this)">Todas</button>
+        <button class="chip" data-f="fav" onclick="setFilter(this)">Favoritas</button>
+        <button class="chip" data-f="group" onclick="setFilter(this)">Grupos</button>
+        <button class="chip" data-f="contacts" onclick="setFilter(this)">Contatos</button>
+      </div>
+      <div class="chat-list" id="chatList"></div>
+    </div>
+
+    <!-- STATUS -->
+    <div class="view" id="view-status">
+      <div class="section-title">Status</div>
+      <button class="status-row" onclick="document.getElementById('statusFile').click()">
+        <div style="position:relative"><div class="avatar" id="statusMyAvatar" style="background:#6a7175">V</div><div class="status-add">+</div></div>
+        <div><div style="font-weight:500">Meu status</div><div style="font-size:13px;color:var(--muted)">Toque para adicionar uma foto ou vídeo</div></div>
+      </button>
+      <button class="status-row" onclick="openTextStatus()">
+        <div class="avatar" style="background:#7c3aed"><svg class="ic" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+        <div><div style="font-weight:500">Status de texto</div><div style="font-size:13px;color:var(--muted)">Escreva uma frase para o seu status</div></div>
+      </button>
+      <input type="file" id="statusFile" accept="image/*,video/*" style="display:none" onchange="addStatusFile(this)">
+      <div id="myStatusList"></div>
+      <div class="section-title">Atualizações recentes</div>
+      <p style="padding:4px 16px;color:var(--muted);font-size:14px;line-height:1.55">Nenhuma atualização de contatos. Os status que você publicar aparecem aqui em cima, com a hora real da publicação.</p>
+    </div>
+
+    <!-- COMMUNITIES / GROUPS -->
+    <div class="view" id="view-comm">
+      <div class="section-title">Grupos</div>
+      <div id="groupList"></div>
+      <div style="padding:6px 16px"><button class="btn full" onclick="openNew('group')">+ Criar grupo</button></div>
+    </div>
+
+    <!-- CALLS -->
+    <div class="view" id="view-calls">
+      <div class="section-title">Ligações</div>
+      <div id="callList"></div>
+    </div>
+
+    <!-- PROFILE / SETTINGS -->
+    <div class="view" id="view-profile">
+      <div class="profile-hero">
+        <div class="photo-edit">
+          <div class="avatar" id="profileAvatar" style="background:#6a7175">V</div>
+          <button class="cam" onclick="document.getElementById('profilePhoto').click()" title="Trocar foto do perfil"><svg class="ic sm" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+        </div>
+        <input type="file" id="profilePhoto" accept="image/*" style="display:none" onchange="setProfilePhoto(this)">
+        <h3 style="margin:0" id="profileNameShow">Você</h3>
+        <p style="color:var(--muted);margin:4px 0 0" id="profileAboutShow">Olá! Estou usando o K-ONVERSA.</p>
+      </div>
+      <div class="menu-list">
+        <button class="menu-item" onclick="openEditProfile()"><span class="mi"><svg class="ic" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span>Editar nome e recado<small>Aparecem no seu perfil e no topo da lista</small></span></button>
+        <div class="section-title" style="padding-top:10px">Tema</div>
+        <div style="padding:0 16px 6px"><div class="seg" id="themeSeg">
+          <button data-t="auto" onclick="setTheme('auto')">Automático</button>
+          <button data-t="light" onclick="setTheme('light')">Claro</button>
+          <button data-t="dark" onclick="setTheme('dark')">Escuro</button>
+        </div></div>
+        <div class="section-title" style="padding-top:10px">Papel de parede da conversa</div>
+        <div class="swatches" id="wallSwatches">
+          <button class="swatch active" data-w="" style="background:#efeae2" onclick="setWallpaper(this)" title="Padrão"></button>
+          <button class="swatch" data-w="#dcedc8" style="background:#dcedc8" onclick="setWallpaper(this)" title="Verde claro"></button>
+          <button class="swatch" data-w="#dbeafe" style="background:#dbeafe" onclick="setWallpaper(this)" title="Azul claro"></button>
+          <button class="swatch" data-w="#f3e5f5" style="background:#f3e5f5" onclick="setWallpaper(this)" title="Lilás"></button>
+          <button class="swatch" data-w="#ece5dd" style="background:#ece5dd" onclick="setWallpaper(this)" title="Areia"></button>
+          <button class="swatch" data-w="#37474f" style="background:#37474f" onclick="setWallpaper(this)" title="Grafite"></button>
+        </div>
+        <div class="section-title" style="padding-top:10px">Conexões do aparelho</div>
+        <p style="padding:0 16px 4px;color:var(--muted);font-size:13px;line-height:1.55;margin:0">Conecte os recursos reais do seu aparelho. O estado de cada um é lido automaticamente ao abrir; o navegador pede a sua permissão com um toque em “Conectar” — ele não libera contatos, câmera nem microfone sozinho.</p>
+        <div class="conn-row"><span class="mi"><svg class="ic" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><circle cx="12" cy="8" r="2.4"/><path d="M8.6 15.4c.6-1.7 1.8-2.6 3.4-2.6s2.8.9 3.4 2.6"/></svg></span><div class="ct">Contatos do aparelho<small id="connContactsState">Toque em Conectar para importar da sua agenda</small></div><span class="dot" id="connContactsDot"></span><button class="conn-btn" id="connContactsBtn" onclick="importContacts()">Conectar</button></div>
+        <div class="conn-row"><span class="mi"><svg class="ic" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span><div class="ct">Câmera<small id="connCameraState">Toque em Conectar para liberar</small></div><span class="dot" id="connCameraDot"></span><button class="conn-btn" id="connCameraBtn" onclick="connectCamera()">Conectar</button></div>
+        <div class="conn-row"><span class="mi"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg></span><div class="ct">Microfone<small id="connMicState">Toque em Conectar para liberar</small></div><span class="dot" id="connMicDot"></span><button class="conn-btn" id="connMicBtn" onclick="connectMic()">Conectar</button></div>
+        <div class="conn-row"><span class="mi"><svg class="ic" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><div class="ct">Localização<small id="connLocState">Toque em Conectar para liberar</small></div><span class="dot" id="connLocDot"></span><button class="conn-btn" id="connLocBtn" onclick="connectLoc()">Conectar</button></div>
+        <div class="conn-row"><span class="mi"><svg class="ic" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span><div class="ct">Notificações<small id="connNotifState">Toque em Conectar para ativar os avisos</small></div><span class="dot" id="connNotifDot"></span><button class="conn-btn" id="connNotifBtn" onclick="askNotifications()">Conectar</button></div>
+        <button class="menu-item" onclick="showStorage()"><span class="mi"><svg class="ic" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span><span>Armazenamento e dados<small id="storageState">Calcular o uso</small></span></button>
+        <button class="menu-item" onclick="openModal('aboutModal')"><span class="mi"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></span><span>Sobre o K-ONVERSA<small>Como ele funciona neste aparelho</small></span></button>
+      </div>
+    </div>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-v="chats" onclick="showView('chats')"><span class="ni"><svg class="ic" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>Conversas</button>
+      <button class="nav-item" data-v="status" onclick="showView('status')"><span class="ni"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg></span>Atualizações</button>
+      <button class="nav-item" data-v="comm" onclick="showView('comm')"><span class="ni"><svg class="ic" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>Grupos</button>
+      <button class="nav-item" data-v="calls" onclick="showView('calls')"><span class="ni"><svg class="ic" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>Ligações</button>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main" id="mainPane">
+    <div class="empty-state" id="emptyState">
+      <div class="empty-illu"><svg class="ic" style="width:56px;height:56px" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+      <h2>K-ONVERSA</h2>
+      <p>Nenhuma conversa selecionada. Crie uma conversa nova para enviar mensagens, fotos, vídeos, áudios gravados na hora e documentos de verdade.</p>
+      <button class="btn" onclick="openNew('person')">+ Nova conversa</button>
+    </div>
+    <div id="convWrap" style="display:none;flex-direction:column;flex:1;min-height:0">
+      <div class="conv-header">
+        <button class="icon-btn" style="display:none" id="backBtn" onclick="closeChat()"><svg class="ic" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+        <div class="avatar" id="convAvatar" onclick="openContactInfo()">A</div>
+        <div class="conv-info" onclick="openContactInfo()"><b id="convName">—</b><span id="convStatus">toque para dados da conversa</span></div>
+        <button class="icon-btn" onclick="startCall('video')" title="Chamada de vídeo"><svg class="ic" viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></button>
+        <button class="icon-btn" onclick="startCall('voz')" title="Chamada de voz"><svg class="ic" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button>
+        <button class="icon-btn" onclick="toggleConvSearch()" title="Pesquisar na conversa"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button>
+        <button class="icon-btn" onclick="toggleMenu('chatMenu',event)" title="Mais opções"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg></button>
+        <div class="dropdown" id="chatMenu">
+          <button onclick="openContactInfo();closeMenus()">Dados da conversa</button>
+          <button id="favMenuBtn" onclick="toggleFav()">Favoritar conversa</button>
+          <button id="muteMenuBtn" onclick="toggleMute()">Silenciar notificações</button>
+          <button onclick="askClearChat()">Limpar conversa</button>
+          <button class="dgr" onclick="askDeleteChat()">Apagar conversa</button>
+        </div>
+      </div>
+      <div class="search-conv" id="convSearchBar">
+        <input id="convSearchInput" placeholder="Pesquisar nesta conversa" oninput="searchInConv()">
+        <span id="convSearchCount" style="font-size:13px;color:var(--muted);white-space:nowrap"></span>
+        <button class="icon-btn" onclick="toggleConvSearch()"><svg class="ic sm" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="messages" id="messages"></div>
+      <div class="reply-bar" id="replyBar">
+        <div class="rb"><b id="replyWho">Você</b><span id="replyText"></span></div>
+        <button class="icon-btn" onclick="cancelReply()"><svg class="ic sm" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+      </div>
+      <div class="composer" id="composer">
+        <div class="composer-box" id="composerBox">
+          <button class="icon-btn" onclick="togglePanel('emojiPanel',event)" title="Emojis"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></svg></button>
+          <textarea id="msgInput" rows="1" placeholder="Mensagem" oninput="autoGrow(this);toggleSend()" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg()}"></textarea>
+          <button class="icon-btn" onclick="togglePanel('attachMenu',event)" title="Anexar"><svg class="ic" viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
+          <button class="icon-btn" onclick="openCamera()" title="Câmera"><svg class="ic" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+        </div>
+        <div class="rec-bar" id="recBar">
+          <span class="rec-dot"></span><span class="rec-time" id="recTime">0:00</span>
+          <span style="flex:1;font-size:13.5px;color:var(--muted)">Gravando áudio…</span>
+          <button class="icon-btn" style="color:var(--danger)" onclick="cancelRecording()" title="Cancelar"><svg class="ic" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button>
+          <button class="send-btn" style="width:44px;height:44px;min-width:44px" onclick="stopRecording(true)" title="Enviar áudio"><svg class="ic" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
+        </div>
+        <button class="send-btn" id="sendBtn" onclick="handleSend()"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg></button>
+        <div class="attach-menu" id="attachMenu">
+          <button class="attach-item" onclick="pickMedia()"><span class="ai" style="background:#bf59cf"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>Fotos e vídeos</button>
+          <button class="attach-item" onclick="openCamera()"><span class="ai" style="background:#e91e63"><svg class="ic" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>Câmera</button>
+          <button class="attach-item" onclick="pickDoc()"><span class="ai" style="background:#7c3aed"><svg class="ic" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></span>Documento</button>
+          <button class="attach-item" onclick="sendLocation()"><span class="ai" style="background:#ea0038"><svg class="ic" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>Localização atual</button>
+        </div>
+        <div class="emoji-panel" id="emojiPanel"><div class="emoji-grid" id="emojiGrid"></div></div>
+        <input type="file" id="mediaFile" accept="image/*,video/*" multiple style="display:none" onchange="onMediaPicked(this)">
+        <input type="file" id="docFile" style="display:none" onchange="onDocPicked(this)">
+      </div>
+    </div>
+    <div id="kaiWrap" style="display:none;flex-direction:column;flex:1;min-height:0">
+      <div class="conv-header">
+        <button class="icon-btn" style="display:none" id="kaiBackBtn" onclick="closeKai()"><svg class="ic" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+        <span class="kai-ring sm"><span class="kai-core" style="font-size:14px">K</span></span>
+        <div class="conv-info"><b>K-A.I</b><span id="kaiStatus">Assistente do K-ONVERSA — diga “Kai” ou escreva um comando</span></div>
+        <button class="icon-btn" id="kaiWakeBtn" onclick="toggleWake()" title="Escuta da palavra Kai liga/desliga"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg></button>
+      </div>
+      <div class="kai-personas" id="kaiPersonas">
+        <button class="pchip active" data-p="kai" onclick="setPersona('kai')">Kai • K-A.I</button>
+        <button class="pchip" data-p="arquiteto" onclick="setPersona('arquiteto')">K-A.I • Arquiteto</button>
+        <button class="pchip" data-p="kbd" onclick="setPersona('kbd')">K-B.D • Engenheiro</button>
+        <button class="pchip" data-p="kor" onclick="setPersona('kor')">K-O.R • Construtor</button>
+        <button class="pchip" data-p="forja" onclick="setPersona('forja')">Forja • Ômega</button>
+        <button class="pchip" data-p="sok" onclick="setPersona('sok')">S.O.K.</button>
+      </div>
+      <div class="messages" id="kaiMsgs"></div>
+      <div class="kai-quick">
+        <button class="pchip" onclick="kaiQuick('ajuda')">Ajuda</button>
+        <button class="pchip" onclick="kaiQuick('criar conversa')">Criar conversa</button>
+        <button class="pchip" onclick="kaiQuick('criar grupo')">Criar grupo</button>
+        <button class="pchip" onclick="kaiQuick('ver conversas')">Ver conversas</button>
+        <button class="pchip" onclick="kaiQuick('publicar status')">Publicar status</button>
+        <button class="pchip" onclick="kaiQuick('tema escuro')">Tema escuro</button>
+      </div>
+      <div class="composer">
+        <div class="composer-box">
+          <textarea id="kaiInput" rows="1" placeholder="Fale com o K-A.I" oninput="autoGrow(this);toggleKaiSend()" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendKai()}"></textarea>
+        </div>
+        <button class="send-btn" id="kaiSendBtn" onclick="handleKaiSend()"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg></button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<button class="kai-fab" id="kaiFab" onclick="openKai()" title="K-A.I — assistente do K-ONVERSA"><span class="kai-ring"><span class="kai-core">K</span></span></button>
+<button class="fab" id="fab" onclick="openNew('person')" title="Nova conversa"><svg class="ic" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M12 8v6M9 11h6"/></svg></button>
+
+<!-- NEW CHAT MODAL -->
+<div class="modal" id="newModal" onclick="if(event.target===this)closeModal('newModal')">
+  <div class="sheet">
+    <h3 id="newTitle">Nova conversa</h3>
+    <button class="btn full" onclick="importContacts()">Importar contatos do aparelho</button>
+    <p class="sub" style="margin:10px 0 14px">Abre a agenda real do seu aparelho para você escolher quem entra, com nome, telefone e foto. Ou crie a conversa manualmente:</p>
+    <div class="field"><label id="newNameLabel">Nome do contato</label><input id="newName" placeholder="Ex.: Ana, Bruno, vizinho..."></div>
+    <div class="field"><label>Foto (opcional)</label><input type="file" id="newPhoto" accept="image/*"></div>
+    <div class="field"><label>Primeira mensagem (opcional)</label><textarea id="newMsg" rows="2" placeholder="Escreva a primeira mensagem..."></textarea></div>
+    <button class="btn full" onclick="createChat()">Criar e abrir conversa</button>
+    <button class="btn ghost full" style="margin-top:8px" onclick="closeModal('newModal')">Cancelar</button>
+  </div>
+</div>
+
+<!-- EDIT PROFILE MODAL -->
+<div class="modal" id="editProfileModal" onclick="if(event.target===this)closeModal('editProfileModal')">
+  <div class="sheet">
+    <h3>Editar perfil</h3>
+    <div class="field"><label>Seu nome</label><input id="editMyName"></div>
+    <div class="field"><label>Recado</label><input id="editMyAbout"></div>
+    <button class="btn full" onclick="saveProfile()">Salvar</button>
+    <button class="btn ghost full" style="margin-top:8px" onclick="closeModal('editProfileModal')">Cancelar</button>
+  </div>
+</div>
+
+<!-- CONTACT INFO MODAL -->
+<div class="modal" id="contactModal" onclick="if(event.target===this)closeModal('contactModal')">
+  <div class="sheet">
+    <div style="text-align:center;padding:6px 0 14px">
+      <div class="avatar" id="ciAvatar" style="width:92px;height:92px;font-size:34px;margin:0 auto 10px;background:#00a884">A</div>
+      <h3 style="margin:0 0 4px" id="ciName">—</h3>
+      <p class="sub" style="margin:0" id="ciInfo">—</p>
+    </div>
+    <div id="ciActions" style="display:none"></div>
+    <div class="field"><label>Renomear conversa</label><input id="ciRename"></div>
+    <button class="btn full" onclick="saveRename()">Salvar nome</button>
+    <button class="btn ghost full" style="margin-top:8px" onclick="closeModal('contactModal')">Fechar</button>
+  </div>
+</div>
+
+<!-- TEXT STATUS MODAL -->
+<div class="modal" id="textStatusModal" onclick="if(event.target===this)closeModal('textStatusModal')">
+  <div class="sheet">
+    <h3>Status de texto</h3>
+    <div class="field"><label>Sua frase</label><textarea id="statusText" rows="3" maxlength="120" placeholder="Ex.: Trabalhando no projeto novo hoje"></textarea></div>
+    <div class="field"><label>Cor de fundo</label><div class="seg" id="statusColorSeg">
+      <button data-c="#075e54" class="active" onclick="pickStatusColor(this)" style="background:#075e54;color:#fff">Verde</button>
+      <button data-c="#7c3aed" onclick="pickStatusColor(this)" style="background:#7c3aed;color:#fff">Roxo</button>
+      <button data-c="#c2185b" onclick="pickStatusColor(this)" style="background:#c2185b;color:#fff">Rosa</button>
+      <button data-c="#ef6c00" onclick="pickStatusColor(this)" style="background:#ef6c00;color:#fff">Laranja</button>
+    </div></div>
+    <button class="btn full" onclick="publishTextStatus()">Publicar status</button>
+    <button class="btn ghost full" style="margin-top:8px" onclick="closeModal('textStatusModal')">Cancelar</button>
+  </div>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div class="modal" id="confirmModal">
+  <div class="sheet">
+    <h3 id="confirmTitle">Confirmar</h3>
+    <p class="sub" id="confirmText"></p>
+    <button class="btn danger full" id="confirmBtn" onclick="doConfirm()">Confirmar</button>
+    <button class="btn ghost full" style="margin-top:8px" onclick="closeModal('confirmModal')">Cancelar</button>
+  </div>
+</div>
+
+<!-- ABOUT MODAL -->
+<div class="modal" id="aboutModal" onclick="if(event.target===this)closeModal('aboutModal')">
+  <div class="sheet">
+    <h3>Sobre o K-ONVERSA</h3>
+    <p class="sub">O K-ONVERSA funciona neste aparelho, nesta página: as conversas que você cria, as mensagens que envia, as fotos, os vídeos, os áudios gravados, os documentos, os status e as chamadas usam os recursos reais do seu aparelho (câmera, microfone, localização e arquivos).</p>
+    <p class="sub">Ele abre vazio: nada aqui é inventado. Tudo o que aparece foi criado ou enviado por você durante o uso. Ao fechar ou recarregar a página, o conteúdo desta sessão é encerrado.</p>
+    <p class="sub">Na tela de perfil, em “Conexões do aparelho”, você liga os recursos reais: contatos (abre a agenda do aparelho para você escolher quem entra, com nome, telefone e foto), câmera, microfone, localização e notificações. O navegador pede a sua permissão com um toque em cada um — por segurança, ele não libera nada sozinho. As chamadas usam a câmera e o microfone do seu aparelho; sem servidor, não há outro participante remoto do outro lado.</p>
+    <button class="btn full" onclick="closeModal('aboutModal')">Entendi</button>
+  </div>
+</div>
+
+<!-- CAMERA MODAL -->
+<div class="modal cam-modal" id="cameraModal">
+  <div class="sheet">
+    <h3>Câmera</h3>
+    <video id="camVideo" autoplay playsinline muted></video>
+    <canvas id="camCanvas" style="display:none"></canvas>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn" style="flex:1" onclick="capturePhoto()">Tirar foto</button>
+      <button class="btn ghost" style="flex:1" onclick="flipCamera()">Virar câmera</button>
+    </div>
+    <button class="btn ghost full" style="margin-top:8px" onclick="closeCamera()">Cancelar</button>
+  </div>
+</div>
+
+<!-- STATUS VIEWER -->
+<div class="status-viewer" id="statusViewer">
+  <div class="sv-progress" id="svProgress"></div>
+  <div class="sv-head">
+    <div class="avatar" id="svAvatar" style="background:#6a7175;width:40px;height:40px;font-size:15px">V</div>
+    <div style="flex:1"><b style="display:block;font-size:15px">Meu status</b><span id="svTime" style="font-size:12.5px;opacity:.8"></span></div>
+    <button class="icon-btn" style="color:#fff" onclick="deleteCurrentStatus()" title="Apagar este status"><svg class="ic" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg></button>
+    <button class="icon-btn" style="color:#fff" onclick="closeStatusViewer()"><svg class="ic" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="sv-body" id="svBody"></div>
+</div>
+
+<!-- IMAGE VIEWER -->
+<div class="img-viewer" id="imgViewer" onclick="if(event.target===this)this.classList.remove('open')">
+  <button class="close-x" onclick="document.getElementById('imgViewer').classList.remove('open')"><svg class="ic" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+  <img id="imgViewerImg" alt="Foto ampliada">
+</div>
+
+<!-- CALL SCREEN -->
+<div class="call-screen" id="callScreen">
+  <video id="localVideo" autoplay playsinline muted></video>
+  <div class="call-top">
+    <div style="font-size:13.5px;opacity:.85">K-ONVERSA • chamada de <span id="callType">voz</span></div>
+    <div class="avatar" id="callAvatar" style="background:#54656f">A</div>
+    <h2 id="callName" style="margin:0">—</h2>
+    <p id="callTimer" style="opacity:.85;margin:6px 0 0">iniciando câmera e microfone…</p>
+  </div>
+  <div class="call-actions">
+    <button id="callMicBtn" onclick="toggleCallMic()" title="Silenciar microfone"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg></button>
+    <button id="callCamBtn" onclick="toggleCallCam()" title="Ligar/desligar câmera"><svg class="ic" viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></button>
+    <button onclick="flipCallCamera()" title="Virar câmera"><svg class="ic" viewBox="0 0 24 24"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></button>
+    <button class="end" onclick="endCall()" title="Encerrar"><svg class="ic" viewBox="0 0 24 24" style="transform:rotate(135deg)"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var COLORS=['#00a884','#7c3aed','#e91e63','#0288d1','#ef6c00','#5e35b1','#00897b','#c2185b','#3949ab','#7cb342'];
+var EMOJIS=['😀','😁','😂','🤣','😊','😍','😘','😎','🤔','😅','😭','😡','👍','👎','🙏','👏','🔥','❤️','💯','🎉','🎂','⚽','🏆','🚀','💡','✅','❌','⭐','📌','📎','📷','🎤','🎵','🍕','🍔','☕','🍺','🏠','🚗','✈️','💼','📚','💰','⏰','🌞','🌙','🌧️','🐶','🐱','🙌','🤝','💪','👀','🎁','🏖️','🎮','📱','💻','🔒','🔑','⚙️'];
+var me={name:'Você',about:'Olá! Estou usando o K-ONVERSA.',photo:null,photoSize:0};
+var chats=[];           // {id,name,photo,photoSize,group,color,fav,muted,msgs:[],created}
+var myStatuses=[];      // {id,type:'image'|'video'|'text',url,text,color,size,ts}
+var callHistory=[];     // {chatId,name,color,photo,type,ts,dur}
+var activeId=null, filter='all', newType='person', replyTo=null, statusColor='#075e54';
+var confirmAction=null;
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function initials(n){var w=String(n||'').replace(/[^A-Za-zÀ-ÿ ]/g,'').trim().split(/\s+/).filter(Boolean);if(!w.length)return'?';return w.slice(0,2).map(function(x){return x[0]}).join('').toUpperCase()}
+function pad(n){return String(n).padStart(2,'0')}
+function fmtClock(ts){var d=new Date(ts);return pad(d.getHours())+':'+pad(d.getMinutes())}
+function fmtDur(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+pad(s%60)}
+function fmtListTime(ts){var d=new Date(ts),now=new Date();var sameDay=d.toDateString()===now.toDateString();if(sameDay)return fmtClock(ts);var y=new Date(now);y.setDate(now.getDate()-1);if(d.toDateString()===y.toDateString())return'Ontem';if(now-d<7*864e5)return['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'][d.getDay()];return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()}
+function fmtFullDate(ts){var d=new Date(ts);return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()+' às '+fmtClock(ts)}
+function fmtSize(b){if(!b&&b!==0)return'';if(b<1024)return b+' B';if(b<1048576)return (b/1024).toFixed(1).replace('.',',')+' KB';return (b/1048576).toFixed(1).replace('.',',')+' MB'}
+function avatarHTML(c,cls){if(c.photo)return '<div class="avatar '+(cls||'')+'" style="background:'+c.color+'"><img src="'+c.photo+'" alt=""></div>';return '<div class="avatar '+(cls||'')+'" style="background:'+c.color+'">'+(c.group?'<svg class="ic" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>':esc(initials(c.name)))+'</div>'}
+function myAvatarHTML(size){if(me.photo)return '<img src="'+me.photo+'" alt="">';return esc(initials(me.name))}
+function getChat(id){for(var i=0;i<chats.length;i++)if(chats[i].id===id)return chats[i];return null}
+function msgSummary(m){if(!m)return'';if(m.deleted)return 'Mensagem apagada';switch(m.type){case 'image':return '📷 Foto';case 'video':return '🎥 Vídeo';case 'audio':return '🎤 Áudio ('+fmtDur(m.dur||0)+')';case 'doc':return '📄 '+(m.name||'Documento');case 'loc':return '📍 Localização';default:return m.text||''}}
+var toastT;
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('show')},2600)}
+function openModal(id){$(id).classList.add('open')}
+function closeModal(id){$(id).classList.remove('open')}
+function askConfirm(title,text,btnLabel,fn){$('confirmTitle').textContent=title;$('confirmText').textContent=text;$('confirmBtn').textContent=btnLabel;confirmAction=fn;openModal('confirmModal')}
+function doConfirm(){closeModal('confirmModal');if(confirmAction)confirmAction();confirmAction=null}
+
+/* ---------- LISTA DE CONVERSAS ---------- */
+function renderChats(){
+  var q=($('searchInput').value||'').toLowerCase();
+  var list=$('chatList');list.innerHTML='';
+  var shown=0;
+  if(!q&&filter==='all'){
+    var kd=document.createElement('div');kd.className='chat-item';
+    kd.innerHTML='<span class="kai-ring" style="width:49px;height:49px"><span class="kai-core">K</span></span><div class="chat-main"><div class="chat-top"><span class="chat-name">K-A.I</span><span class="chat-time"></span></div><div class="chat-bottom"><span class="last-msg">Assistente do K-ONVERSA — executa tudo por texto e por voz. Diga “Kai”.</span></div></div>';
+    kd.onclick=function(){openKai()};
+    list.appendChild(kd);
+  }
+  var sorted=chats.slice().sort(function(a,b){return lastTs(b)-lastTs(a)});
+  sorted.forEach(function(c){
+    if(q&&c.name.toLowerCase().indexOf(q)===-1)return;
+    if(filter==='fav'&&!c.fav)return;
+    if(filter==='group'&&!c.group)return;
+    if(filter==='contacts'&&!c.fromContacts)return;
+    shown++;
+    var last=c.msgs[c.msgs.length-1];
+    var d=document.createElement('div');d.className='chat-item'+(c.id===activeId?' active':'');
+    d.innerHTML=avatarHTML(c)+'<div class="chat-main"><div class="chat-top"><span class="chat-name">'+esc(c.name)+(c.fav?' ⭐':'')+'</span><span class="chat-time">'+(last?fmtListTime(last.ts):'')+'</span></div><div class="chat-bottom"><span class="last-msg">'+(last?'<span class="ticks">✓</span> ':'')+esc(msgSummary(last))+'</span>'+(c.muted?'<span style="color:var(--muted);font-size:13px">🔇</span>':'')+'</div></div>';
+    d.onclick=function(){openChat(c.id)};
+    list.appendChild(d);
+  });
+  if(!shown){
+    list.innerHTML='<div class="empty-list"><div class="big"><svg class="ic lg" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div><h3>'+(chats.length?'Nenhuma conversa encontrada':'Nenhuma conversa ainda')+'</h3><p>'+(chats.length?'Nada bate com a sua busca ou com o filtro escolhido.':'Importe os contatos reais da agenda do aparelho ou crie uma conversa manual. Tudo o que você enviar é real: texto, foto, vídeo, áudio e documento.')+'</p>'+(chats.length?'<button class="btn" onclick="openNew(\'person\')">+ Nova conversa</button>':'<button class="btn" onclick="importContacts()">Importar contatos do aparelho</button><button class="btn ghost" style="margin-top:10px" onclick="openNew(\'person\')">+ Nova conversa manual</button>')+'</div>';
+  }
+  renderGroups();
+}
+function lastTs(c){return c.msgs.length?c.msgs[c.msgs.length-1].ts:c.created}
+function setFilter(el){document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('active')});el.classList.add('active');filter=el.dataset.f;renderChats()}
+function renderGroups(){
+  var el=$('groupList');if(!el)return;el.innerHTML='';
+  var groups=chats.filter(function(c){return c.group});
+  if(!groups.length){el.innerHTML='<div class="empty-list"><div class="big"><svg class="ic lg" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>Nenhum grupo ainda</h3><p>Crie um grupo para reunir uma conversa com nome e foto próprios.</p></div>';return}
+  groups.forEach(function(c){
+    var d=document.createElement('button');d.className='status-row';
+    d.innerHTML=avatarHTML(c)+'<div style="flex:1;min-width:0"><div style="font-weight:500">'+esc(c.name)+'</div><div style="font-size:13px;color:var(--muted)">'+c.msgs.length+' mensagem(ns) • criado em '+fmtFullDate(c.created)+'</div></div>';
+    d.onclick=function(){showView('chats');openChat(c.id)};
+    el.appendChild(d);
+  });
+}
+function showView(v){
+  ['chats','status','calls','comm','profile'].forEach(function(x){$('view-'+x).classList.toggle('active',x===v)});
+  document.querySelectorAll('.nav-item').forEach(function(n){n.classList.toggle('active',n.dataset.v===v)});
+  $('fab').style.display=(v==='chats')?'grid':'none';
+  $('kaiFab').style.display=(v==='chats')?'grid':'none';
+  if(v==='calls')renderCalls();
+  if(v==='comm')renderGroups();
+  if(v==='status')renderMyStatus();
+  if(window.innerWidth<900){$('mainPane').classList.remove('open');$('sidebar').classList.remove('hidden')}
+}
+
+/* ---------- NOVA CONVERSA ---------- */
+function openNew(type){
+  newType=type;
+  $('newTitle').textContent=type==='group'?'Novo grupo':'Nova conversa';
+  $('newNameLabel').textContent=type==='group'?'Nome do grupo':'Nome do contato';
+  $('newPhoto').value='';openModal('newModal');
+  setTimeout(function(){$('newName').focus()},80);
+}
+function createChat(){
+  var name=$('newName').value.trim();
+  if(!name){toast('Digite um nome para continuar');return}
+  var first=$('newMsg').value.trim();
+  var photoFile=$('newPhoto').files[0];
+  var nc={id:Date.now()+Math.floor(Math.random()*999),name:name,photo:null,photoSize:0,group:newType==='group',color:COLORS[chats.length%COLORS.length],fav:false,muted:false,msgs:[],created:Date.now()};
+  function finish(){
+    chats.unshift(nc);
+    if(first)nc.msgs.push({id:Date.now()+1,f:'me',type:'text',text:first,ts:Date.now()});
+    $('newName').value='';$('newMsg').value='';
+    closeModal('newModal');showView('chats');openChat(nc.id);
+    toast(nc.group?'Grupo criado':'Conversa criada');
+  }
+  if(photoFile){nc.photoSize=photoFile.size;var r=new FileReader();r.onload=function(){nc.photo=r.result;finish()};r.readAsDataURL(photoFile)}
+  else finish();
+}
+
+/* ---------- CONVERSA ABERTA ---------- */
+function openChat(id){
+  activeId=id;var c=getChat(id);if(!c)return;
+  showPane('conv');
+  var av=$('convAvatar');av.outerHTML=avatarHTML(c).replace('class="avatar','id="convAvatar" onclick="openContactInfo()" class="avatar');
+  $('convAvatar').style.width='40px';$('convAvatar').style.height='40px';$('convAvatar').style.fontSize='15px';
+  $('convName').textContent=c.name;
+  $('convStatus').textContent=c.group?'grupo • toque para dados':(c.tel?c.tel+' • toque para dados':'toque para dados da conversa');
+  $('backBtn').style.display=window.innerWidth<900?'grid':'none';
+  $('favMenuBtn').textContent=c.fav?'Desfavoritar conversa':'Favoritar conversa';
+  $('muteMenuBtn').textContent=c.muted?'Reativar notificações':'Silenciar notificações';
+  cancelReply();closeMenus();
+  if(window.innerWidth<900){$('sidebar').classList.add('hidden');$('mainPane').classList.add('open')}
+  renderMessages();renderChats();
+}
+function closeChat(){$('sidebar').classList.remove('hidden');$('mainPane').classList.remove('open')}
+function renderMessages(highlight){
+  var c=getChat(activeId);var box=$('messages');box.innerHTML='';
+  if(!c)return;
+  if(!c.msgs.length){
+    box.innerHTML='<div class="date-chip">Hoje</div><p style="align-self:center;color:var(--muted);font-size:13.5px;background:var(--panel);padding:8px 14px;border-radius:8px;box-shadow:var(--shadow);max-width:420px;text-align:center;line-height:1.5">Conversa criada agora. Envie a primeira mensagem: texto, foto, vídeo, áudio gravado ou documento.</p>';
+    return;
+  }
+  var lastDay='';
+  c.msgs.forEach(function(m){
+    var day=new Date(m.ts).toDateString();
+    if(day!==lastDay){lastDay=day;var dc=document.createElement('div');dc.className='date-chip';dc.textContent=fmtListTime(m.ts)==='Ontem'?'Ontem':(new Date(m.ts).toDateString()===new Date().toDateString()?'Hoje':fmtFullDate(m.ts).split(' às ')[0]);box.appendChild(dc)}
+    box.appendChild(buildMsgEl(c,m,highlight));
+  });
+  box.scrollTop=box.scrollHeight;
+}
+function highlightText(text,q){
+  var e=esc(text);if(!q)return e;
+  var idx=e.toLowerCase().indexOf(q.toLowerCase());if(idx===-1)return e;
+  return e.slice(0,idx)+'<mark>'+e.slice(idx,idx+q.length)+'</mark>'+e.slice(idx+q.length);
+}
+function buildMsgEl(c,m,highlight){
+  var d=document.createElement('div');d.className='msg out'+(m.deleted?' deleted':'');d.id='msg-'+m.id;
+  var html='';
+  if(m.replyTo)html+='<div class="reply-quote"><b>'+esc(m.replyTo.who)+'</b><span>'+esc(m.replyTo.text)+'</span></div>';
+  if(m.deleted){html+='🚫 Mensagem apagada'}
+  else if(m.type==='text'){html+=highlightText(m.text,highlight)}
+  else if(m.type==='image'){html+='<img class="photo" src="'+m.url+'" alt="Foto enviada" onclick="viewImage(this.src)">';if(m.text)html+='<div style="margin-top:5px">'+esc(m.text)+'</div>'}
+  else if(m.type==='video'){html+='<video class="photo" src="'+m.url+'" controls playsinline></video>';if(m.text)html+='<div style="margin-top:5px">'+esc(m.text)+'</div>'}
+  else if(m.type==='audio'){
+    html+='<div class="audio-msg"><button class="audio-play" onclick="toggleAudio(this,\''+m.id+'\')"><svg class="ic sm" viewBox="0 0 24 24"><path d="M5 3l14 9-14 9V3z" fill="currentColor" stroke="none"/></svg></button><div class="audio-track" onclick="seekAudio(event,\''+m.id+'\')"><div class="audio-fill" id="afill-'+m.id+'"></div></div><span class="audio-dur" id="adur-'+m.id+'">'+fmtDur(m.dur||0)+'</span><audio id="audio-'+m.id+'" src="'+m.url+'" preload="metadata"></audio></div>';
+  }
+  else if(m.type==='doc'){
+    html+='<a class="doc-msg" href="'+m.url+'" download="'+esc(m.name||'arquivo')+'" style="text-decoration:none;color:inherit"><span class="di"><svg class="ic" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span><span><b>'+esc(m.name||'Documento')+'</b><span>'+fmtSize(m.size||0)+' • toque para baixar</span></span></a>';
+  }
+  else if(m.type==='loc'){
+    html+='<a class="loc-msg" href="'+m.url+'" target="_blank" rel="noopener"><span class="loc-pin"><span class="di"><svg class="ic" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span><b style="display:block;font-size:14px">Localização atual</b><span style="font-size:12.5px;color:var(--muted)">'+esc(m.text)+'</span></span></span></a>';
+  }
+  html+='<span class="msg-meta">'+fmtClock(m.ts)+' <span class="ticks">✓</span></span>';
+  if(!m.deleted)html+='<button class="msg-menu-btn" onclick="toggleMsgMenu(event,\''+m.id+'\')">▾</button><div class="dropdown msg-dropdown" id="mm-'+m.id+'"><button onclick="startReply(\''+m.id+'\')">Responder</button>'+(m.type==='text'?'<button onclick="copyMsg(\''+m.id+'\')">Copiar</button><button onclick="shareMsg(\''+m.id+'\')">Compartilhar</button>':'')+((m.type==='image'||m.type==='video'||m.type==='doc')?'<button onclick="downloadMsg(\''+m.id+'\')">Baixar</button>':'')+'<button class="dgr" onclick="deleteMsg(\''+m.id+'\')">Apagar</button></div>';
+  d.innerHTML=html;
+  var au=d.querySelector('audio');
+  if(au){au.addEventListener('timeupdate',function(){var f=$('afill-'+m.id);if(f&&au.duration)f.style.width=(au.currentTime/au.duration*100)+'%';var du=$('adur-'+m.id);if(du)du.textContent=fmtDur(au.currentTime)});au.addEventListener('ended',function(){var f=$('afill-'+m.id);if(f)f.style.width='0%';var du=$('adur-'+m.id);if(du)du.textContent=fmtDur(m.dur||0)})}
+  return d;
+}
+function viewImage(src){$('imgViewerImg').src=src;$('imgViewer').classList.add('open')}
+
+/* ---------- ENVIAR ---------- */
+function nowTs(){return Date.now()}
+function pushMsg(partial){
+  var c=getChat(activeId);if(!c)return null;
+  var m=Object.assign({id:Date.now()+Math.floor(Math.random()*9999),f:'me',ts:nowTs()},partial);
+  if(replyTo){m.replyTo=replyTo;cancelReply()}
+  c.msgs.push(m);renderMessages();renderChats();updateStorageLabel();
+  return m;
+}
+function autoGrow(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,110)+'px'}
+var ICON_MIC='<svg class="ic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>';
+var ICON_SEND='<svg class="ic" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>';
+function toggleSend(){$('sendBtn').innerHTML=$('msgInput').value.trim()?ICON_SEND:ICON_MIC}
+function handleSend(){if($('msgInput').value.trim())sendMsg();else startRecording()}
+function sendMsg(){
+  var inp=$('msgInput');var txt=inp.value.trim();if(!txt||!activeId)return;
+  pushMsg({type:'text',text:txt});
+  inp.value='';autoGrow(inp);toggleSend();inp.focus();
+}
+
+/* responder / copiar / apagar / baixar */
+function toggleMsgMenu(ev,mid){ev.stopPropagation();var wasOpen=$('mm-'+mid).classList.contains('open');closeMenus();if(!wasOpen)$('mm-'+mid).classList.add('open')}
+function startReply(mid){
+  var c=getChat(activeId);var m=null;c.msgs.forEach(function(x){if(String(x.id)===String(mid))m=x});if(!m)return;
+  replyTo={who:me.name,text:msgSummary(m)};
+  $('replyWho').textContent=me.name;$('replyText').textContent=msgSummary(m);
+  $('replyBar').classList.add('open');closeMenus();$('msgInput').focus();
+}
+function cancelReply(){replyTo=null;var rb=$('replyBar');if(rb)rb.classList.remove('open')}
+function copyMsg(mid){
+  var c=getChat(activeId);var m=null;c.msgs.forEach(function(x){if(String(x.id)===String(mid))m=x});if(!m)return;
+  closeMenus();
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(m.text||'').then(function(){toast('Mensagem copiada')},function(){toast('Não foi possível copiar')})}
+  else toast('Cópia não disponível neste navegador');
+}
+function shareMsg(mid){
+  var c=getChat(activeId);var m=null;c.msgs.forEach(function(x){if(String(x.id)===String(mid))m=x});closeMenus();if(!m)return;
+  if(!navigator.share){toast('Compartilhar não está disponível neste navegador');return}
+  if(m.type==='text'){navigator.share({text:m.text}).catch(function(){})}
+  else if(m.url){
+    fetch(m.url).then(function(r){return r.blob()}).then(function(b){
+      var f=new File([b],m.name||('arquivo-'+m.id),{type:b.type||'application/octet-stream'});
+      if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(function(){});
+      else navigator.share({text:msgSummary(m)}).catch(function(){});
+    }).catch(function(){toast('Não foi possível compartilhar este arquivo')});
+  }
+}
+function deleteMsg(mid){
+  var c=getChat(activeId);closeMenus();
+  askConfirm('Apagar mensagem','Esta mensagem será apagada desta conversa.','Apagar',function(){
+    c.msgs.forEach(function(x){if(String(x.id)===String(mid)){x.deleted=true;x.text='';}});renderMessages();renderChats();toast('Mensagem apagada');
+  });
+}
+function downloadMsg(mid){
+  var c=getChat(activeId);var m=null;c.msgs.forEach(function(x){if(String(x.id)===String(mid))m=x});closeMenus();if(!m||!m.url)return;
+  var a=document.createElement('a');a.href=m.url;a.download=m.name||('arquivo-'+m.id);document.body.appendChild(a);a.click();a.remove();
+}
+
+/* ---------- ANEXOS ---------- */
+function pickMedia(){closeMenus();$('mediaFile').click()}
+function pickDoc(){closeMenus();$('docFile').click()}
+function onMediaPicked(inp){
+  var files=Array.prototype.slice.call(inp.files||[]);inp.value='';
+  var caption=$('msgInput').value.trim();
+  files.forEach(function(f,i){
+    var url=URL.createObjectURL(f);
+    var type=f.type.indexOf('video')===0?'video':'image';
+    pushMsg({type:type,url:url,text:i===0?caption:'',name:f.name,size:f.size});
+  });
+  if(files.length){$('msgInput').value='';autoGrow($('msgInput'));toggleSend();toast(files.length>1?files.length+' arquivos enviados':'Arquivo enviado')}
+}
+function onDocPicked(inp){
+  var f=inp.files[0];inp.value='';if(!f)return;
+  pushMsg({type:'doc',url:URL.createObjectURL(f),name:f.name,size:f.size});
+  toast('Documento enviado');
+}
+function sendLocation(){
+  closeMenus();
+  if(!navigator.geolocation){toast('Localização não disponível neste aparelho');return}
+  toast('Obtendo sua localização…');
+  navigator.geolocation.getCurrentPosition(function(pos){
+    var la=pos.coords.latitude,lo=pos.coords.longitude;
+    pushMsg({type:'loc',url:'https://www.google.com/maps?q='+la+','+lo,text:la.toFixed(5)+', '+lo.toFixed(5)});
+    toast('Localização enviada');
+  },function(){toast('Não foi possível obter a localização. Verifique a permissão do aparelho.')},{timeout:12000});
+}
+
+/* ---------- CONTATOS DO APARELHO E CONEXÕES ---------- */
+var importedCount=0;
+function importContacts(){
+  if(!navigator.contacts||!navigator.contacts.select){
+    setConn('Contacts',false,'Este navegador não libera a agenda — crie as conversas manualmente');
+    toast('Este navegador não libera a agenda do aparelho (no Android com Chrome funciona). Criando conversa manual.');
+    openNew('person');
+    return;
+  }
+  navigator.contacts.select(['name','tel','email','icon'],{multiple:true}).then(function(list){
+    if(!list||!list.length){toast('Nenhum contato escolhido');return}
+    var added=0;
+    list.forEach(function(ct){
+      var name=(ct.name&&ct.name[0])||(ct.tel&&ct.tel[0])||'Contato';
+      var tel=(ct.tel&&ct.tel[0])||'';
+      var email=(ct.email&&ct.email[0])||'';
+      var digits=tel.replace(/\D/g,'');
+      var exists=chats.some(function(c){return (digits&&c.tel&&c.tel.replace(/\D/g,'')===digits)||(c.fromContacts&&c.name===name)});
+      if(exists)return;
+      var nc={id:Date.now()+Math.floor(Math.random()*99999),name:name,photo:null,photoSize:0,group:false,color:COLORS[chats.length%COLORS.length],fav:false,muted:false,msgs:[],created:Date.now(),fromContacts:true,tel:tel,email:email};
+      chats.unshift(nc);added++;
+      var iconBlob=(ct.icon&&ct.icon[0])||null;
+      if(iconBlob){var r=new FileReader();r.onload=function(){nc.photo=r.result;nc.photoSize=iconBlob.size;renderChats()};r.readAsDataURL(iconBlob)}
+    });
+    importedCount+=added;
+    closeModal('newModal');
+    renderChats();refreshConnStatus();
+    toast(added?added+' contato(s) importado(s) da sua agenda':'Esses contatos já estavam na lista');
+  }).catch(function(){toast('A agenda foi fechada sem escolher contatos')});
+}
+function setConn(key,on,text){
+  var d=$('conn'+key+'Dot'),s=$('conn'+key+'State'),b=$('conn'+key+'Btn');
+  if(d)d.classList.toggle('on',!!on);
+  if(s&&text)s.textContent=text;
+  if(b){b.textContent=on?'Conectado':'Conectar';b.classList.toggle('on',!!on)}
+}
+function refreshConnStatus(){
+  if(!('contacts' in navigator))setConn('Contacts',false,'Este navegador não libera a agenda — crie as conversas manualmente');
+  else if(importedCount>0)setConn('Contacts',true,importedCount+' contato(s) importado(s) da sua agenda');
+  if(!navigator.permissions||!navigator.permissions.query)return;
+  var pairs=[['camera','Camera','Câmera'],['microphone','Mic','Microfone'],['geolocation','Loc','Localização'],['notifications','Notif','Notificações']];
+  pairs.forEach(function(p){
+    try{
+      navigator.permissions.query({name:p[0]}).then(function(st){
+        if(st.state==='granted')setConn(p[1],true,p[2]+' liberada(o) neste aparelho');
+        else if(st.state==='denied')setConn(p[1],false,p[2]+' bloqueada(o) nas configurações do navegador');
+        else setConn(p[1],false,'Toque em Conectar para liberar');
+        st.onchange=function(){refreshConnStatus()};
+      }).catch(function(){});
+    }catch(e){}
+  });
+}
+function connectCamera(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('Câmera não disponível neste aparelho');return}
+  navigator.mediaDevices.getUserMedia({video:true}).then(function(s){
+    s.getTracks().forEach(function(t){t.stop()});
+    setConn('Camera',true,'Câmera liberada neste aparelho');toast('Câmera conectada');refreshConnStatus();
+  }).catch(function(){toast('Permissão de câmera negada');refreshConnStatus()});
+}
+function connectMic(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('Microfone não disponível neste aparelho');return}
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
+    s.getTracks().forEach(function(t){t.stop()});
+    setConn('Mic',true,'Microfone liberado neste aparelho');toast('Microfone conectado');refreshConnStatus();
+  }).catch(function(){toast('Permissão de microfone negada');refreshConnStatus()});
+}
+function connectLoc(){
+  if(!navigator.geolocation){toast('Localização não disponível neste aparelho');return}
+  toast('Obtendo sua localização…');
+  navigator.geolocation.getCurrentPosition(function(){
+    setConn('Loc',true,'Localização liberada neste aparelho');toast('Localização conectada');refreshConnStatus();
+  },function(){toast('Não foi possível obter a localização. Verifique a permissão do aparelho.');refreshConnStatus()},{timeout:12000});
+}
+
+/* ---------- CÂMERA ---------- */
+var camStream=null,camFacing='user';
+function stopCamStream(){if(camStream){camStream.getTracks().forEach(function(t){t.stop()});camStream=null}}
+function openCamera(){
+  closeMenus();
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('Câmera não disponível neste aparelho');return}
+  openModal('cameraModal');
+  navigator.mediaDevices.getUserMedia({video:{facingMode:camFacing},audio:false}).then(function(s){
+    camStream=s;$('camVideo').srcObject=s;
+  }).catch(function(){closeCamera();toast('Permissão de câmera negada ou câmera indisponível')});
+}
+function flipCamera(){camFacing=camFacing==='user'?'environment':'user';stopCamStream();openCamera()}
+function capturePhoto(){
+  var v=$('camVideo');if(!v.videoWidth){toast('A câmera ainda está abrindo');return}
+  var cv=$('camCanvas');cv.width=v.videoWidth;cv.height=v.videoHeight;
+  cv.getContext('2d').drawImage(v,0,0);
+  var url=cv.toDataURL('image/jpeg',0.85);
+  closeCamera();
+  pushMsg({type:'image',url:url,text:'',name:'foto-'+Date.now()+'.jpg',size:Math.round(url.length*0.75)});
+  toast('Foto enviada');
+}
+function closeCamera(){stopCamStream();closeModal('cameraModal')}
+
+/* ---------- ÁUDIO: GRAVAR E OUVIR ---------- */
+var recorder=null,recChunks=[],recStart=0,recTimer=null,recStream=null;
+function startRecording(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==='undefined'){toast('Gravação de áudio não disponível neste aparelho');return}
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
+    recStream=s;recChunks=[];
+    recorder=new MediaRecorder(s);
+    recorder.ondataavailable=function(e){if(e.data&&e.data.size)recChunks.push(e.data)};
+    recorder.onstop=function(){
+      if(recStream){recStream.getTracks().forEach(function(t){t.stop()});recStream=null}
+    };
+    recorder.start();recStart=Date.now();
+    $('composerBox').style.display='none';$('sendBtn').style.display='none';$('recBar').classList.add('open');
+    $('recTime').textContent='0:00';
+    recTimer=setInterval(function(){$('recTime').textContent=fmtDur((Date.now()-recStart)/1000)},250);
+  }).catch(function(){toast('Permissão de microfone negada ou microfone indisponível')});
+}
+function stopRecording(send){
+  if(!recorder)return;
+  var dur=(Date.now()-recStart)/1000;
+  clearInterval(recTimer);$('recBar').classList.remove('open');$('composerBox').style.display='flex';$('sendBtn').style.display='grid';
+  var rec=recorder;recorder=null;
+  rec.onstop=function(){
+    if(recStream){recStream.getTracks().forEach(function(t){t.stop()});recStream=null}
+    if(send&&dur>=0.6){
+      var blob=new Blob(recChunks,{type:rec.mimeType||'audio/webm'});
+      pushMsg({type:'audio',url:URL.createObjectURL(blob),dur:dur,size:blob.size});
+    } else if(send){toast('Áudio muito curto — segure um pouco mais')}
+  };
+  rec.stop();
+}
+function cancelRecording(){if(recorder){recChunks=[];stopRecording(false);toast('Gravação cancelada')}}
+function toggleAudio(btn,mid){
+  var au=$('audio-'+mid);if(!au)return;
+  document.querySelectorAll('audio').forEach(function(a){if(a!==au&&!a.paused)a.pause()});
+  if(au.paused){au.play()}else{au.pause()}
+}
+function seekAudio(ev,mid){
+  var au=$('audio-'+mid);if(!au||!au.duration)return;
+  var r=ev.currentTarget.getBoundingClientRect();
+  au.currentTime=au.duration*((ev.clientX-r.left)/r.width);
+}
+
+/* ---------- EMOJIS ---------- */
+function buildEmojis(){
+  var g=$('emojiGrid');
+  EMOJIS.forEach(function(e){
+    var b=document.createElement('button');b.textContent=e;b.type='button';
+    b.onclick=function(){insertEmoji(e)};
+    g.appendChild(b);
+  });
+}
+function insertEmoji(e){
+  var inp=$('msgInput');var s=inp.selectionStart||inp.value.length;
+  inp.value=inp.value.slice(0,s)+e+inp.value.slice(inp.selectionEnd||s);
+  inp.focus();autoGrow(inp);toggleSend();
+}
+
+/* ---------- PAINÉIS E MENUS ---------- */
+function closeMenus(){document.querySelectorAll('.dropdown.open,.attach-menu.open,.emoji-panel.open').forEach(function(x){x.classList.remove('open')})}
+function togglePanel(id,ev){ev.stopPropagation();var el=$(id);var was=el.classList.contains('open');closeMenus();if(!was)el.classList.add('open')}
+function toggleMenu(id,ev){ev.stopPropagation();var el=$(id);var was=el.classList.contains('open');closeMenus();if(!was)el.classList.add('open')}
+document.addEventListener('click',function(e){if(!e.target.closest('.dropdown')&&!e.target.closest('.attach-menu')&&!e.target.closest('.emoji-panel')&&!e.target.closest('.msg'))closeMenus()});
+
+/* ---------- MENU DA CONVERSA ---------- */
+function toggleFav(){var c=getChat(activeId);if(!c)return;c.fav=!c.fav;$('favMenuBtn').textContent=c.fav?'Desfavoritar conversa':'Favoritar conversa';closeMenus();renderChats();toast(c.fav?'Conversa favoritada':'Conversa desfavoritada')}
+function toggleMute(){var c=getChat(activeId);if(!c)return;c.muted=!c.muted;$('muteMenuBtn').textContent=c.muted?'Reativar notificações':'Silenciar notificações';closeMenus();renderChats();toast(c.muted?'Conversa silenciada':'Notificações reativadas')}
+function askClearChat(){closeMenus();askConfirm('Limpar conversa','Todas as mensagens desta conversa serão apagadas.','Limpar',function(){var c=getChat(activeId);c.msgs=[];renderMessages();renderChats();updateStorageLabel();toast('Conversa limpa')})}
+function askDeleteChat(){closeMenus();askConfirm('Apagar conversa','A conversa e todas as mensagens dela serão apagadas.','Apagar',function(){chats=chats.filter(function(c){return c.id!==activeId});activeId=null;showPane('empty');if(window.innerWidth<900)closeChat();renderChats();updateStorageLabel();toast('Conversa apagada')})}
+function openContactInfo(){
+  var c=getChat(activeId);if(!c)return;
+  var av=$('ciAvatar');av.outerHTML=avatarHTML(c).replace('class="avatar','id="ciAvatar" class="avatar');
+  $('ciAvatar').style.width='92px';$('ciAvatar').style.height='92px';$('ciAvatar').style.fontSize='34px';$('ciAvatar').style.margin='0 auto 10px';
+  $('ciName').textContent=c.name;
+  $('ciInfo').textContent=(c.group?'Grupo':'Conversa')+' • criado em '+fmtFullDate(c.created)+' • '+c.msgs.length+' mensagem(ns)';
+  var act=$('ciActions');
+  if(c.tel||c.email){
+    var telDigits=(c.tel||'').replace(/[^+0-9]/g,'');
+    act.style.display='block';
+    act.innerHTML=(c.tel?'<p class="sub" style="margin:0 0 4px">Telefone: '+esc(c.tel)+'</p>':'')+(c.email?'<p class="sub" style="margin:0 0 10px">E-mail: '+esc(c.email)+'</p>':'')+'<div style="display:flex;gap:8px;margin:8px 0 16px;flex-wrap:wrap">'+(c.tel?'<a class="btn" style="text-decoration:none;flex:1" href="tel:'+esc(telDigits)+'">Ligar</a><a class="btn ghost" style="text-decoration:none;flex:1" href="sms:'+esc(telDigits)+'">SMS</a>':'')+(c.email?'<a class="btn ghost" style="text-decoration:none;flex:1" href="mailto:'+esc(c.email)+'">E-mail</a>':'')+'</div>';
+  } else {act.style.display='none';act.innerHTML=''}
+  $('ciRename').value=c.name;
+  openModal('contactModal');
+}
+function saveRename(){
+  var c=getChat(activeId);var n=$('ciRename').value.trim();if(!n){toast('Digite um nome');return}
+  c.name=n;$('convName').textContent=n;$('ciName').textContent=n;renderChats();closeModal('contactModal');toast('Nome atualizado');
+}
+
+/* ---------- BUSCA NA CONVERSA ---------- */
+function toggleConvSearch(){
+  var bar=$('convSearchBar');var open=bar.classList.toggle('open');
+  if(open){$('convSearchInput').focus()}else{$('convSearchInput').value='';$('convSearchCount').textContent='';renderMessages()}
+}
+function searchInConv(){
+  var q=$('convSearchInput').value.trim();
+  if(!q){$('convSearchCount').textContent='';renderMessages();return}
+  var c=getChat(activeId);var n=0;
+  c.msgs.forEach(function(m){if(m.type==='text'&&!m.deleted&&m.text.toLowerCase().indexOf(q.toLowerCase())!==-1)n++});
+  $('convSearchCount').textContent=n?n+' resultado(s)':'nada encontrado';
+  renderMessages(q);
+}
+
+/* ---------- STATUS ---------- */
+function renderMyStatus(){
+  var el=$('myStatusList');el.innerHTML='';
+  var av=$('statusMyAvatar');
+  av.innerHTML=me.photo?'<img src="'+me.photo+'" alt="">':esc(initials(me.name));
+  if(!myStatuses.length){el.innerHTML='<p style="padding:2px 16px;color:var(--muted);font-size:14px">Você ainda não publicou nenhum status.</p>';return}
+  var title=document.createElement('div');title.className='section-title';title.textContent='Meus status publicados';el.appendChild(title);
+  myStatuses.slice().reverse().forEach(function(s){
+    var d=document.createElement('button');d.className='status-row';
+    d.innerHTML='<div class="ring"><div class="avatar" style="background:'+(s.color||'#6a7175')+'">'+(s.type==='text'?'<span style="font-size:19px;font-weight:800">T</span>':(me.photo?'<img src="'+me.photo+'" alt="">':esc(initials(me.name))))+'</div></div><div style="text-align:left"><div style="font-weight:500">'+(s.type==='text'?esc(s.text):(s.type==='video'?'Vídeo':'Foto'))+'</div><div style="font-size:13px;color:var(--muted)">'+fmtFullDate(s.ts)+'</div></div>';
+    d.onclick=function(){openStatusViewer(myStatuses.indexOf(s))};
+    el.appendChild(d);
+  });
+}
+function addStatusFile(inp){
+  var f=inp.files[0];inp.value='';if(!f)return;
+  var url=URL.createObjectURL(f);
+  myStatuses.push({id:Date.now(),type:f.type.indexOf('video')===0?'video':'image',url:url,size:f.size,ts:Date.now()});
+  renderMyStatus();updateStorageLabel();toast('Status publicado');
+}
+var statusTextColor='#075e54';
+function openTextStatus(){$('statusText').value='';openModal('textStatusModal')}
+function pickStatusColor(btn){statusColor=btn.dataset.c;document.querySelectorAll('#statusColorSeg button').forEach(function(b){b.classList.remove('active')});btn.classList.add('active')}
+function publishTextStatus(){
+  var t=$('statusText').value.trim();if(!t){toast('Escreva a frase do status');return}
+  myStatuses.push({id:Date.now(),type:'text',text:t,color:statusColor,size:0,ts:Date.now()});
+  closeModal('textStatusModal');renderMyStatus();toast('Status publicado');
+}
+var svIndex=0,svTimer=null,svStart=0,svRAF=null;
+function openStatusViewer(i){
+  if(!myStatuses.length)return;
+  svIndex=i;var s=myStatuses[i];
+  $('statusViewer').classList.add('open');
+  $('svAvatar').innerHTML=me.photo?'<img src="'+me.photo+'" alt="">':esc(initials(me.name));
+  $('svTime').textContent=fmtFullDate(s.ts);
+  var prog=$('svProgress');prog.innerHTML='';
+  myStatuses.forEach(function(x,j){var seg=document.createElement('i');seg.innerHTML='<b id="svb-'+j+'" style="width:'+(j<svIndex?'100%':'0%')+'"></b>';prog.appendChild(seg)});
+  var body=$('svBody');body.innerHTML='';
+  var dur=5000;
+  if(s.type==='image'){var im=document.createElement('img');im.src=s.url;im.alt='Meu status';body.appendChild(im)}
+  else if(s.type==='video'){var vd=document.createElement('video');vd.src=s.url;vd.autoplay=true;vd.playsInline=true;vd.controls=false;body.appendChild(vd);vd.onloadedmetadata=function(){dur=Math.max(1000,(vd.duration||5)*1000);runSvProgress(dur)};vd.onended=function(){nextStatus()}}
+  else{var dv=document.createElement('div');dv.className='sv-text';dv.textContent=s.text;dv.style.background=s.color;dv.style.width='100%';dv.style.height='100%';dv.style.display='grid';dv.style.placeItems='center';body.appendChild(dv)}
+  body.onclick=function(e){if(e.clientX>window.innerWidth/2)nextStatus();else prevStatus()};
+  if(s.type!=='video')runSvProgress(dur);
+}
+function runSvProgress(dur){
+  cancelAnimationFrame(svRAF);clearTimeout(svTimer);svStart=Date.now();
+  var bar=$('svb-'+svIndex);
+  function step(){var p=Math.min(1,(Date.now()-svStart)/dur);if(bar)bar.style.width=(p*100)+'%';if(p<1)svRAF=requestAnimationFrame(step)}
+  step();
+  svTimer=setTimeout(nextStatus,dur);
+}
+function nextStatus(){if(svIndex<myStatuses.length-1)openStatusViewer(svIndex+1);else closeStatusViewer()}
+function prevStatus(){if(svIndex>0)openStatusViewer(svIndex-1)}
+function closeStatusViewer(){cancelAnimationFrame(svRAF);clearTimeout(svTimer);$('statusViewer').classList.remove('open');$('svBody').innerHTML=''}
+function deleteCurrentStatus(){
+  var s=myStatuses[svIndex];if(!s)return;
+  myStatuses.splice(svIndex,1);closeStatusViewer();renderMyStatus();updateStorageLabel();toast('Status apagado');
+}
+
+/* ---------- CHAMADAS (câmera e microfone reais) ---------- */
+var callStream=null,callInterval=null,callSec=0,callType='voz',callFacing='user',callChatId=null,callStartTs=0,wakeLock=null;
+function keepScreenAwake(){if('wakeLock' in navigator){navigator.wakeLock.request('screen').then(function(w){wakeLock=w}).catch(function(){})}}
+function releaseScreenAwake(){if(wakeLock){wakeLock.release().catch(function(){});wakeLock=null}}
+function startCall(type){
+  var c=getChat(activeId);if(!c)return;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('Câmera/microfone não disponíveis neste aparelho');return}
+  callType=type;callChatId=c.id;callFacing='user';
+  $('callType').textContent=type==='video'?'vídeo':'voz';
+  $('callName').textContent=c.name;
+  var av=$('callAvatar');av.outerHTML=avatarHTML(c).replace('class="avatar','id="callAvatar" class="avatar');
+  $('callAvatar').style.width='110px';$('callAvatar').style.height='110px';$('callAvatar').style.fontSize='40px';$('callAvatar').style.margin='14px 0 10px';
+  $('callScreen').classList.add('open');$('callScreen').classList.remove('hasvideo');
+  $('callTimer').textContent='iniciando câmera e microfone…';
+  $('callMicBtn').classList.remove('off');$('callCamBtn').classList.remove('off');
+  navigator.mediaDevices.getUserMedia({video:type==='video'?{facingMode:callFacing}:false,audio:true}).then(function(s){
+    callStream=s;callStartTs=Date.now();keepScreenAwake();
+    if(type==='video'){$('localVideo').srcObject=s;$('callScreen').classList.add('hasvideo');$('callAvatar').style.visibility='hidden'}
+    callSec=0;$('callTimer').textContent='00:00';
+    clearInterval(callInterval);
+    callInterval=setInterval(function(){callSec++;$('callTimer').textContent=fmtDur(callSec)},1000);
+  }).catch(function(){
+    endCallScreen();
+    toast('Permissão de câmera/microfone negada ou indisponível');
+  });
+}
+function toggleCallMic(){
+  if(!callStream)return;
+  var t=callStream.getAudioTracks()[0];if(!t)return;
+  t.enabled=!t.enabled;$('callMicBtn').classList.toggle('off',!t.enabled);
+  toast(t.enabled?'Microfone ligado':'Microfone silenciado');
+}
+function toggleCallCam(){
+  if(!callStream)return;
+  var t=callStream.getVideoTracks()[0];
+  if(!t){toast('Esta chamada é só de voz');return}
+  t.enabled=!t.enabled;$('callCamBtn').classList.toggle('off',!t.enabled);
+  $('callScreen').classList.toggle('hasvideo',t.enabled);
+  $('callAvatar').style.visibility=t.enabled?'hidden':'visible';
+}
+function flipCallCamera(){
+  if(callType!=='video'||!callStream){toast('Virar câmera só funciona em chamada de vídeo');return}
+  callFacing=callFacing==='user'?'environment':'user';
+  callStream.getVideoTracks().forEach(function(t){t.stop()});
+  navigator.mediaDevices.getUserMedia({video:{facingMode:callFacing},audio:false}).then(function(s){
+    var nt=s.getVideoTracks()[0];
+    callStream.removeTrack(callStream.getVideoTracks()[0]);callStream.addTrack(nt);
+    $('localVideo').srcObject=callStream;
+  }).catch(function(){toast('Não foi possível virar a câmera')});
+}
+function endCallScreen(){
+  clearInterval(callInterval);releaseScreenAwake();
+  if(callStream){callStream.getTracks().forEach(function(t){t.stop()});callStream=null}
+  $('callScreen').classList.remove('open');$('callScreen').classList.remove('hasvideo');
+  $('callAvatar').style.visibility='visible';
+}
+function endCall(){
+  var dur=callStartTs?Math.round((Date.now()-callStartTs)/1000):0;
+  var c=getChat(callChatId);
+  endCallScreen();callStartTs=0;
+  if(c&&dur>0){callHistory.unshift({chatId:c.id,name:c.name,color:c.color,photo:c.photo,type:callType,ts:Date.now(),dur:dur});renderCalls()}
+  toast('Chamada encerrada'+(dur?' • '+fmtDur(dur):''));
+}
+function renderCalls(){
+  var el=$('callList');el.innerHTML='';
+  if(!callHistory.length){
+    el.innerHTML='<div class="empty-list"><div class="big"><svg class="ic lg" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><h3>Nenhuma chamada ainda</h3><p>Abra uma conversa e toque no telefone ou na câmera para fazer uma chamada com a sua câmera e o seu microfone. As chamadas feitas aparecem aqui, com a duração real.</p></div>';
+    return;
+  }
+  callHistory.forEach(function(h){
+    var d=document.createElement('button');d.className='call-row';
+    d.innerHTML=avatarHTML({name:h.name,color:h.color,photo:h.photo,group:false})+'<div style="flex:1;text-align:left;min-width:0"><div style="font-weight:500">'+esc(h.name)+'</div><div style="font-size:13px;color:var(--muted)">↗ '+fmtFullDate(h.ts)+' • '+(h.type==='video'?'Vídeo':'Voz')+' • '+fmtDur(h.dur)+'</div></div><span class="call-icon">'+(h.type==='video'?'<svg class="ic" viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>':'<svg class="ic" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>')+'</span>';
+    d.onclick=function(){var c=getChat(h.chatId);if(c){showView('chats');openChat(c.id);startCall(h.type)}else toast('Essa conversa não existe mais')};
+    el.appendChild(d);
+  });
+}
+
+/* ---------- PERFIL E AJUSTES ---------- */
+function syncProfileUI(){
+  $('myAvatar').innerHTML=myAvatarHTML();
+  $('myAboutLine').textContent=me.about||'';
+  var pa=$('profileAvatar');pa.innerHTML=me.photo?'<img src="'+me.photo+'" alt="">':esc(initials(me.name));
+  $('profileNameShow').textContent=me.name;
+  $('profileAboutShow').textContent=me.about||'';
+  renderMyStatus();
+}
+function setProfilePhoto(inp){
+  var f=inp.files[0];inp.value='';if(!f)return;
+  me.photoSize=f.size;
+  var r=new FileReader();r.onload=function(){me.photo=r.result;syncProfileUI();updateStorageLabel();toast('Foto do perfil atualizada')};r.readAsDataURL(f);
+}
+function openEditProfile(){$('editMyName').value=me.name;$('editMyAbout').value=me.about;openModal('editProfileModal')}
+function saveProfile(){
+  var n=$('editMyName').value.trim();if(!n){toast('Digite seu nome');return}
+  me.name=n;me.about=$('editMyAbout').value.trim();
+  syncProfileUI();closeModal('editProfileModal');toast('Perfil atualizado');
+}
+function setTheme(t){
+  if(t==='auto')document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme',t);
+  document.querySelectorAll('#themeSeg button').forEach(function(b){b.classList.toggle('active',b.dataset.t===t)});
+}
+function setWallpaper(btn){
+  document.querySelectorAll('#wallSwatches .swatch').forEach(function(b){b.classList.remove('active')});
+  btn.classList.add('active');
+  var m=$('messages');m.style.backgroundColor=btn.dataset.w||'';
+  toast('Papel de parede aplicado');
+}
+function askNotifications(){
+  if(!('Notification' in window)){setConn('Notif',false,'Este navegador não oferece notificações');toast('Notificações não disponíveis neste navegador');return}
+  Notification.requestPermission().then(function(p){
+    if(p==='granted')setConn('Notif',true,'Notificações ativadas neste aparelho');
+    else if(p==='denied')setConn('Notif',false,'Notificações bloqueadas nas configurações do navegador');
+    else setConn('Notif',false,'Permissão não concedida');
+    toast(p==='granted'?'Notificações ativadas':'Permissão de notificação: '+p);
+    refreshConnStatus();
+  });
+}
+function totalUsage(){
+  var total=me.photoSize||0;
+  chats.forEach(function(c){total+=c.photoSize||0;c.msgs.forEach(function(m){total+=m.size||0})});
+  myStatuses.forEach(function(s){total+=s.size||0});
+  return total;
+}
+function updateStorageLabel(){var el=$('storageState');if(el)el.textContent='Em uso nesta sessão: '+fmtSize(totalUsage())+' • toque para detalhes'}
+function showStorage(){
+  askConfirm('Armazenamento','Em uso nesta sessão: '+fmtSize(totalUsage())+' (fotos, vídeos, áudios e documentos que você enviou).\n\nQuer apagar TODOS os dados (conversas, status e chamadas)?','Apagar tudo',function(){
+    chats=[];myStatuses=[];callHistory=[];activeId=null;
+    showPane('empty');
+    renderChats();renderCalls();renderMyStatus();updateStorageLabel();
+    toast('Todos os dados foram apagados');
+  });
+}
+
+/* ---------- K-A.I (assistente: Kai e as IAs) ---------- */
+var PERSONAS={
+  kai:{name:'Kai • K-A.I',role:'K-A.I: a junção de todas as suas IAs em um assistente só',greet:'Oi, chefe. Sou o Kai, o K-A.I — a junção de todas as suas IAs: o Arquiteto, o K-B.D Engenheiro, o K-O.R Construtor, a Forja e o S.O.K. Executo de verdade tudo que existe neste arquivo: criar e abrir conversas, buscar contatos, enviar mensagens, criar grupos, publicar Status, iniciar ligações, abrir a câmera, anexar arquivos, gravar áudio, enviar localização e mexer nos ajustes. Escreva um comando, toque no microfone e fale, ou ative a escuta no ícone de microfone aqui em cima e diga “Kai” antes do comando. Toque em Ajuda para ver a lista.'},
+  arquiteto:{name:'K-A.I • Arquiteto',role:'Arquiteto: pega as ideias e melhora, planeja e organiza',greet:'Arquiteto na área, chefe. Eu pego a sua ideia, melhoro e organizo o plano — e executo qualquer função do K-ONVERSA daqui. É só pedir.'},
+  kbd:{name:'K-B.D • Engenheiro',role:'Engenheiro: monta as lógicas, os dados e a estrutura',greet:'K-B.D aqui, chefe. Sou o Engenheiro: cuido da lógica e dos dados. Peça buscar, contar, organizar ou qualquer função do K-ONVERSA que eu executo.'},
+  kor:{name:'K-O.R • Construtor',role:'Construtor (Core): cria já renderizado, pronto na tela',greet:'K-O.R aqui, chefe. Sou o Construtor: crio já renderizado — conversas, grupos, Status e ajustes aparecem prontos na tela. É só pedir.'},
+  forja:{name:'Forja • Ômega',role:'Ômega: a máquina que gera e conclui as criações',greet:'Forja pronta, chefe. Sou o Ômega: gero e concluo. Diga o comando que eu finalizo aqui no K-ONVERSA.'},
+  sok:{name:'S.O.K.',role:'O sistema operacional do KORVIL: organiza as IAs e as funções',greet:'S.O.K. ativo, chefe. Sou o sistema que organiza todas as IAs e funções deste arquivo. Peça qualquer coisa do K-ONVERSA.'}
+};
+var KAI_HELP='Posso executar de verdade, por texto ou por voz:\n• “Criar conversa com Ana” / “Criar grupo Família”\n• “Abrir conversa com Ana”\n• “Enviar mensagem para Ana: chego às 19h”\n• “Buscar Bruno”\n• “Ligar para Ana” / “Chamada de vídeo com Ana”\n• “Publicar status: Bom dia!”\n• Com uma conversa aberta: “Abrir câmera”, “Anexar foto”, “Anexar documento”, “Gravar áudio”, “Enviar localização”\n• “Tema escuro”, “Tema claro”, “Papel de parede azul”\n• “Quantas conversas eu tenho?” / “Ver conversas”\n• “Falar com o Engenheiro”, “Falar com o Construtor”, “Falar com a Forja”, “Falar com o S.O.K.”\n• “Silenciar conversa com Ana”, “Favoritar conversa com Ana”, “Apagar conversa com Ana”\nTudo roda neste arquivo, com os recursos reais do seu aparelho.';
+var persona='kai',kaiThread=[],pendingKai=null,kaiOpenFlag=false;
+function showPane(which){
+  $('emptyState').style.display=which==='empty'?'flex':'none';
+  $('convWrap').style.display=which==='conv'?'flex':'none';
+  $('kaiWrap').style.display=which==='kai'?'flex':'none';
+  kaiOpenFlag=(which==='kai');
+  if(which!=='kai'&&typeof stopWake==='function')stopWake();
+}
+function openKai(){
+  showPane('kai');
+  $('kaiBackBtn').style.display=window.innerWidth<900?'grid':'none';
+  if(window.innerWidth<900){$('sidebar').classList.add('hidden');$('mainPane').classList.add('open')}
+  if(!kaiThread.length)kaiSay(PERSONAS[persona].greet);
+  renderKaiThread();
+  setTimeout(function(){$('kaiInput').focus()},80);
+}
+function closeKai(){
+  stopWake();
+  showPane(activeId&&getChat(activeId)?'conv':'empty');
+  if(window.innerWidth<900)closeChat();
+}
+function renderKaiThread(){
+  var box=$('kaiMsgs');if(!box)return;box.innerHTML='';
+  kaiThread.forEach(function(m){
+    var d=document.createElement('div');
+    if(m.who==='me'){d.className='msg out';d.innerHTML=esc(m.text)+'<span class="msg-meta">'+fmtClock(m.ts)+'</span>'}
+    else{
+      d.className='msg in';
+      d.innerHTML='<div class="sender" style="color:var(--green-dark)">'+esc(m.name||PERSONAS[persona].name)+'</div>'+esc(m.text)+'<span class="msg-meta">'+fmtClock(m.ts)+'</span>'+(m.confirm?'<div style="display:flex;gap:8px;margin-top:8px;clear:both"><button class="btn" style="padding:8px 16px;min-height:38px;font-size:14px" onclick="kaiConfirm(true)">Sim, pode fazer</button><button class="btn ghost" style="padding:8px 16px;min-height:38px;font-size:14px" onclick="kaiConfirm(false)">Cancelar</button></div>':'');
+    }
+    box.appendChild(d);
+  });
+  box.scrollTop=box.scrollHeight;
+}
+function kaiSay(text,confirm){kaiThread.push({who:'kai',name:PERSONAS[persona].name,text:text,ts:Date.now(),confirm:!!confirm});if(kaiOpenFlag)renderKaiThread()}
+function kaiMe(text){kaiThread.push({who:'me',text:text,ts:Date.now()});renderKaiThread()}
+function setPersona(p){
+  persona=p;
+  document.querySelectorAll('#kaiPersonas .pchip').forEach(function(b){b.classList.toggle('active',b.dataset.p===p)});
+  $('kaiStatus').textContent=PERSONAS[p].role;
+  kaiSay(PERSONAS[p].greet);
+}
+function toggleKaiSend(){$('kaiSendBtn').innerHTML=$('kaiInput').value.trim()?ICON_SEND:ICON_MIC}
+function handleKaiSend(){if($('kaiInput').value.trim())sendKai();else kaiMic()}
+function sendKai(){var v=$('kaiInput').value.trim();if(!v)return;$('kaiInput').value='';autoGrow($('kaiInput'));toggleKaiSend();handleKaiInput(v)}
+function kaiQuick(phrase){handleKaiInput(phrase)}
+function handleKaiInput(text){kaiMe(text);processKai(text)}
+function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()}
+function findChatByName(n){
+  n=norm(n);if(!n)return null;var best=null;
+  chats.forEach(function(c){if(norm(c.name)===n)best=c});
+  if(best)return best;
+  chats.forEach(function(c){if(!best&&norm(c.name).indexOf(n)!==-1)best=c});
+  return best;
+}
+function kaiCreateChat(name,group){
+  name=String(name||'').trim();if(!name)return;
+  var nc={id:Date.now()+Math.floor(Math.random()*999),name:name,photo:null,photoSize:0,group:!!group,color:COLORS[chats.length%COLORS.length],fav:false,muted:false,msgs:[],created:Date.now()};
+  chats.unshift(nc);openChat(nc.id);
+  toast('K-A.I: '+(group?'grupo':'conversa')+' “'+name+'” criado(a)');
+}
+function kaiSendTo(chatId,text){
+  var c=getChat(chatId);if(!c)return;
+  openChat(chatId);
+  pushMsg({type:'text',text:text});
+  toast('K-A.I: mensagem enviada para '+c.name);
+}
+function kaiPublishStatus(text){
+  myStatuses.push({id:Date.now(),type:'text',text:text,color:statusColor,size:0,ts:Date.now()});
+  renderMyStatus();updateStorageLabel();
+  kaiSay('Status publicado, chefe: “'+text+'”. Ele está na aba Atualizações.');
+}
+function kaiConfirm(ok){
+  var p=pendingKai;pendingKai=null;
+  kaiThread.forEach(function(m){m.confirm=false});
+  if(!p||(p.type!=='confirmDelete'&&p.type!=='confirmClear')){renderKaiThread();return}
+  if(!ok){kaiSay('Cancelado, chefe. Não mexi em nada.');return}
+  var c=getChat(p.chatId);
+  if(p.type==='confirmDelete'){
+    chats=chats.filter(function(x){return x.id!==p.chatId});
+    if(activeId===p.chatId){activeId=null;if(kaiOpenFlag)showPane('kai');else showPane('empty')}
+    renderChats();updateStorageLabel();
+    kaiSay('Conversa '+(c?'com '+c.name:'')+' apagada, com todas as mensagens.');
+  }else{
+    if(c){c.msgs=[];renderMessages();renderChats();updateStorageLabel();kaiSay('Conversa com '+c.name+' limpa: todas as mensagens foram apagadas.')}
+  }
+}
+function processKai(raw){
+  raw=String(raw||'').trim();if(!raw)return;
+  var t=norm(raw),m;
+  if(pendingKai){
+    if(t==='cancelar'||t==='cancela'||t==='nao'){var pc=pendingKai;pendingKai=null;if(pc.type==='confirmDelete'||pc.type==='confirmClear'){kaiThread.forEach(function(x){x.confirm=false})}kaiSay('Cancelado, chefe.');return}
+    var p=pendingKai;pendingKai=null;
+    if((p.type==='confirmDelete'||p.type==='confirmClear')&&/^(sim|pode|confirmar|confirmo|isso|ok|apaga|limpa)$/.test(t)){pendingKai=p;kaiConfirm(true);return}
+    if(p.type==='createName'){kaiCreateChat(raw,false);return}
+    if(p.type==='groupName'){kaiCreateChat(raw,true);return}
+    if(p.type==='statusText'){kaiPublishStatus(raw);return}
+    if(p.type==='msgText'){kaiSendTo(p.chatId,raw);return}
+    if(p.type==='msgTarget'){var ct=findChatByName(raw);if(ct){pendingKai={type:'msgText',chatId:ct.id};kaiSay('O que eu envio para '+ct.name+'?')}else{pendingKai=p;kaiSay('Não achei “'+raw+'” nas suas conversas. Diga outro nome ou “cancelar”.')}return}
+    if(p.type==='callTarget'){var cc=findChatByName(raw);if(cc){openChat(cc.id);startCall(p.callType);toast('K-A.I: ligando para '+cc.name)}else{pendingKai=p;kaiSay('Não achei “'+raw+'” nas suas conversas. Diga outro nome ou “cancelar”.')}return}
+    pendingKai=p;
+  }
+  if(/(ajuda|o que voce (pode|sabe) fazer|comandos|funcoes|o que da pra fazer)/.test(t)){kaiSay(KAI_HELP);return}
+  if(/(quem e voce|o que voce faz|seu papel|sobre voce|quem e o)/.test(t)){kaiSay(PERSONAS[persona].role+'. Faço parte do K-A.I e executo as funções reais deste arquivo — diga “ajuda” para ver os comandos.');return}
+  m=t.match(/(falar com|modo|chamar|trocar para|ativar|ativa)\s+(o\s+|a\s+)?(arquiteto|engenheiro|construtor|forja|sok|kbd|kor|kai)/);
+  if(m){var mp={arquiteto:'arquiteto',engenheiro:'kbd',construtor:'kor',forja:'forja',sok:'sok',kbd:'kbd',kor:'kor',kai:'kai'};setPersona(mp[m[3]]||'kai');return}
+  if(/quant[oa]s?\s/.test(t)){
+    if(t.indexOf('conversa')!==-1){kaiSay('Você tem '+chats.length+' conversa(s) criada(s) neste K-ONVERSA.');return}
+    if(t.indexOf('mensage')!==-1){var tot=0;chats.forEach(function(c){tot+=c.msgs.length});kaiSay('Você já enviou '+tot+' mensagem(ns) no total, somando todas as conversas.');return}
+    if(t.indexOf('contato')!==-1){var nc2=chats.filter(function(c){return c.fromContacts}).length;kaiSay('Você importou '+nc2+' contato(s) da agenda do aparelho.');return}
+    if(t.indexOf('status')!==-1){kaiSay('Você publicou '+myStatuses.length+' status nesta sessão.');return}
+    if(t.indexOf('ligac')!==-1||t.indexOf('chamada')!==-1){kaiSay('Você fez '+callHistory.length+' ligação(ões) nesta sessão.');return}
+  }
+  if(t.indexOf('mensagem')!==-1&&/(enviar|envie|mandar|mande|envia|manda)/.test(t)||/^(mandar|enviar|mande|envie|manda|envia)\s+.+\s+(para|pra)\s+/.test(t)){
+    m=raw.match(/mensagem\s+(?:para|pra)\s+(.+?)\s*[:\-]\s*(.+)$/i);
+    if(m){var c1=findChatByName(m[1]);if(c1){kaiSendTo(c1.id,m[2].trim())}else kaiSay('Não achei “'+m[1].trim()+'” nas suas conversas, chefe. Crie a conversa ou importe o contato da agenda.');return}
+    m=raw.match(/(?:para|pra)\s+(.+?)\s+dizendo\s+(.+)$/i);
+    if(m){var c2=findChatByName(m[1]);if(c2){kaiSendTo(c2.id,m[2].trim())}else kaiSay('Não achei “'+m[1].trim()+'” nas suas conversas, chefe.');return}
+    m=raw.match(/(?:mandar|enviar|mande|envie|manda|envia)\s+(.+?)\s+(?:para|pra)\s+(.+)$/i);
+    if(m&&t.indexOf('mensagem')===-1){var c3=findChatByName(m[2]);if(c3){kaiSendTo(c3.id,m[1].trim())}else kaiSay('Não achei “'+m[2].trim()+'” nas suas conversas, chefe.');return}
+    m=raw.match(/mensagem\s+(?:para|pra)\s+(.+)$/i);
+    if(m){var c4=findChatByName(m[1]);if(c4){pendingKai={type:'msgText',chatId:c4.id};kaiSay('O que eu envio para '+c4.name+'?')}else kaiSay('Não achei “'+m[1].trim()+'” nas suas conversas, chefe.');return}
+    if(activeId&&getChat(activeId)){pendingKai={type:'msgText',chatId:activeId};kaiSay('O que eu envio para '+getChat(activeId).name+'?');return}
+    pendingKai={type:'msgTarget'};kaiSay('Para quem eu envio a mensagem, chefe?');return;
+  }
+  if(/(criar|novo|nova|fazer|adicionar)\s+(um\s+|uma\s+)?grupo/.test(t)){
+    m=raw.match(/grupo\s+(?:chamado\s+|de\s+nome\s+|:\s*)?(.+)$/i);
+    var gn=m&&m[1]?m[1].trim():'';
+    if(gn&&norm(gn)!=='grupo'){kaiCreateChat(gn,true)}else{pendingKai={type:'groupName'};kaiSay('Qual o nome do grupo, chefe?')}
+    return;
+  }
+  if(/(criar|nova|novo|fazer|adicionar)\s+(um\s+|uma\s+)?conversa/.test(t)){
+    m=raw.match(/conversa\s+(?:com\s+|para\s+|pra\s+|chamada\s+|de\s+nome\s+|:\s*)?(.+)$/i);
+    var cn=m&&m[1]?m[1].trim():'';
+    if(cn&&norm(cn)!=='conversa'){kaiCreateChat(cn,false)}else{pendingKai={type:'createName'};kaiSay('Com quem é a conversa, chefe? Me diga o nome do contato.')}
+    return;
+  }
+  if(/(ligar|ligue|chamar|chamada|ligacao)/.test(t)&&t.indexOf('camera')===-1){
+    var vt=t.indexOf('video')!==-1?'video':'voz';
+    m=raw.match(/(?:para|pra|com)\s+(.+)$/i);
+    var target=m?findChatByName(m[1]):(activeId?getChat(activeId):null);
+    if(target){openChat(target.id);startCall(vt);toast('K-A.I: ligando para '+target.name)}
+    else if(m){kaiSay('Não achei “'+m[1].trim()+'” nas suas conversas, chefe.')}
+    else{pendingKai={type:'callTarget',callType:vt};kaiSay('Para quem eu ligo, chefe?')}
+    return;
+  }
+  if(t.indexOf('status')!==-1&&/(publicar|postar|criar|fazer|colocar|status)/.test(t)){
+    m=raw.match(/status\s*(?::\s*|\s+)(.+)$/i);
+    var st=m&&m[1]?m[1].trim():'';
+    if(st&&norm(st)!=='status'){kaiPublishStatus(st)}else{pendingKai={type:'statusText'};kaiSay('Qual a frase do status, chefe?')}
+    return;
+  }
+  if(/tema\s+escuro|modo\s+escuro/.test(t)){setTheme('dark');kaiSay('Tema escuro aplicado, chefe.');return}
+  if(/tema\s+claro|modo\s+claro/.test(t)){setTheme('light');kaiSay('Tema claro aplicado, chefe.');return}
+  if(/tema\s+automatico|modo\s+automatico/.test(t)){setTheme('auto');kaiSay('Tema automático aplicado: segue o aparelho.');return}
+  if(t.indexOf('papel de parede')!==-1){
+    var walls={'padrao':'','verde':'#dcedc8','azul':'#dbeafe','lilas':'#f3e5f5','roxo':'#f3e5f5','areia':'#ece5dd','grafite':'#37474f','cinza':'#37474f'};
+    var wk=null;Object.keys(walls).forEach(function(k){if(t.indexOf(k)!==-1)wk=k});
+    if(wk!==null){var btn=null;document.querySelectorAll('#wallSwatches .swatch').forEach(function(b){if(b.dataset.w===walls[wk])btn=b});if(btn){setWallpaper(btn);kaiSay('Papel de parede aplicado nas conversas, chefe.')}else kaiSay('Não achei essa cor de papel de parede.')}
+    else kaiSay('Qual cor, chefe? Tenho: padrão, verde, azul, lilás, areia e grafite.');
+    return;
+  }
+  if(/(abrir|liga|ligar|ativar)\s+(a\s+)?camera|tirar\s+(uma\s+)?foto/.test(t)){
+    if(activeId&&getChat(activeId)){openCamera();kaiSay('Câmera aberta, chefe. Tire a foto que ela entra na conversa com '+getChat(activeId).name+'.')}
+    else kaiSay('Abra ou crie uma conversa primeiro, chefe — a foto vai para a conversa aberta.');
+    return;
+  }
+  if(t.indexOf('anexar')!==-1||/(enviar|mandar)\s+(uma\s+)?(foto|video|documento|arquivo)/.test(t)){
+    if(!(activeId&&getChat(activeId))){kaiSay('Abra ou crie uma conversa primeiro, chefe — o anexo vai para a conversa aberta.');return}
+    if(t.indexOf('documento')!==-1||t.indexOf('arquivo')!==-1){pickDoc();kaiSay('Escolha o documento no aparelho, chefe — ele entra na conversa.')}
+    else{pickMedia();kaiSay('Escolha a foto ou o vídeo no aparelho, chefe — ele entra na conversa.')}
+    return;
+  }
+  if(/(gravar|enviar|mandar)\s+(um\s+)?audio/.test(t)){
+    if(activeId&&getChat(activeId)){var ac=getChat(activeId);openChat(ac.id);setTimeout(function(){startRecording()},150);toast('K-A.I: gravando áudio para '+ac.name)}
+    else kaiSay('Abra ou crie uma conversa primeiro, chefe — o áudio vai para a conversa aberta.');
+    return;
+  }
+  if(t.indexOf('localizacao')!==-1){
+    if(activeId&&getChat(activeId)){sendLocation();kaiSay('Enviando a sua localização real do GPS para '+getChat(activeId).name+', chefe.')}
+    else kaiSay('Abra ou crie uma conversa primeiro, chefe — a localização vai para a conversa aberta.');
+    return;
+  }
+  if(/(apagar|excluir|deletar)\s+(a\s+)?conversa/.test(t)){
+    m=raw.match(/(?:apagar|excluir|deletar)\s+(?:a\s+)?(?:conversa\s+)?(?:com\s+|de\s+|do\s+|da\s+)?(.+)$/i);
+    var cd=m?findChatByName(m[1]):(activeId?getChat(activeId):null);
+    if(cd){pendingKai={type:'confirmDelete',chatId:cd.id};kaiSay('Apago a conversa com '+cd.name+' e todas as mensagens dela?',true)}
+    else kaiSay('Não achei essa conversa, chefe.');
+    return;
+  }
+  if(/limpar\s+(a\s+)?conversa/.test(t)){
+    m=raw.match(/limpar\s+(?:a\s+)?(?:conversa\s+)?(?:com\s+|de\s+|do\s+|da\s+)?(.+)$/i);
+    var cl=(m&&norm(m[1])!=='conversa')?findChatByName(m[1]):(activeId?getChat(activeId):null);
+    if(cl){pendingKai={type:'confirmClear',chatId:cl.id};kaiSay('Limpo todas as mensagens da conversa com '+cl.name+'?',true)}
+    else kaiSay('Não achei essa conversa, chefe.');
+    return;
+  }
+  if(/(silenciar|favoritar|desfavoritar)\s/.test(t)){
+    m=raw.match(/(?:silenciar|favoritar|desfavoritar)\s+(?:a\s+)?(?:conversa\s+)?(?:com\s+|de\s+|do\s+|da\s+)?(.+)$/i);
+    var cs=m?findChatByName(m[1]):null;
+    if(cs){
+      if(t.indexOf('silenciar')!==-1){cs.muted=true;renderChats();kaiSay('Conversa com '+cs.name+' silenciada, chefe.')}
+      else if(t.indexOf('desfavoritar')!==-1){cs.fav=false;renderChats();kaiSay('Conversa com '+cs.name+' desfavoritada.')}
+      else{cs.fav=true;renderChats();kaiSay('Conversa com '+cs.name+' favoritada, chefe.')}
+    }else kaiSay('Não achei essa conversa, chefe.');
+    return;
+  }
+  if(/(meu nome e|mudar meu nome|trocar meu nome|me chamo)/.test(t)){
+    m=raw.match(/(?:nome\s+(?:e|para|pra)\s+|chamo\s+)(.+)$/i);
+    if(m&&m[1]){me.name=m[1].trim();syncProfileUI();kaiSay('Pronto, chefe. Seu nome no perfil agora é '+me.name+'.')}
+    else kaiSay('Qual nome eu coloco no seu perfil, chefe?');
+    return;
+  }
+  if(/(buscar|procurar|pesquisar|busca|procura|achar|encontrar)\s+/.test(t)){
+    m=raw.match(/(?:buscar|procurar|pesquisar|busca|procura|achar|encontrar)\s+(.+)$/i);
+    var q=m?m[1].trim():'';
+    if(q){
+      var found=chats.filter(function(c){return norm(c.name).indexOf(norm(q))!==-1});
+      $('searchInput').value=q;showView('chats');closeKai();renderChats();
+      toast('K-A.I: '+found.length+' conversa(s) encontrada(s) para “'+q+'”');
+    }else kaiSay('Buscar o quê, chefe?');
+    return;
+  }
+  if(/(abrir|abre|mostrar|mostra|entrar)\s/.test(t)){
+    m=raw.match(/(?:abrir|abre|mostrar|mostra|entrar)\s+(?:a\s+)?(?:conversa\s+)?(?:com\s+|de\s+|do\s+|da\s+)?(.+)$/i);
+    var an=m?m[1].trim():'';
+    if(an&&norm(an)!=='conversas'&&norm(an)!=='conversa'){
+      var ca=findChatByName(an);
+      if(ca){openChat(ca.id);toast('K-A.I: conversa com '+ca.name+' aberta')}
+      else kaiSay('Não achei “'+an+'” nas suas conversas, chefe. Quer que eu crie? Diga “criar conversa com '+an+'”.');
+      return;
+    }
+  }
+  if(/(minhas conversas|ver conversas|listar conversas|mostrar conversas|quais conversas|lista de conversas)/.test(t)){
+    if(!chats.length){kaiSay('Você ainda não tem conversas, chefe. Diga “criar conversa com…” ou importe os contatos da agenda.');return}
+    kaiSay('Suas conversas, chefe: '+chats.map(function(c){return c.name}).join(', ')+'. Para abrir uma, diga “abrir conversa com…” o nome.');
+    return;
+  }
+  kaiSay('Não entendi esse comando, chefe. Eu executo as funções reais do K-ONVERSA — diga “ajuda” para ver a lista do que sei fazer.');
+}
+
+/* ---------- K-A.I: VOZ (microfone e palavra Kai) ---------- */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+var recog=null,wakeOn=false,awaitingCmd=false;
+function beep(){
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    beep.ctx=beep.ctx||new AC();
+    var o=beep.ctx.createOscillator(),g=beep.ctx.createGain();
+    o.frequency.value=880;g.gain.value=0.12;o.connect(g);g.connect(beep.ctx.destination);
+    o.start();g.gain.exponentialRampToValueAtTime(0.001,beep.ctx.currentTime+0.25);o.stop(beep.ctx.currentTime+0.3);
+  }catch(e){}
+}
+function kaiMic(){
+  if(!SR){toast('Reconhecimento de voz não disponível neste navegador (funciona no Chrome/Android)');return}
+  stopWake();
+  var r=new SR();r.lang='pt-BR';r.interimResults=true;r.maxAlternatives=1;
+  $('kaiStatus').textContent='Ouvindo… fale o comando';
+  r.onresult=function(e){
+    var fin='',inter='';
+    for(var i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)fin+=e.results[i][0].transcript;else inter+=e.results[i][0].transcript}
+    $('kaiInput').value=(fin||inter);autoGrow($('kaiInput'));toggleKaiSend();
+    if(fin){try{r.stop()}catch(err){}handleKaiInput(fin.trim())}
+  };
+  r.onerror=function(e){$('kaiStatus').textContent=PERSONAS[persona].role;if(e.error==='not-allowed')toast('Permissão de microfone negada')};
+  r.onend=function(){if(!wakeOn)$('kaiStatus').textContent=PERSONAS[persona].role};
+  try{r.start()}catch(e){}
+}
+function toggleWake(){if(wakeOn)stopWake();else startWake()}
+function startWake(){
+  if(!SR){toast('Reconhecimento de voz não disponível neste navegador (funciona no Chrome/Android)');return}
+  wakeOn=true;awaitingCmd=false;
+  $('kaiWakeBtn').classList.add('on');
+  $('kaiStatus').textContent='Escuta ativa: diga “Kai” e depois o comando';
+  startWakeRecog();
+}
+function startWakeRecog(){
+  if(!wakeOn)return;
+  var r=new SR();r.lang='pt-BR';r.continuous=true;r.interimResults=true;recog=r;
+  r.onresult=function(e){
+    for(var i=e.resultIndex;i<e.results.length;i++){
+      var res=e.results[i],txt=res[0].transcript;
+      if(!awaitingCmd){
+        var ri=txt.search(/\bkai\b/i);
+        if(ri!==-1){
+          beep();awaitingCmd=true;
+          $('kaiStatus').textContent='Kai ouvindo seu comando…';
+          var rest=txt.slice(ri+3).replace(/^[\s,.:;\-]+/,'').trim();
+          if(rest&&res.isFinal){awaitingCmd=false;$('kaiStatus').textContent='Escuta ativa: diga “Kai” e depois o comando';handleKaiInput(rest)}
+        }
+      }else if(res.isFinal){
+        awaitingCmd=false;
+        $('kaiStatus').textContent='Escuta ativa: diga “Kai” e depois o comando';
+        var cmd=txt.trim();if(cmd)handleKaiInput(cmd);
+      }
+    }
+  };
+  r.onerror=function(e){if(e.error==='not-allowed'){stopWake();toast('Permissão de microfone negada')}};
+  r.onend=function(){if(wakeOn)setTimeout(startWakeRecog,350)};
+  try{r.start()}catch(e){}
+}
+function stopWake(){
+  wakeOn=false;awaitingCmd=false;
+  var b=$('kaiWakeBtn');if(b)b.classList.remove('on');
+  if(recog){try{recog.stop()}catch(e){}recog=null}
+}
+
+/* ---------- INÍCIO ---------- */
+window.addEventListener('resize',function(){var b=$('backBtn');if(b)b.style.display=(window.innerWidth<900&&activeId)?'grid':'none';var kb=$('kaiBackBtn');if(kb)kb.style.display=(window.innerWidth<900&&kaiOpenFlag)?'grid':'none'});
+buildEmojis();
+setTheme('auto');
+syncProfileUI();
+renderChats();
+renderCalls();
+renderMyStatus();
+updateStorageLabel();
+toggleSend();
+toggleKaiSend();
+refreshConnStatus();
+</script>
+</body>
+</html>
