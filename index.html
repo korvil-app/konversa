@@ -67,6 +67,14 @@ footer img{width:74px;background:#fff;border-radius:16px;padding:6px}
 .toast.show{transform:translateX(-50%)}
 code{background:#02150a;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--lime)}
 </style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#050b14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="K-ONVERSA">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
 </head>
 <body>
 <header><div class="hbar">
@@ -408,5 +416,6 @@ $("#btnCopiar").onclick = async ()=>{
   catch(e){ toast("Não deu para copiar aqui — usa Baixar arquivo completo."); }
 };
 </script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 </body>
 </html>
