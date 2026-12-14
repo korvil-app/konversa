@@ -1,0 +1,10 @@
+{
+ "ia": "K-ONVERSA",
+ "automacoes": [
+  {
+   "nome": "escutar o nome de cada IA em standby",
+   "quando": "sempre, em segundo plano",
+   "salva": "memoria/memoria.json"
+  }
+ ]
+}
