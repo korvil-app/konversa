@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K-ONVERSA — Conversa por voz</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#060612;color:#eef}
+header{padding:18px;background:linear-gradient(120deg,#1b0533,#001a33);border-bottom:2px solid #00e5ff}
+h1{margin:0;font-size:24px}header p{margin:6px 0 0;color:#bcd}
+main{max-width:860px;margin:0 auto;padding:16px;display:grid;gap:14px}
+.cartao{background:#101024;border:1px solid #7b2ff7;border-radius:14px;padding:16px}
+button{background:#7b2ff7;color:#fff;border:0;border-radius:10px;padding:12px 18px;cursor:pointer;font-weight:700;margin:4px 4px 4px 0}
+button:hover{background:#00a8cc}select,input{width:100%;padding:10px;border-radius:10px;border:1px solid #444;background:#0b0b1e;color:#eef;margin:5px 0}
+.modos button{background:#1c1c38}.modos button.ativa{background:#00a8cc}
+#ouvir{font-size:18px;padding:16px 26px;border-radius:999px}
+#transcricao{min-height:160px;background:#0b0b1e;border:1px solid #333;border-radius:10px;padding:12px;line-height:1.6}
+.eu{color:#00e5ff}.ela{color:#ff9de2}.aviso{color:#ffd166}label{font-size:14px;color:#bcd}
+</style></head><body>
+<header><h1>⚡ K-ONVERSA — Conversa por voz</h1>
+<p>Modos live, tradução, entrevista, estudo e especialista. Escuta e fala em português brasileiro, com transcrição na tela. Se o K-O.R capturar algo, eu falo a descrição.</p></header>
+<main>
+<section class="cartao">
+<div class="modos" id="modos"></div>
+<button id="ouvir">🎙 Ouvir</button>
+<button id="parar">Parar de ouvir</button>
+<button id="testarFala">Testar minha fala</button>
+<p id="status" class="aviso"></p>
+<label>Voz<select id="voz"></select></label>
+<label>Velocidade da fala <span id="velValor">1.0</span>
+<input type="range" id="velocidade" min="0.6" max="1.6" step="0.1" value="1"></label>
+</section>
+<section class="cartao"><h2>Transcrição</h2><div id="transcricao"></div></section>
+</main>
+<script src="modulo.js"></script>
+<script>
+var modoAtual='live',estado={passo:0},escuta=null;
+var statusEl=document.getElementById('status'),transcricao=document.getElementById('transcricao');
+var suporte=KonversaVoz.suporteVoz();
+statusEl.textContent=suporte.escuta?
+  'Pronta. Toque em Ouvir e fale.':
+  'Este navegador não reconhece fala. Tente Chrome ou Edge. A fala de saída '+(suporte.fala?'funciona.':'também não é suportada aqui.');
+function opcoesFala(){return{voz:document.getElementById('voz').value||null,
+  velocidade:parseFloat(document.getElementById('velocidade').value)}}
+function registrar(quem,texto){
+  var p=document.createElement('p');p.className=quem==='Você'?'eu':'ela';
+  p.textContent=quem+': '+texto;transcricao.appendChild(p);
+  transcricao.scrollTop=transcricao.scrollHeight;
+}
+function mostrarModos(){
+  document.getElementById('modos').innerHTML=Object.keys(KonversaVoz.MODOS).map(function(id){
+    return '<button data-modo="'+id+'" class="'+(id===modoAtual?'ativa':'')+'">'+KonversaVoz.MODOS[id].nome+'</button>'}).join('');
+  Array.prototype.forEach.call(document.querySelectorAll('#modos button'),function(b){
+    b.onclick=function(){modoAtual=b.dataset.modo;estado={passo:0};mostrarModos();
+      var abertura=KonversaVoz.MODOS[modoAtual].abertura;
+      registrar('K-ONVERSA',abertura);KonversaVoz.falar(abertura,opcoesFala()).catch(function(){})}});
+}
+mostrarModos();
+function carregarVozes(){
+  var vozes=KonversaVoz.listarVozes();
+  var pt=vozes.filter(function(v){return v.idioma.toLowerCase().indexOf('pt')===0});
+  var lista=pt.length?pt:vozes;
+  document.getElementById('voz').innerHTML=lista.length?
+    lista.map(function(v){return '<option value="'+v.nome+'">'+v.nome+' ('+v.idioma+')</option>'}).join(''):
+    '<option value="">Voz padrão do navegador</option>';
+}
+carregarVozes();
+if(window.speechSynthesis)speechSynthesis.onvoiceschanged=carregarVozes;
+document.getElementById('velocidade').oninput=function(e){
+  document.getElementById('velValor').textContent=parseFloat(e.target.value).toFixed(1)};
+document.getElementById('testarFala').onclick=function(){
+  KonversaVoz.falar('Oi, eu sou a K-ONVERSA, a voz do KORVIL.',opcoesFala()).catch(function(e){statusEl.textContent=e.message})};
+document.getElementById('ouvir').onclick=function(){
+  try{
+    escuta=KonversaVoz.criarEscuta({
+      aoComecar:function(){statusEl.textContent='Ouvindo... pode falar.'},
+      aoParar:function(){statusEl.textContent='Parei de ouvir.'},
+      aoErro:function(erro){statusEl.textContent='Erro de escuta: '+erro},
+      aoParcial:function(parcial){statusEl.textContent='Ouvindo: '+parcial},
+      aoTexto:function(texto){
+        registrar('Você',texto);
+        var r=KonversaVoz.responderLocal(modoAtual,texto,estado);
+        estado=r.estado;
+        registrar('K-ONVERSA',r.resposta);
+        KonversaVoz.falar(r.resposta,opcoesFala()).catch(function(){});
+      }});
+    escuta.iniciar();
+  }catch(e){statusEl.textContent=e.message}
+};
+document.getElementById('parar').onclick=function(){if(escuta)escuta.parar()};
+KonversaVoz.escutarCapturas(function(){return Object.assign(opcoesFala(),{
+  aoDescrever:function(descricao){registrar('K-ONVERSA (vendo pelo K-O.R)',descricao)}})});
+</script></body></html>
