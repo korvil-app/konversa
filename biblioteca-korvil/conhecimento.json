@@ -1,0 +1,18 @@
+{
+  "ia": "K-ONVERSA",
+  "nicho": "voz e comunicação",
+  "regra": "conteúdo mora só neste repositório; outras IAs só linkam",
+  "pesquisa": "pesquisar na internet e passar na hora; salvar só o importante com fonte e data",
+  "funcoes": [
+    "Voz em tempo real: ouvir e falar",
+    "Conversa mãos livres",
+    "Tradução ao vivo por voz",
+    "Mensagens, direct e canais",
+    "Ligações de voz e vídeo",
+    "Rede social dos clientes",
+    "Anúncios em todos os apps",
+    "Atendimento e conversão na conversa",
+    "Áudios e arquivos na conversa",
+    "Chamar qualquer IA por voz"
+  ]
+}

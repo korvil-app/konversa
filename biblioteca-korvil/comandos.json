@@ -1,0 +1,59 @@
+{
+  "ia": "K-ONVERSA",
+  "repo": "konversa",
+  "nicho": "voz e comunicação",
+  "comandos": [
+    {
+      "nome": "Voz em tempo real: ouvir e falar",
+      "tipo": "funciona-aqui"
+    },
+    {
+      "nome": "Conversa mãos livres",
+      "tipo": "funciona-aqui"
+    },
+    {
+      "nome": "Tradução ao vivo por voz",
+      "tipo": "funciona-aqui"
+    },
+    {
+      "nome": "Mensagens, direct e canais",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Ligações de voz e vídeo",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Rede social dos clientes",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Anúncios em todos os apps",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Atendimento e conversão na conversa",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Áudios e arquivos na conversa",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Chamar qualquer IA por voz",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    }
+  ],
+  "combinacoes": {
+    "pesquisa": "kbd",
+    "extracao": "klone",
+    "voz": "konversa",
+    "imagem_camera": "kor",
+    "edicao": "keditor",
+    "texto": "kai",
+    "construcao": "forja",
+    "automacao": "sok",
+    "memoria": "alfa",
+    "entrega": "omega"
+  }
+}
