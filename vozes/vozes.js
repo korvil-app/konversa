@@ -7,7 +7,8 @@
     sistemak:{genero:'masculina',tom:1.15,velocidade:1.05},
     omega:{genero:'masculina',tom:0.9,velocidade:1.0},
     kloja:{genero:'feminina',tom:1.1,velocidade:1.05},
-    komfome:{genero:'feminina',tom:1.0,velocidade:1.05}
+    komfome:{genero:'feminina',tom:1.0,velocidade:1.05},
+    kai:{genero:'masculina',tom:0.85,velocidade:0.98}
   };
   function escolherVoz(genero){
     var vs=(window.speechSynthesis?speechSynthesis.getVoices():[]).filter(function(v){return /^pt/i.test(v.lang)});

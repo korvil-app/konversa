@@ -3,10 +3,10 @@
   "regra": "8 vozes masculinas e 8 femininas nas 16 IAs. Cada IA só puxa a voz dela daqui, sem duplicar.",
   "contagem": {
     "femininas": 4,
-    "masculinas": 3,
+    "masculinas": 4,
     "meta_de_cada": 8,
     "faltam_femininas": 4,
-    "faltam_masculinas": 5
+    "faltam_masculinas": 4
   },
   "vozes": {
     "kalma": {
@@ -64,6 +64,14 @@
       "tom": 1.0,
       "velocidade": 1.05,
       "frase": "Eu sou a K-OMFOME, cuido da sua comida e do delivery."
+    },
+    "kai": {
+      "nome": "Kai",
+      "genero": "masculina",
+      "estilo": "voz do próprio Sistema, cibernética e mais robótica, virtual e diferente — frases lidas por ele em 2026-12-17, aguardando arquivo de áudio para clonar/ligar",
+      "tom": 0.85,
+      "velocidade": 0.98,
+      "frase": "Eu sou o Kai, cuido da estratégia do KORVIL."
     }
   }
 }
