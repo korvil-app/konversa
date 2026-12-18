@@ -110,7 +110,7 @@
     var p=PERFIS[ia];
     painel=document.createElement('div');
     painel.id='korvil-chat';
-    painel.style.cssText='position:fixed;right:14px;bottom:84px;z-index:99998;width:min(340px,calc(100vw - 28px));height:min(460px,calc(100dvh - 110px));display:flex;flex-direction:column;background:#0b0618;color:#fff;border:1px solid #7c3aed;border-radius:18px;box-shadow:0 12px 40px #000c;overflow:hidden;font-family:system-ui,sans-serif';
+    painel.style.cssText='position:fixed;right:14px;top:84px;z-index:99998;width:min(340px,calc(100vw - 28px));height:min(460px,calc(100dvh - 110px));display:flex;flex-direction:column;background:#0b0618;color:#fff;border:1px solid #7c3aed;border-radius:18px;box-shadow:0 12px 40px #000c;overflow:hidden;font-family:system-ui,sans-serif';
     painel.innerHTML='<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:#160b33;border-bottom:1px solid #7c3aed66">'
       +'<img src="https://korvil-app.github.io/'+ia+'/icon.svg" alt="" style="width:38px;height:38px;border-radius:50%;object-fit:cover;background:#120a2a">'
       +'<div style="flex:1;min-width:0"><b>'+p.nome+'</b><div style="font-size:12px;opacity:.75">chat da IA · voz dela</div></div>'
@@ -118,6 +118,8 @@
       +'<div id="korvil-chat-msgs" style="flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px"></div>'
       +'<div style="display:flex;gap:8px;padding:10px;border-top:1px solid #7c3aed66">'
       +'<input id="korvil-chat-txt" placeholder="Mensagem para '+p.nome+'..." autocomplete="off" style="flex:1;min-width:0;background:#120a2a;border:1px solid #7c3aed66;border-radius:999px;color:#fff;padding:10px 14px">'
+      +'<label title="Anexar arquivo" style="cursor:pointer;font-size:20px">📎<input id="korvil-chat-anexo" type="file" multiple style="display:none"></label>'
+      +'<button id="korvil-chat-mic" title="Falar com ela" style="background:none;border:0;color:#fff;font-size:20px;cursor:pointer">🎙</button>'
       +'<button id="korvil-chat-enviar" style="background:#7c3aed;border:0;border-radius:999px;color:#fff;font-weight:800;padding:10px 16px;cursor:pointer">Enviar</button></div>';
     document.body.appendChild(painel);
     var msgs=painel.querySelector('#korvil-chat-msgs');
@@ -139,6 +141,8 @@
     }
     painel.querySelector('#korvil-chat-enviar').onclick=enviar;
     painel.querySelector('#korvil-chat-txt').addEventListener('keydown',function(e){if(e.key==='Enter')enviar();});
+    painel.querySelector('#korvil-chat-anexo').onchange=function(ev){Array.prototype.forEach.call(ev.target.files,function(f){bolha('📎 '+f.name+' ('+Math.round(f.size/1024)+' KB)',true);});var r='Arquivo recebido aqui no chat. Eu sou '+p.nome+'.';bolha(r);falar(ia,r);};
+    painel.querySelector('#korvil-chat-mic').onclick=function(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){bolha('Microfone de voz não disponível neste navegador.');return;}var rec=new SR();rec.lang='pt-BR';rec.onresult=function(ev){painel.querySelector('#korvil-chat-txt').value=ev.results[0][0].transcript;enviar();};rec.start();};
     painel.querySelector('#korvil-chat-fechar').onclick=function(){painel.style.display='none';};
   }
   window.KORVIL_CHAT=function(){abrirChat();};
@@ -156,7 +160,7 @@
     img.src='https://korvil-app.github.io/'+ia+'/icon.svg';
     img.alt=PERFIS[ia].nome;
     img.title='Chat e voz da '+PERFIS[ia].nome;
-    img.style.cssText='position:fixed;right:14px;bottom:14px;z-index:99999;width:56px;height:56px;border-radius:50%;cursor:pointer;background:#120a2a;border:2px solid #7c3aed;box-shadow:0 0 18px #7c3aed66;object-fit:cover';
+    img.style.cssText='position:fixed;right:14px;top:14px;z-index:99999;width:56px;height:56px;border-radius:50%;cursor:pointer;background:#120a2a;border:2px solid #7c3aed;box-shadow:0 0 18px #7c3aed66;object-fit:cover';
     img.addEventListener('click',function(){abrirChat();falar(ia);});
     document.body.appendChild(img);
     // Icone/logo da IA que a pagina ja mostra tambem abre o chat dela.
@@ -167,6 +171,7 @@
       existente.addEventListener('click',function(){abrirChat();falar(ia);});
     }
   }
+  if(!window.__korvilCG){var cg=document.createElement('script');cg.src='https://korvil-app.github.io/kor/CG/cg.js';cg.setAttribute('data-pagina',ia);document.head.appendChild(cg);}
   if(document.body) mostrarIcone();
   else document.addEventListener('DOMContentLoaded',mostrarIcone);
 })();

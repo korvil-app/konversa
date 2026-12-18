@@ -1,0 +1,86 @@
+{
+ "tipo": "CV",
+ "dono": "K-ONVERSA",
+ "comandos": [
+  {
+   "id": "cv-01",
+   "nome": "transformar",
+   "acao": "transformar"
+  },
+  {
+   "id": "cv-02",
+   "nome": "girar",
+   "acao": "girar"
+  },
+  {
+   "id": "cv-03",
+   "nome": "parar",
+   "acao": "parar"
+  },
+  {
+   "id": "cv-04",
+   "nome": "abrir asas",
+   "acao": "abrir asas"
+  },
+  {
+   "id": "cv-05",
+   "nome": "voar",
+   "acao": "voar"
+  },
+  {
+   "id": "cv-06",
+   "nome": "ativar ia",
+   "acao": "ativar ia"
+  },
+  {
+   "id": "cv-07",
+   "nome": "confirmar",
+   "acao": "confirmar"
+  },
+  {
+   "id": "cv-08",
+   "nome": "voltar",
+   "acao": "voltar"
+  },
+  {
+   "id": "cv-09",
+   "nome": "menu",
+   "acao": "menu"
+  },
+  {
+   "id": "cv-10",
+   "nome": "ampliar",
+   "acao": "ampliar"
+  },
+  {
+   "id": "cv-11",
+   "nome": "reduzir",
+   "acao": "reduzir"
+  },
+  {
+   "id": "cv-12",
+   "nome": "fechar",
+   "acao": "fechar"
+  },
+  {
+   "id": "cv-13",
+   "nome": "abrir chat",
+   "acao": "abrir chat"
+  },
+  {
+   "id": "cv-14",
+   "nome": "falar comigo",
+   "acao": "falar comigo"
+  },
+  {
+   "id": "cv-15",
+   "nome": "anexar arquivo",
+   "acao": "anexar arquivo"
+  },
+  {
+   "id": "cv-16",
+   "nome": "editar comando",
+   "acao": "editar comando"
+  }
+ ]
+}
