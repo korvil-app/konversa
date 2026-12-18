@@ -8,7 +8,7 @@
     omega:{genero:'feminina',tom:1.0,velocidade:1.0},
     kloja:{genero:'feminina',tom:1.1,velocidade:1.05},
     komfome:{genero:'feminina',tom:1.0,velocidade:1.05},
-    kai:{genero:'masculina',tom:0.85,velocidade:0.98,audio:'kai-voz-sistema.mp3'},
+    kai:{genero:'masculina',tom:0.85,velocidade:0.98,audio:'https://korvil-app.github.io/konversa/vozes/kai-voz-sistema.mp3'},
     sok:{genero:'feminina',tom:1.0,velocidade:1.0},
     kbd:{genero:'masculina',tom:0.9,velocidade:1.0},
     kor:{genero:'masculina',tom:0.9,velocidade:1.0},
@@ -38,5 +38,24 @@
     parar:function(){ if(window.speechSynthesis) speechSynthesis.cancel(); },
     tocar:function(ia){ var p=PERFIS[ia]; if(!p||!p.audio) return false; var a=new Audio(p.audio); a.play(); return true; }
   };
+  // Ligacao por pagina: <script src=".../vozes/vozes.js" data-ia="kai"></script>
+  var iaPagina=(document.currentScript&&document.currentScript.dataset&&document.currentScript.dataset.ia)||null;
+  window.KORVIL_VOZ_IA=iaPagina;
+  window.KORVIL_FALAR=function(texto){ return iaPagina?window.KORVIL_VOZES.falar(iaPagina,texto):false; };
+  // A fala que a pagina ja tinha passa a usar o perfil (genero/tom/velocidade) da IA dela.
+  if(iaPagina&&PERFIS[iaPagina]&&window.speechSynthesis&&!speechSynthesis.__korvilVozes){
+    var falarOriginal=speechSynthesis.speak.bind(speechSynthesis);
+    speechSynthesis.speak=function(u){
+      try{
+        var p=PERFIS[iaPagina];
+        if(u&&(!u.lang||/^pt/i.test(u.lang))){
+          u.lang='pt-BR'; u.pitch=p.tom; u.rate=p.velocidade;
+          var v=escolherVoz(p.genero); if(v) u.voice=v;
+        }
+      }catch(e){}
+      return falarOriginal(u);
+    };
+    speechSynthesis.__korvilVozes=true;
+  }
   if(window.speechSynthesis) speechSynthesis.getVoices();
 })();
