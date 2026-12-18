@@ -68,10 +68,12 @@
     "kai": {
       "nome": "Kai",
       "genero": "masculina",
-      "estilo": "voz do próprio Sistema, cibernética e mais robótica, virtual e diferente — frases lidas por ele em 2026-12-17, aguardando arquivo de áudio para clonar/ligar",
+      "estilo": "voz do próprio Sistema, só levemente robótica/cibernética",
       "tom": 0.85,
       "velocidade": 0.98,
-      "frase": "Eu sou o Kai, cuido da estratégia do KORVIL."
+      "frase": "Eu sou o Kai, cuido da estratégia do KORVIL.",
+      "audio": "kai-voz-sistema.mp3",
+      "audio_origem": "arquivo enviado pelo Sistema em 2026-12-17"
     }
   }
 }

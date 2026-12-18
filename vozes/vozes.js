@@ -8,7 +8,7 @@
     omega:{genero:'masculina',tom:0.9,velocidade:1.0},
     kloja:{genero:'feminina',tom:1.1,velocidade:1.05},
     komfome:{genero:'feminina',tom:1.0,velocidade:1.05},
-    kai:{genero:'masculina',tom:0.85,velocidade:0.98}
+    kai:{genero:'masculina',tom:0.85,velocidade:0.98,audio:'kai-voz-sistema.mp3'}
   };
   function escolherVoz(genero){
     var vs=(window.speechSynthesis?speechSynthesis.getVoices():[]).filter(function(v){return /^pt/i.test(v.lang)});
@@ -27,7 +27,8 @@
       var v=escolherVoz(p.genero); if(v) u.voice=v;
       speechSynthesis.speak(u); return true;
     },
-    parar:function(){ if(window.speechSynthesis) speechSynthesis.cancel(); }
+    parar:function(){ if(window.speechSynthesis) speechSynthesis.cancel(); },
+    tocar:function(ia){ var p=PERFIS[ia]; if(!p||!p.audio) return false; var a=new Audio(p.audio); a.play(); return true; }
   };
   if(window.speechSynthesis) speechSynthesis.getVoices();
 })();
