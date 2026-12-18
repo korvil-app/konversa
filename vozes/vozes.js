@@ -110,7 +110,7 @@
     var p=PERFIS[ia];
     painel=document.createElement('div');
     painel.id='korvil-chat';
-    painel.style.cssText='position:fixed;right:14px;top:84px;z-index:99998;width:min(340px,calc(100vw - 28px));height:min(460px,calc(100dvh - 110px));display:flex;flex-direction:column;background:#0b0618;color:#fff;border:1px solid #7c3aed;border-radius:18px;box-shadow:0 12px 40px #000c;overflow:hidden;font-family:system-ui,sans-serif';
+    painel.style.cssText='position:fixed;right:14px;bottom:84px;z-index:99998;width:min(340px,calc(100vw - 28px));height:min(460px,calc(100dvh - 110px));display:flex;flex-direction:column;background:#0b0618;color:#fff;border:1px solid #7c3aed;border-radius:18px;box-shadow:0 12px 40px #000c;overflow:hidden;font-family:system-ui,sans-serif';
     painel.innerHTML='<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:#160b33;border-bottom:1px solid #7c3aed66">'
       +'<img src="https://korvil-app.github.io/'+ia+'/icon.svg" alt="" style="width:38px;height:38px;border-radius:50%;object-fit:cover;background:#120a2a">'
       +'<div style="flex:1;min-width:0"><b>'+p.nome+'</b><div style="font-size:12px;opacity:.75">chat da IA · voz dela</div></div>'
@@ -151,7 +151,7 @@
     var proprio=lancadorProprio();
     if(proprio){
       proprio.id='korvil-voz-icone';
-      proprio.title='Chat e voz da '+PERFIS[ia].nome;
+      proprio.title='Chat e voz da '+PERFIS[ia].nome;proprio.style.top='auto';proprio.style.bottom='14px';proprio.style.right='14px';proprio.style.left='auto';
       proprio.addEventListener('click',function(){falar(ia);});
       return;
     }
@@ -160,7 +160,7 @@
     img.src='https://korvil-app.github.io/'+ia+'/icon.svg';
     img.alt=PERFIS[ia].nome;
     img.title='Chat e voz da '+PERFIS[ia].nome;
-    img.style.cssText='position:fixed;right:14px;top:14px;z-index:99999;width:56px;height:56px;border-radius:50%;cursor:pointer;background:#120a2a;border:2px solid #7c3aed;box-shadow:0 0 18px #7c3aed66;object-fit:cover';
+    img.style.cssText='position:fixed;right:14px;bottom:14px;z-index:99999;width:56px;height:56px;border-radius:50%;cursor:pointer;background:#120a2a;border:2px solid #7c3aed;box-shadow:0 0 18px #7c3aed66;object-fit:cover';
     img.addEventListener('click',function(){abrirChat();falar(ia);});
     document.body.appendChild(img);
     // Icone/logo da IA que a pagina ja mostra tambem abre o chat dela.
