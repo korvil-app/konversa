@@ -1,0 +1,38 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K-ONVERSA — Criar modelo de voz</title>
+<style>body{margin:0;background:#05030d;color:#eef;font-family:system-ui;padding:18px}h1{color:#22d3ee}.card{background:#120a2a;border:1px solid #7c3aed;border-radius:16px;padding:16px;margin:14px 0}input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #7c3aed;background:#0b0620;color:#fff;box-sizing:border-box}button{background:#7c3aed;color:#fff;border:0;padding:13px 18px;border-radius:12px;margin:6px 4px;font-weight:700}#drop{border:2px dashed #22d3ee;border-radius:16px;padding:28px;text-align:center}.modelo{border-top:1px solid #333;padding:10px 0}</style></head>
+<body><h1>⚡ K-ONVERSA — Criar modelo de voz</h1>
+<p>Central original de vozes do KORVIL. Crie, grave, arraste áudio, teste e salve seu modelo.</p>
+<div class="card"><h2>Novo modelo</h2>
+<input id="nome" placeholder="Nome do modelo, ex.: Voz do Kai">
+<select id="genero"><option value="feminina">Feminina</option><option value="masculina">Masculina</option></select>
+<select id="ia"><option value="">Sem IA por enquanto</option><option>kalma</option><option>kafortunado</option><option>ktp</option><option>sistemak</option><option>kloja</option><option>komfome</option><option>kai</option><option>kbd</option><option>kor</option><option>alfa</option><option>forja</option><option>sok</option><option>omega</option><option>konversa</option><option>keditor</option><option>klone</option></select>
+<label>Tom (grave ↔ agudo) <input id="tom" type="range" min="0.5" max="1.6" step="0.05" value="1"></label>
+<label>Velocidade <input id="vel" type="range" min="0.6" max="1.4" step="0.05" value="1"></label>
+<textarea id="frase" placeholder="Frase de teste">Eu sou uma IA do KORVIL, vamos evoluir juntos.</textarea>
+<label><input type="checkbox" id="permissao" style="width:auto"> Tenho permissão para usar esta voz</label>
+<div id="drop">Arraste o áudio aqui ou toque para escolher<input id="arquivo" type="file" accept="audio/*" hidden></div>
+<button id="gravar">🎙 Gravar pelo microfone</button><button id="parar" disabled>Parar</button>
+<audio id="player" controls style="width:100%"></audio>
+<button id="testar">▶ Testar voz</button><button id="salvar">💾 Salvar modelo</button><button id="baixar">⬇ Baixar arquivo do modelo</button>
+<p id="status"></p></div>
+<div class="card"><h2>Meus modelos salvos neste aparelho</h2><div id="lista"></div></div>
+<script src="vozes.js"></script>
+<script>
+let audioBlob=null,rec=null,chunks=[];
+const $=id=>document.getElementById(id);
+function status(t){$('status').textContent=t}
+$('drop').onclick=()=>$('arquivo').click();
+$('drop').ondragover=e=>{e.preventDefault()};
+$('drop').ondrop=e=>{e.preventDefault();usar(e.dataTransfer.files[0])};
+$('arquivo').onchange=e=>usar(e.target.files[0]);
+function usar(f){if(!f)return;audioBlob=f;$('player').src=URL.createObjectURL(f);status('Áudio pronto: '+f.name)}
+$('gravar').onclick=async()=>{const s=await navigator.mediaDevices.getUserMedia({audio:true});rec=new MediaRecorder(s);chunks=[];rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=()=>{audioBlob=new Blob(chunks,{type:'audio/webm'});$('player').src=URL.createObjectURL(audioBlob);status('Gravação pronta.')};rec.start();$('gravar').disabled=true;$('parar').disabled=false;status('Gravando...')};
+$('parar').onclick=()=>{rec.stop();$('gravar').disabled=false;$('parar').disabled=true};
+function modelo(){return{nome:$('nome').value||'Meu modelo de voz',genero:$('genero').value,ia:$('ia').value,tom:+$('tom').value,velocidade:+$('vel').value,frase:$('frase').value,temAudio:!!audioBlob,criadoEm:new Date().toISOString()}}
+$('testar').onclick=()=>{if(audioBlob){$('player').play();return}const u=new SpeechSynthesisUtterance($('frase').value);u.lang='pt-BR';u.pitch=+$('tom').value;u.rate=+$('vel').value;const vs=speechSynthesis.getVoices().filter(v=>v.lang.startsWith('pt'));if(vs.length)u.voice=vs[0];speechSynthesis.speak(u)};
+function lista(){const ms=JSON.parse(localStorage.getItem('korvilModelosVoz')||'[]');$('lista').innerHTML=ms.map((m,i)=>'<div class="modelo"><b>'+m.nome+'</b> — '+m.genero+(m.ia?' — '+m.ia:'')+'<br>Tom '+m.tom+' · Velocidade '+m.velocidade+'</div>').join('')||'Nenhum ainda.'}
+$('salvar').onclick=()=>{if(!$('permissao').checked){status('Marque a permissão para usar esta voz.');return}const ms=JSON.parse(localStorage.getItem('korvilModelosVoz')||'[]');ms.push(modelo());localStorage.setItem('korvilModelosVoz',JSON.stringify(ms));lista();status('Modelo salvo neste aparelho. Baixe o arquivo para guardar no repositório.')};
+$('baixar').onclick=()=>{const m=modelo();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(m,null,2)],{type:'application/json'}));a.download=m.nome.replace(/\W+/g,'-').toLowerCase()+'.json';a.click();if(audioBlob){const b=document.createElement('a');b.href=URL.createObjectURL(audioBlob);b.download=m.nome.replace(/\W+/g,'-').toLowerCase()+(audioBlob.type.includes('webm')?'.webm':'.mp3');b.click()}status('Arquivo baixado. Envie para a pasta vozes do repositório konversa ou mande aqui que eu adiciono.')};
+lista();
+</script></body></html>
