@@ -1,13 +1,61 @@
 {
   "dona": "K-ONVERSA",
   "regra": "8 vozes masculinas e 8 femininas nas 16 IAs. Cada IA só puxa a voz dela daqui, sem duplicar.",
-  "contagem": {"femininas": 2, "masculinas": 2, "meta_de_cada": 8},
+  "contagem": {
+    "femininas": 2,
+    "masculinas": 3,
+    "meta_de_cada": 8,
+    "faltam_femininas": 6,
+    "faltam_masculinas": 5
+  },
   "vozes": {
-    "kalma": {"nome":"K-ALMA","genero":"feminina","estilo":"mais ou menos 40 anos, um pouco mais grossa/grave, tipo doutora, madura e firme","tom":0.8,"velocidade":0.95,"frase":"Eu sou a K-ALMA, cuido da sua saúde e beleza."},
-    "kafortunado": {"nome":"K-AFORTUNADO","genero":"feminina","estilo":"mais grave, quente e relaxada, finanças e negócios","tom":0.75,"velocidade":0.95,"frase":"Eu sou o K-AFORTUNADO, cuido das suas finanças e do seu salário."},
-    "ktp": {"nome":"K-TP","genero":"masculina","estilo":"homem personal trainer, voz muito grave, forte, séria e profissional","tom":0.55,"velocidade":0.95,"frase":"Eu sou o K-TP, cuido do seu treinamento e do Projeto Transformação."},
-    "sistemak": {"nome":"SISTEMA K","genero":"masculina","estilo":"rapaz bem jovem, bem nerd de tecnologia, bem menos grave, descontraído e espirituoso","tom":1.15,"velocidade":1.05,"frase":"Eu sou o SISTEMA K, cuido dos serviços e da tecnologia."},
-    "omega": {"nome":"Ômega","genero":"a confirmar na contagem","estilo":"voz Neighborly Syrup escolhida pelo Sistema","tom":0.9,"velocidade":1.0,"frase":"Eu sou o Ômega, cuido da entrega e do relatório final."},
-    "kloja": {"nome":"K.L","genero":"feminina","estilo":"vendedora simpática focada em vendas da loja — escolha em andamento","tom":1.1,"velocidade":1.05,"frase":"Eu sou a K.L, cuido da loja e das vendas."}
+    "kalma": {
+      "nome": "K-ALMA",
+      "genero": "feminina",
+      "estilo": "mais ou menos 40 anos, um pouco mais grossa/grave, tipo doutora, madura e firme",
+      "tom": 0.8,
+      "velocidade": 0.95,
+      "frase": "Eu sou a K-ALMA, cuido da sua saúde e beleza."
+    },
+    "kafortunado": {
+      "nome": "K-AFORTUNADO",
+      "genero": "feminina",
+      "estilo": "mais grave, quente e relaxada, finanças e negócios",
+      "tom": 0.75,
+      "velocidade": 0.95,
+      "frase": "Eu sou o K-AFORTUNADO, cuido das suas finanças e do seu salário."
+    },
+    "ktp": {
+      "nome": "K-TP",
+      "genero": "masculina",
+      "estilo": "homem personal trainer, voz muito grave, forte, séria e profissional",
+      "tom": 0.55,
+      "velocidade": 0.95,
+      "frase": "Eu sou o K-TP, cuido do seu treinamento e do Projeto Transformação."
+    },
+    "sistemak": {
+      "nome": "SISTEMA K",
+      "genero": "masculina",
+      "estilo": "rapaz bem jovem, bem nerd de tecnologia, bem menos grave, descontraído e espirituoso",
+      "tom": 1.15,
+      "velocidade": 1.05,
+      "frase": "Eu sou o SISTEMA K, cuido dos serviços e da tecnologia."
+    },
+    "omega": {
+      "nome": "Ômega",
+      "genero": "masculina",
+      "estilo": "voz Neighborly Syrup escolhida pelo Sistema",
+      "tom": 0.9,
+      "velocidade": 1.0,
+      "frase": "Eu sou o Ômega, cuido da entrega e do relatório final."
+    },
+    "kloja": {
+      "nome": "K.L",
+      "genero": "feminina",
+      "estilo": "vendedora simpática focada em vendas da loja — escolha em andamento",
+      "tom": 1.1,
+      "velocidade": 1.05,
+      "frase": "Eu sou a K.L, cuido da loja e das vendas."
+    }
   }
 }
