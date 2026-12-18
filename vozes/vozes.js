@@ -97,3 +97,6 @@
   if(document.body) mostrarIcone();
   else document.addEventListener('DOMContentLoaded',mostrarIcone);
 })();
+
+/* Sem aba K-LONE no topo das paginas das IAs (K-LONE e IA tipo browse). */
+(function(){try{var st=document.createElement('style');st.id='korvil-sem-klone-topo';st.textContent='#korvil-faixa a[href*="/klone/"],nav a.opcional[href*="/klone/"]{display:none!important}';(document.head||document.documentElement).appendChild(st);}catch(e){}})();

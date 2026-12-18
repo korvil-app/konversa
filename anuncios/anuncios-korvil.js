@@ -42,3 +42,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   s.setAttribute('data-ia',ia);
   document.body?document.body.appendChild(s):document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(s);});
 }catch(e){}})();
+
+/* Sem aba K-LONE no topo das paginas das IAs (K-LONE e IA tipo browse). */
+(function(){try{var st=document.createElement('style');st.id='korvil-sem-klone-topo';st.textContent='#korvil-faixa a[href*="/klone/"],nav a.opcional[href*="/klone/"]{display:none!important}';(document.head||document.documentElement).appendChild(st);}catch(e){}})();
