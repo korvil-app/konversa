@@ -93,7 +93,7 @@
   function lancadorProprio(){
     var els=document.querySelectorAll('img,button,a,div');
     for(var i=0;i<els.length;i++){
-      var e=els[i]; if(e.id==='korvil-voz-icone'||e.id==='korvil-chat') continue;
+      var e=els[i]; if(e.id==='korvil-voz-icone'||e.id==='korvil-chat'||(e.id&&e.id.indexOf('korvil-')===0)) continue;
       var cs=getComputedStyle(e);
       if(cs.position!=='fixed'||cs.display==='none'||cs.visibility==='hidden') continue;
       var r=e.getBoundingClientRect();
@@ -152,7 +152,8 @@
     if(proprio){
       proprio.id='korvil-voz-icone';
       proprio.title='Chat e voz da '+PERFIS[ia].nome;proprio.style.top='auto';proprio.style.bottom='14px';proprio.style.right='14px';proprio.style.left='auto';
-      proprio.addEventListener('click',function(){falar(ia);});
+      proprio.style.pointerEvents='auto';proprio.style.zIndex='99999';proprio.style.cursor='pointer';
+      proprio.addEventListener('click',function(){abrirChat();falar(ia);});
       return;
     }
     var img=document.createElement('img');
@@ -160,12 +161,12 @@
     img.src='https://korvil-app.github.io/'+ia+'/icon.svg';
     img.alt=PERFIS[ia].nome;
     img.title='Chat e voz da '+PERFIS[ia].nome;
-    img.style.cssText='position:fixed;right:14px;bottom:14px;z-index:99999;width:56px;height:56px;border-radius:50%;cursor:pointer;background:#120a2a;border:2px solid #7c3aed;box-shadow:0 0 18px #7c3aed66;object-fit:cover';
+    img.style.cssText='position:fixed;right:14px;bottom:14px;z-index:2147483000;pointer-events:auto;touch-action:manipulation;width:56px;height:56px;border-radius:50%;cursor:pointer;background:#120a2a;border:2px solid #7c3aed;box-shadow:0 0 18px #7c3aed66;object-fit:cover';
     img.addEventListener('click',function(){abrirChat();falar(ia);});
     document.body.appendChild(img);
     // Icone/logo da IA que a pagina ja mostra tambem abre o chat dela.
     var existente=document.querySelector('img[src*="icon.svg"],img[src*="logotipo"]');
-    if(existente&&!existente.closest('a')){
+    if(existente&&existente.id!=='korvil-voz-icone'&&!existente.closest('a')){
       existente.style.cursor='pointer';
       existente.title='Chat e voz da '+PERFIS[ia].nome;
       existente.addEventListener('click',function(){abrirChat();falar(ia);});
