@@ -2,10 +2,10 @@
   "dona": "K-ONVERSA",
   "regra": "8 vozes masculinas e 8 femininas nas 16 IAs. Cada IA só puxa a voz dela daqui, sem duplicar.",
   "contagem": {
-    "femininas": 3,
+    "femininas": 4,
     "masculinas": 3,
     "meta_de_cada": 8,
-    "faltam_femininas": 5,
+    "faltam_femininas": 4,
     "faltam_masculinas": 5
   },
   "vozes": {
@@ -56,6 +56,14 @@
       "tom": 1.1,
       "velocidade": 1.05,
       "frase": "Eu sou a K.L, cuido da loja e das vendas."
+    },
+    "komfome": {
+      "nome": "K-OMFOME",
+      "genero": "feminina",
+      "estilo": "atendente de delivery jovem adulta, simpática, sem voz aguda, direta",
+      "tom": 1.0,
+      "velocidade": 1.05,
+      "frase": "Eu sou a K-OMFOME, cuido da sua comida e do delivery."
     }
   }
 }
