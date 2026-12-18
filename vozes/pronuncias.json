@@ -1,0 +1,158 @@
+{
+ "dona": "K-ONVERSA",
+ "uso": "Cada IA ativa este reconhecimento; ela cuida de todas as vozes em todos.",
+ "ias": {
+  "kalma": {
+   "nome": "K-ALMA",
+   "pronuncias": [
+    "K-ALMA",
+    "calma",
+    "ca alma",
+    "para calma",
+    "k alma"
+   ]
+  },
+  "kafortunado": {
+   "nome": "K-AFORTUNADO",
+   "pronuncias": [
+    "K-AFORTUNADO",
+    "cafortunado",
+    "k afortunado",
+    "afortunado"
+   ]
+  },
+  "ktp": {
+   "nome": "K-TP",
+   "pronuncias": [
+    "K-TP",
+    "ca te pe",
+    "ktp",
+    "projeto transformação"
+   ]
+  },
+  "sistemak": {
+   "nome": "SISTEMA K",
+   "pronuncias": [
+    "SISTEMA K",
+    "sistema cá",
+    "sistema"
+   ]
+  },
+  "kloja": {
+   "nome": "K.L",
+   "pronuncias": [
+    "K.L",
+    "ca ele",
+    "kl",
+    "kaede",
+    "loja"
+   ]
+  },
+  "komfome": {
+   "nome": "K-OMFOME",
+   "pronuncias": [
+    "K-OMFOME",
+    "com fome",
+    "konfome",
+    "k omfome"
+   ]
+  },
+  "kai": {
+   "nome": "Kai",
+   "pronuncias": [
+    "Kai",
+    "K-A.I",
+    "ca ai",
+    "cai"
+   ]
+  },
+  "kbd": {
+   "nome": "K-B.D",
+   "pronuncias": [
+    "K-B.D",
+    "ca be de",
+    "kbd"
+   ]
+  },
+  "kor": {
+   "nome": "K-O.R",
+   "pronuncias": [
+    "K-O.R",
+    "ca o erre",
+    "kor",
+    "soc olhos"
+   ]
+  },
+  "alfa": {
+   "nome": "Alfa",
+   "pronuncias": [
+    "Alfa",
+    "alpha"
+   ]
+  },
+  "forja": {
+   "nome": "Forja",
+   "pronuncias": [
+    "Forja"
+   ]
+  },
+  "sok": {
+   "nome": "S.O.K.",
+   "pronuncias": [
+    "S.O.K.",
+    "soc",
+    "soque",
+    "sok"
+   ]
+  },
+  "omega": {
+   "nome": "Ômega",
+   "pronuncias": [
+    "Ômega",
+    "omega"
+   ]
+  },
+  "konversa": {
+   "nome": "K-ONVERSA",
+   "pronuncias": [
+    "K-ONVERSA",
+    "conversa",
+    "on verse",
+    "koponversa",
+    "converse"
+   ]
+  },
+  "keditor": {
+   "nome": "K-EDITOR",
+   "pronuncias": [
+    "K-EDITOR",
+    "caitor",
+    "editor"
+   ]
+  },
+  "klone": {
+   "nome": "K-LONE",
+   "pronuncias": [
+    "K-LONE",
+    "clone",
+    "ca lone"
+   ]
+  }
+ },
+ "comandos": [
+  "transformar",
+  "girar",
+  "girar automático",
+  "parar",
+  "abrir asas",
+  "voar",
+  "ativar ia",
+  "aumentar",
+  "diminuir",
+  "adicionar comando",
+  "tirar comando",
+  "mudar comando",
+  "mostrar comandos",
+  "esconder"
+ ]
+}
