@@ -28,21 +28,34 @@
     if(!window.speechSynthesis) return null;
     var p=PERFIS[ia]; if(!p) return null;
     var vs=speechSynthesis.getVoices().filter(function(v){return /^pt/i.test(v.lang)});
+    if(!vs.length) vs=speechSynthesis.getVoices();
     if(!vs.length) return null;
-    var fem=/maria|luciana|francisca|fernanda|camila|vitoria|female|mulher|zira/i;
-    var masc=/daniel|ricardo|felipe|antonio|male|homem|david/i;
+    var fem=/maria|luciana|francisca|fernanda|camila|vitoria|vitória|joana|ines|inês|catarina|female|mulher|zira/i;
+    var masc=/daniel|ricardo|felipe|antonio|antônio|joao|joão|pedro|male|homem|david/i;
     var doGenero=vs.filter(function(v){return (p.genero==='feminina'?fem:masc).test(v.name)});
     var lista=doGenero.length?doGenero:vs;
-    // Cada IA pega uma posicao propria da lista: nao cai todo mundo na mesma voz.
-    return lista[ORDEM.indexOf(ia)%lista.length];
+    // Posicao propria dentro do genero dela: 8 femininas e 8 masculinas,
+    // nenhuma cai na mesma voz da outra quando o aparelho tem vozes variadas.
+    var doMesmoGenero=ORDEM.filter(function(k){return PERFIS[k].genero===p.genero});
+    return lista[doMesmoGenero.indexOf(ia)%lista.length];
   }
   function falar(ia,texto){
     var p=PERFIS[ia]; if(!p||!window.speechSynthesis) return false;
-    speechSynthesis.cancel();
-    var u=new SpeechSynthesisUtterance(texto||p.frase);
-    u.lang='pt-BR'; u.pitch=p.tom; u.rate=p.velocidade;
-    var v=escolherVoz(ia); if(v) u.voice=v;
-    speechSynthesis.speak(u); return true;
+    function dizer(){
+      speechSynthesis.cancel();
+      var u=new SpeechSynthesisUtterance(texto||p.frase);
+      u.lang='pt-BR'; u.pitch=p.tom; u.rate=p.velocidade;
+      var v=escolherVoz(ia); if(v) u.voice=v;
+      speechSynthesis.speak(u);
+    }
+    // Se as vozes do aparelho ainda nao carregaram, espera carregar para
+    // nao sair na voz padrao errada.
+    if(!speechSynthesis.getVoices().length&&speechSynthesis.addEventListener){
+      var feito=false;
+      speechSynthesis.addEventListener('voiceschanged',function(){if(!feito){feito=true;dizer();}});
+      setTimeout(function(){if(!feito){feito=true;dizer();}},600);
+    } else dizer();
+    return true;
   }
   window.KORVIL_VOZES={perfis:PERFIS,falar:falar,
     parar:function(){if(window.speechSynthesis)speechSynthesis.cancel();}};
