@@ -38,7 +38,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var eu=document.currentScript;
   var ia=(eu&&eu.getAttribute('data-ia'))||'konversa';
   var s=document.createElement('script');
-  s.src='https://korvil-app.github.io/konversa/vozes/vozes.js?v=20261218b';
+  s.src='https://korvil-app.github.io/konversa/vozes/vozes.js?v=20261218c';
   s.setAttribute('data-ia',ia);
   document.body?document.body.appendChild(s):document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(s);});
 }catch(e){}})();
