@@ -2,10 +2,10 @@
   "dona": "K-ONVERSA",
   "regra": "8 vozes masculinas e 8 femininas nas 16 IAs. Cada IA só puxa a voz dela daqui, sem duplicar.",
   "contagem": {
-    "femininas": 2,
+    "femininas": 3,
     "masculinas": 3,
     "meta_de_cada": 8,
-    "faltam_femininas": 6,
+    "faltam_femininas": 5,
     "faltam_masculinas": 5
   },
   "vozes": {
@@ -52,7 +52,7 @@
     "kloja": {
       "nome": "K.L",
       "genero": "feminina",
-      "estilo": "vendedora simpática focada em vendas da loja — escolha em andamento",
+      "estilo": "vendedora simpática, prestativa, focada em vendas da loja",
       "tom": 1.1,
       "velocidade": 1.05,
       "frase": "Eu sou a K.L, cuido da loja e das vendas."
