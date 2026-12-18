@@ -28,6 +28,7 @@
 <audio id="player" controls style="width:100%"></audio>
 <button id="testar">▶ Testar voz</button><button id="salvar">💾 Salvar modelo</button><button id="baixar">⬇ Baixar arquivo do modelo</button>
 <p id="status"></p></div>
+<div class="card"><h2>Editar modelo já escolhido de cada IA</h2><p>Escolha a IA acima: o modelo dela carrega aqui. Mude tom, robótico, efeito, ambiente e música, teste e salve. Exemplo: K-TP com ambiente de academia e treino.</p><button id="baixarCentral">⬇ Baixar central atualizada</button></div>
 <div class="card"><h2>Meus modelos salvos neste aparelho</h2><div id="lista"></div></div>
 <script src="vozes.js"></script>
 <script>
@@ -46,5 +47,8 @@ $('testar').onclick=async()=>{if(audioBlob){const ctx=new AudioContext(),buf=awa
 function lista(){const ms=JSON.parse(localStorage.getItem('korvilModelosVoz')||'[]');$('lista').innerHTML=ms.map((m,i)=>'<div class="modelo"><b>'+m.nome+'</b> — '+m.genero+(m.ia?' — '+m.ia:'')+'<br>Tom '+m.tom+' · Velocidade '+m.velocidade+'</div>').join('')||'Nenhum ainda.'}
 $('salvar').onclick=()=>{const ms=JSON.parse(localStorage.getItem('korvilModelosVoz')||'[]');ms.push(modelo());localStorage.setItem('korvilModelosVoz',JSON.stringify(ms));lista();status('Modelo salvo neste aparelho. Baixe o arquivo para guardar no repositório.')};
 $('baixar').onclick=()=>{const m=modelo();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(m,null,2)],{type:'application/json'}));a.download=m.nome.replace(/\W+/g,'-').toLowerCase()+'.json';a.click();if(audioBlob){const b=document.createElement('a');b.href=URL.createObjectURL(audioBlob);b.download=m.nome.replace(/\W+/g,'-').toLowerCase()+(audioBlob.type.includes('webm')?'.webm':'.mp3');b.click()}status('Arquivo baixado. Envie para a pasta vozes do repositório konversa ou mande aqui que eu adiciono.')};
-$('preset').onchange=e=>{if(e.target.value)$('nome').value=e.target.value};lista();
+$('preset').onchange=e=>{if(e.target.value)$('nome').value=e.target.value};let central=null;fetch('vozes.json').then(r=>r.json()).then(j=>central=j).catch(()=>{});
+$('ia').onchange=()=>{const v=central&&central.vozes[$('ia').value];if(!v)return;$('nome').value=v.nome+' — '+v.estilo;$('genero').value=v.genero;$('tom').value=v.tom;$('vel').value=v.velocidade;$('frase').value=v.frase;if(v.ambiente)$('ambiente').value=v.ambiente;if(v.efeito)$('efeito').value=v.efeito;if(v.musica)$('musica').value=v.musica;status('Modelo da IA carregado para editar.')};
+$('baixarCentral').onclick=()=>{if(!central||!$('ia').value){status('Escolha uma IA primeiro.');return}const v=central.vozes[$('ia').value];Object.assign(v,{genero:$('genero').value,tom:+$('tom').value,velocidade:+$('vel').value,frase:$('frase').value,efeito:$('efeito').value,ambiente:$('ambienteLivre').value||$('ambiente').value,musica:$('musica').value});const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(central,null,2)],{type:'application/json'}));a.download='vozes.json';a.click();status('Central atualizada baixada. Suba para a pasta vozes ou me mande aqui.')};
+lista();
 </script></body></html>

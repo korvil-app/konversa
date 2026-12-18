@@ -16,7 +16,10 @@
       "estilo": "mais ou menos 40 anos, um pouco mais grossa/grave, tipo doutora, madura e firme",
       "tom": 0.8,
       "velocidade": 0.95,
-      "frase": "Eu sou a K-ALMA, cuido da sua saúde e beleza."
+      "frase": "Eu sou a K-ALMA, cuido da sua saúde e beleza.",
+      "efeito": "",
+      "ambiente": "",
+      "musica": ""
     },
     "kafortunado": {
       "nome": "K-AFORTUNADO",
@@ -24,7 +27,10 @@
       "estilo": "mais grave, quente e relaxada, finanças e negócios",
       "tom": 0.75,
       "velocidade": 0.95,
-      "frase": "Eu sou o K-AFORTUNADO, cuido das suas finanças e do seu salário."
+      "frase": "Eu sou o K-AFORTUNADO, cuido das suas finanças e do seu salário.",
+      "efeito": "",
+      "ambiente": "",
+      "musica": ""
     },
     "ktp": {
       "nome": "K-TP",
@@ -32,7 +38,10 @@
       "estilo": "homem personal trainer, voz muito grave, forte, séria e profissional",
       "tom": 0.55,
       "velocidade": 0.95,
-      "frase": "Eu sou o K-TP, cuido do seu treinamento e do Projeto Transformação."
+      "frase": "Eu sou o K-TP, cuido do seu treinamento e do Projeto Transformação.",
+      "efeito": "",
+      "ambiente": "academia",
+      "musica": ""
     },
     "sistemak": {
       "nome": "SISTEMA K",
@@ -40,7 +49,10 @@
       "estilo": "rapaz bem jovem, bem nerd de tecnologia, bem menos grave, descontraído e espirituoso",
       "tom": 1.15,
       "velocidade": 1.05,
-      "frase": "Eu sou o SISTEMA K, cuido dos serviços e da tecnologia."
+      "frase": "Eu sou o SISTEMA K, cuido dos serviços e da tecnologia.",
+      "efeito": "",
+      "ambiente": "",
+      "musica": ""
     },
     "omega": {
       "nome": "Ômega",
@@ -48,7 +60,10 @@
       "estilo": "feminina idosa setenta anos professora, voz Coppery Crown escolhida, diferente de todas",
       "tom": 1.0,
       "velocidade": 1.0,
-      "frase": "Eu sou a Ômega, cuido da entrega e do relatório final."
+      "frase": "Eu sou a Ômega, cuido da entrega e do relatório final.",
+      "efeito": "",
+      "ambiente": "",
+      "musica": ""
     },
     "kloja": {
       "nome": "K.L",
@@ -56,7 +71,10 @@
       "estilo": "vendedora simpática, prestativa, focada em vendas da loja",
       "tom": 1.1,
       "velocidade": 1.05,
-      "frase": "Eu sou a K.L, cuido da loja e das vendas."
+      "frase": "Eu sou a K.L, cuido da loja e das vendas.",
+      "efeito": "",
+      "ambiente": "",
+      "musica": ""
     },
     "komfome": {
       "nome": "K-OMFOME",
@@ -64,7 +82,10 @@
       "estilo": "atendente de delivery jovem adulta, simpática, sem voz aguda, direta",
       "tom": 1.0,
       "velocidade": 1.05,
-      "frase": "Eu sou a K-OMFOME, cuido da sua comida e do delivery."
+      "frase": "Eu sou a K-OMFOME, cuido da sua comida e do delivery.",
+      "efeito": "",
+      "ambiente": "",
+      "musica": ""
     },
     "kai": {
       "nome": "Kai",
@@ -74,7 +95,10 @@
       "velocidade": 0.98,
       "frase": "Eu sou o Kai, cuido da estratégia do KORVIL.",
       "audio": "kai-voz-sistema.mp3",
-      "audio_origem": "arquivo enviado pelo Sistema em 2026-12-17"
+      "audio_origem": "arquivo enviado pelo Sistema em 2026-12-17",
+      "efeito": "",
+      "ambiente": "",
+      "musica": ""
     },
     "sok": {
       "nome": "S.O.K.",
@@ -82,7 +106,10 @@
       "estilo": "feminina, voz Elated Garland escolhida, diferente de todas",
       "tom": 1.0,
       "velocidade": 1.0,
-      "frase": "Eu sou a S.O.K., cuido da automação e da orquestração."
+      "frase": "Eu sou a S.O.K., cuido da automação e da orquestração.",
+      "efeito": "",
+      "ambiente": "",
+      "musica": ""
     },
     "kbd": {
       "nome": "K-B.D",
@@ -90,7 +117,10 @@
       "estilo": "homem mais velho, tipo cientista, firme — opção 3 escolhida",
       "tom": 0.9,
       "velocidade": 1.0,
-      "frase": "Eu sou o K-B.D, cuido da lógica, dos dados e dos clientes."
+      "frase": "Eu sou o K-B.D, cuido da lógica, dos dados e dos clientes.",
+      "efeito": "",
+      "ambiente": "",
+      "musica": ""
     },
     "kor": {
       "nome": "K-O.R",
@@ -98,7 +128,10 @@
       "estilo": "masculina média grave tenor, voz Cascata divertida escolhida, diferente de todas",
       "tom": 0.9,
       "velocidade": 1.0,
-      "frase": "Eu sou o K-O.R, cuido dos olhos, da câmera e do visual."
+      "frase": "Eu sou o K-O.R, cuido dos olhos, da câmera e do visual.",
+      "efeito": "",
+      "ambiente": "",
+      "musica": ""
     },
     "alfa": {
       "nome": "Alfa",
@@ -106,7 +139,10 @@
       "estilo": "voz Neighborly Syrup, que era do Ômega — passada para o Alfa pelo Sistema em 2026-12-17",
       "tom": 0.9,
       "velocidade": 1.0,
-      "frase": "Eu sou o Alfa, guardo a fonte e o molde do KORVIL."
+      "frase": "Eu sou o Alfa, guardo a fonte e o molde do KORVIL.",
+      "efeito": "",
+      "ambiente": "",
+      "musica": ""
     },
     "forja": {
       "nome": "Forja",
@@ -114,7 +150,10 @@
       "estilo": "feminina adulta jovem animada e brincalhona, opção 1 — pedido de menina criança ajustado para adulta",
       "tom": 1.0,
       "velocidade": 1.0,
-      "frase": "Eu sou a Forja, cuido de construir os apps e repositórios."
+      "frase": "Eu sou a Forja, cuido de construir os apps e repositórios.",
+      "efeito": "",
+      "ambiente": "",
+      "musica": ""
     },
     "konversa": {
       "nome": "K-ONVERSA",
@@ -122,7 +161,10 @@
       "estilo": "feminina, voz Content Woodland escolhida, diferente de todas",
       "tom": 1.0,
       "velocidade": 1.0,
-      "frase": "Eu sou a K-ONVERSA, cuido da voz, da conversa e dos anúncios."
+      "frase": "Eu sou a K-ONVERSA, cuido da voz, da conversa e dos anúncios.",
+      "efeito": "",
+      "ambiente": "",
+      "musica": ""
     },
     "keditor": {
       "nome": "K-EDITOR",
@@ -130,7 +172,10 @@
       "estilo": "masculina clara e curiosa, opção 2 escolhida, diferente de todas",
       "tom": 0.95,
       "velocidade": 1.0,
-      "frase": "Eu sou o K-EDITOR, cuido do criativo e do vídeo."
+      "frase": "Eu sou o K-EDITOR, cuido do criativo e do vídeo.",
+      "efeito": "",
+      "ambiente": "",
+      "musica": ""
     },
     "klone": {
       "nome": "K-LONE",
@@ -138,7 +183,10 @@
       "estilo": "masculina, voz Ambling Boardwalk escolhida, diferente de todas",
       "tom": 0.9,
       "velocidade": 1.0,
-      "frase": "Eu sou o K-LONE, recrio sites e apps sem plágio."
+      "frase": "Eu sou o K-LONE, recrio sites e apps sem plágio.",
+      "efeito": "",
+      "ambiente": "",
+      "musica": ""
     }
   }
 }
