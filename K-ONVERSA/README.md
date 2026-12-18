@@ -2,8 +2,8 @@
 
 Cada IA do KORVIL tem várias versões. Na K-ONVERSA:
 
-- **K-ONVERSA APP** (com APP): o original do sistema, já feito neste repositório — voz, conversa, comunicação e automação. Não mexer.
-- **K-ONVERSA** (sem APP, esta pasta `K-ONVERSA/`): a versão rede social para os clientes.
+- **Original** (`versoes/original/index.html`): o K-ONVERSA APP do dono — voz, conversa, comunicação e automação.
+- **Rede social** (`versoes/rede-social/index.html`): a versão para os clientes, com `feed/`, `direct/`, `canais/`, `contas/` e `algoritmo/` dentro dela.
 
 Por enquanto a K-ONVERSA combina só duas referências:
 
@@ -24,8 +24,6 @@ Por enquanto a K-ONVERSA combina só duas referências:
 
 ## Pastas
 
-- `canais/` — canais nichados e o conteúdo coerente de cada um
-- `direct/` — versão WhatsApp das mensagens
-- `feed/` — versão Instagram do feed diário e das páginas de uso
-- `algoritmo/` — como o algoritmo reconhece cada conta
+- `versoes/original/` — app original do dono
+- `versoes/rede-social/` — rede social dos clientes (`feed/`, `direct/`, `canais/`, `contas/`, `algoritmo/`)
 - `contas/` — conta automática de aluno e conta manual de visitante
