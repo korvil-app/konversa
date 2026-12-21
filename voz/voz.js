@@ -474,6 +474,7 @@
       '<div id="kov-comando" style="color:#35b6ff;margin-top:8px"></div>' +
       '<input id="kov-campo" type="text" style="width:100%;margin-top:8px" ' +
       'placeholder="Ou escreva aqui: K- K-ONVERSA konector K-LONE Kor K-">' +
+      '<button id="kov-enviar" type="button" style="margin-top:8px">Enviar o que escrevi</button>' +
       '<div id="kov-transcricao" style="margin-top:8px"></div>' +
       '<div id="kov-entendido" style="margin-top:8px"></div>' +
       '<div id="kov-resposta" style="margin-top:8px"></div>' +
@@ -634,6 +635,7 @@
     // personalização salva (principalmente a voz do KORVIL no Kai).
     function falar(texto, quem, enfileirar) {
       if (!("speechSynthesis" in window)) return;
+      try { window.speechSynthesis.resume(); } catch (e) {}
       if (!enfileirar) window.speechSynthesis.cancel();
       var nome = quem && VOZES[quem] ? quem : "K-ONVERSA";
       var cfg = vozDe(nome);
@@ -643,7 +645,14 @@
       fala.rate = cfg.rate;
       var vozAparelho = escolherVozDoAparelho(nome, "pt-BR");
       if (vozAparelho) fala.voice = vozAparelho;
-      window.speechSynthesis.speak(fala);
+      fala.onend = function () { falandoAgora = false; };
+      fala.onerror = function () { falandoAgora = false; };
+      // Depois do cancel, falar no mesmo instante faz o Chrome do
+      // Android engolir a fala; uma espera curta resolve.
+      setTimeout(function () {
+        try { window.speechSynthesis.resume(); } catch (e) {}
+        window.speechSynthesis.speak(fala);
+      }, enfileirar ? 0 : 80);
     }
     function testarVoz(nome) {
       var cfg = vozDe(nome);
@@ -765,7 +774,7 @@
       var rec = new Reconhecimento();
       rec.lang = "pt-BR";
       rec.interimResults = true;
-      rec.continuous = true;
+      rec.continuous = false; // no Android, continuous trava/duplica; reinicia no onend
       ouvindo = rec;
       mostrar("kov-transcricao",
         "Em stand-by, K-LONE escutando… chame qualquer uma ou todas pelo nome, chefe.");
@@ -806,20 +815,50 @@
         processar(texto);
       };
       rec.onerror = function (ev) {
-        mostrar("kov-transcricao",
-          "K-LONE não conseguiu ouvir (" + ev.error +
-          "). Toque em Falar uma vez para permitir o microfone.");
+        if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
+          standBy = false;
+          mostrar("kov-transcricao",
+            "Microfone bloqueado para esta página. Toque no cadeado/" +
+            "ícone ao lado do endereço, permita o microfone e toque " +
+            "em Falar de novo. Ou escreva no campo e toque em Enviar.");
+        } else if (ev.error === "audio-capture") {
+          standBy = false;
+          mostrar("kov-transcricao",
+            "Nenhum microfone encontrado neste aparelho. " +
+            "Escreva no campo e toque em Enviar.");
+        } else if (ev.error !== "no-speech" && ev.error !== "aborted") {
+          mostrar("kov-transcricao",
+            "K-LONE não conseguiu ouvir (" + ev.error +
+            "). Toque em Falar para tentar de novo.");
+        }
       };
       rec.onend = function () {
         ouvindo = null;
-        if (standBy) { try { iniciarEscuta(); } catch (e) {} }
+        if (standBy) {
+          // Espera curta: reiniciar no mesmo instante gera loop de
+          // erro e o botão Falar parece morto.
+          setTimeout(function () {
+            if (standBy && !ouvindo) iniciarEscuta();
+          }, 600);
+        }
       };
       try { rec.start(); } catch (e) { ouvindo = null; return false; }
       return true;
     }
     el("kov-falar").onclick = function () {
       standBy = true;
-      iniciarEscuta();
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.resume(); } catch (e) {}
+      }
+      if (ouvindo) {
+        mostrar("kov-transcricao",
+          "Já estou escutando, chefe. Pode falar.");
+        return;
+      }
+      if (iniciarEscuta()) {
+        mostrar("kov-transcricao",
+          "Escutando… fale agora, chefe. Chame pelo nome ou peça direto.");
+      }
     };
     el("kov-parar").onclick = function () {
       standBy = false;
@@ -827,11 +866,23 @@
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       mostrar("kov-transcricao", "Parado.");
     };
-    // Stand-by ao abrir: se o navegador exigir toque/permissão, basta
-    // tocar em Falar uma vez; depois não precisa apertar botão.
-    standBy = true;
-    iniciarEscuta();
+    // Não auto-inicia sem toque: o navegador bloqueia o microfone sem
+    // gesto do usuário e a escuta entrava em loop de erro, deixando o
+    // botão Falar sem efeito. Toque em Falar uma vez; depois fica em
+    // stand-by escutando e reiniciando sozinha.
+    standBy = false;
+    mostrar("kov-transcricao",
+      "Toque em Falar e permita o microfone. Ou escreva no campo " +
+      "abaixo e toque em Enviar o que escrevi.");
 
+    el("kov-enviar").onclick = function () {
+      var campo = el("kov-campo");
+      if (campo.value.trim()) {
+        processar(campo.value.replace(/^K-\s*/, "").replace(/\s*K-$/, ""));
+      } else {
+        mostrar("kov-transcricao", "Escreva algo no campo primeiro, chefe.");
+      }
+    };
     el("kov-campo").addEventListener("keydown", function (ev) {
       if (ev.key === "Enter" && this.value.trim()) {
         processar(this.value.replace(/^K-\s*/, "").replace(/\s*K-$/, ""));
@@ -871,7 +922,7 @@
             mostrar("kov-entendido",
               "Konector ativado: " + (conexao.linhaKod || COMANDO_KOD));
           });
-        mostrar("kov-transcricao",
+        if (!standBy && !ouvindo) mostrar("kov-transcricao",
           "Konector carregado. Toque em Falar e fale, chefe.");
       } else {
         mostrar("kov-transcricao",
@@ -1216,14 +1267,14 @@
 // configurações, sistema dele; externo abre rede social. Kai página
 // inicial é clone do Gemini junto com Meta, ChatGPT e todas as coisas
 // nele; K-B.D era do Supabase. Mesmo padrão para todos, sem mudar nada
-// e sem mexer nos index originais. Nas duas versões o ícone sempre aparece.
+// e sem mexer nos index originais. Nas duas versões o ícone sempre aparece, padrão no canto direito inferior, o ícone de cada IA, tocando alterna interna/externa.
 (function(){"use strict";if(typeof window==="undefined"||typeof document==="undefined")return;
  var REPO="konversa",ICONE="https://korvil-app.github.io/"+REPO+"/icon.svg";
  function modo(){var q=new URLSearchParams(location.search);if(q.has("externo"))return"externa";if(q.has("interno"))return"interna";return localStorage.getItem("korvil-modo-"+REPO)||"interna";}
  function mostrar(){if(document.getElementById("korvil-icone-"+REPO))return;
   var m=modo(),b=document.createElement("button");b.id="korvil-icone-"+REPO;
   b.title=REPO+" — versão "+m+(m==="interna"?" (só para você)":" (clientes)");
-  b.style.cssText="position:fixed;left:10px;top:10px;z-index:99999;width:46px;height:46px;border-radius:50%;border:2px solid #19b7ff;background:#050b14;padding:2px;cursor:pointer";
+  b.style.cssText="position:fixed;right:14px;bottom:14px;z-index:2147483647;width:46px;height:46px;border-radius:50%;border:2px solid #19b7ff;background:#050b14;padding:2px;cursor:pointer";
   b.innerHTML='<img src="'+ICONE+'" alt="'+REPO+'" style="width:100%;height:100%;border-radius:50%" onerror="this.outerHTML=\'<span style=&quot;color:#19b7ff;font-weight:bold&quot;>K</span>\'">';
   b.onclick=function(){localStorage.setItem("korvil-modo-"+REPO,m==="interna"?"externa":"interna");location.reload();};
   document.body.appendChild(b);
