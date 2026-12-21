@@ -35,6 +35,15 @@
 // ou "sem o Kai"); sem especificação contrária, todas as IAs e funções
 // ficam disponíveis e são usadas as necessárias.
 //
+//
+// TODAS SABEM DE TUDO, SEMPRE EM STAND-BY: todas as IAs sabem todos os
+// conteúdos de todas as coisas que já tiver de tudo em todos os
+// repositórios, internamente. Deixar sempre em stand-by para ativar e
+// usar com outras IAs. Se já estiver conectado (APIs de fora), usa
+// automaticamente. Se não estiver conectado às APIs de fora, continua
+// usando todas as configurações dos arquivos que estamos criando,
+// internamente: já vai ser tipo uma biblioteca gigantesca de cada um.
+//
 // PADRÃO para este e os outros arquivos (modelo para os próximos):
 // escreve o konector, digita em texto normal o que é pra ser feito, e no
 // final fecha a chave com a linguagem KOD (K- no final). Aí ativa a
