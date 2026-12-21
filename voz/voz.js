@@ -53,6 +53,29 @@
 // K- K-ONVERSA konector <texto normal do que é pra ser feito, com o nome
 // das IAs que precisa conectar> K-
 //
+//
+// RECONHECIMENTO DE VOZ POR NOME: ele só chama qualquer uma ou todas, e
+// elas reconhecem automaticamente quando ele chama o nome delas. O nome
+// falado não tem acento, não tem traço, não tem ponto, não tem nada: kai,
+// kor, kbd, genesis, sok, alfa, klone, conversa, kod, armagedom, forja,
+// omfome, editor, escrituario, estrutuario, apocalipse, omega, kl,
+// kuantus, korvil, sistema k, tp, afortunado, alma. Em vez de falar
+// S ponto O ponto K, ele fala SOK, assim, e eles reconhecem também,
+// aparecem, conversam com ele, interagem e tudo mais. Ele pode chamar um,
+// pode chamar dois ao mesmo tempo, pode falar para um, falar para outro,
+// e assim vai: vários nomes na mesma fala são reconhecidos, quem apareceu
+// é mostrado, cada chamado responde e interage, e a fala é direcionada
+// para um ou outro conforme o nome citado no comando. Normaliza o que foi
+// ouvido removendo acentos, traços, pontos e pontuação, reconhece também
+// as formas escritas normalizadas (K-B.D, K-LONE, K-ONVERSA etc.), e
+// "todas", "todos" ou "korvil" chama todas de uma vez. Escutando em
+// stand-by com a página aberta e o microfone permitido, sem apertar botão
+// depois de permitir uma vez: ao reconhecer, mostra quem foi chamado,
+// acende e ativa pelo konector, responde chamando pelo nome e fica
+// esperando o comando. Quem ouve é o K-LONE, chamado pelo konector.
+// Todos interligados, usando todas as coisas quando for preciso; quando
+// ele pedir, já deixar tudo com os konectores e com os códigos KOD.
+//
 // Como usar: colocar UMA linha em qualquer página dele:
 // <script src="https://korvil-app.github.io/konversa/voz/voz.js"></script>
 // A tela da voz aparece sozinha: botão falar/parar, transcrição ao vivo,
@@ -87,20 +110,50 @@
 
   function semAcento(x) {
     return String(x).toLowerCase().normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "");
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, " ").trim();
+  }
+
+  // Nomes falados: sem acento, sem traço, sem ponto, sem nada.
+  var FALADAS = {"genesis":"Gênesis","sok":"S.O.K.","s o k":"S.O.K.",
+    "estrutuario":"Estrutuário","alfa":"ALFA","kor":"Kor","core":"Kor",
+    "k b d":"K-B.D","kbd":"K-B.D","banco de dados":"K-B.D",
+    "klone":"K-LONE","k lone":"K-LONE","lone":"K-LONE","clone":"K-LONE",
+    "konversa":"K-ONVERSA","k onversa":"K-ONVERSA","conversa":"K-ONVERSA",
+    "kod":"KOD","armagedom":"Armagedom","forja":"Forja",
+    "komfome":"K-OMFOME","omfome":"K-OMFOME","k omfome":"K-OMFOME",
+    "com fome":"K-OMFOME","kai":"Kai","k editor":"K-EDITOR",
+    "editor":"K-EDITOR","escrituario":"Escrituário",
+    "apocalipse":"Apocalipse","omega":"Ômega","k l":"K.L","kl":"K.L",
+    "loja":"K.L","kuantus":"K-UANTUS","quantus":"K-UANTUS",
+    "korvil":"KORVIL","sistema k":"SISTEMA K","k tp":"K-TP","tp":"K-TP",
+    "kafortunado":"K-AFORTUNADO","k afortunado":"K-AFORTUNADO",
+    "afortunado":"K-AFORTUNADO","k alma":"K-ALMA","alma":"K-ALMA"};
+
+  function reconhecerNomes(texto) {
+    var alvo = " " + semAcento(texto) + " ";
+    var todas = /\b(todas|todos|korvil)\b/.test(alvo);
+    if (todas) return { nomes: IAS.concat(SETORES), todas: true };
+    var achados = [];
+    Object.keys(FALADAS).sort(function (a, b) { return b.length - a.length; })
+      .forEach(function (fala) {
+        var i = alvo.indexOf(" " + fala + " ");
+        if (i >= 0 && achados.every(function (a) { return a.nome !== FALADAS[fala]; }))
+          achados.push({ nome: FALADAS[fala], i: i });
+      });
+    achados.sort(function (a, b) { return a.i - b.i; });
+    return { nomes: achados.map(function (a) { return a.nome; }), todas: false };
   }
 
   // Interpreta o texto falado/escrito: reconhece nomes de IAs e setores
   // com ou sem acento, em qualquer combinação, e monta a linha KOD.
   function interpretar(texto) {
     var alvo = " " + semAcento(texto) + " ";
-    var achados = [];
-    IAS.concat(SETORES).forEach(function (nome) {
-      var i = alvo.indexOf(semAcento(nome));
-      if (i >= 0) achados.push({ nome: nome, i: i });
+    var reconhecidos = reconhecerNomes(texto);
+    var achados = reconhecidos.nomes.map(function (nome) {
+      return { nome: nome, i: alvo.indexOf(" " + semAcento(nome) + " ") };
     });
-    achados.sort(function (a, b) { return a.i - b.i; });
-    var citados = achados.map(function (a) { return a.nome; });
+    var citados = reconhecidos.nomes;
     // KOD sempre ativo e universal: por padrão, todas as IAs e setores
     // ficam disponíveis e são usados os necessários. Só limita se a
     // descrição/comando especificar: "só/apenas X" usa só os citados;
@@ -123,14 +176,17 @@
     }
     if (!outros.length) outros = ["K-LONE", "Kor", "K-B.D", "Kai"];
     var linhaKod = "K- K-ONVERSA konector " + outros.join(" ") + " K-";
-    return { texto: texto, nomes: ["K-ONVERSA"].concat(outros),
+    return { texto: texto, citados: citados, chamados: citados,
+             todas: reconhecidos.todas,
+             direcionadoPara: citados.length ? citados[0] : null,
+             nomes: ["K-ONVERSA"].concat(outros),
              disponiveis: disponiveis, especificado: especificado,
              excluidos: excluidos, sempreAtivo: true, linhaKod: linhaKod };
   }
 
   // Para teste fora do navegador.
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { interpretar: interpretar, COMANDO_KOD: COMANDO_KOD };
+    module.exports = { interpretar: interpretar, reconhecerNomes: reconhecerNomes, normalizar: semAcento, COMANDO_KOD: COMANDO_KOD };
     return;
   }
   if (typeof window === "undefined" || window.KOnversaVoz) return;
@@ -213,7 +269,13 @@
           ". Todos usam todas as funções de cada um, puxando as " +
           "informações de cada repositório, sem copiar conteúdo pra cá.";
       mostrar("kov-entendido",
+        (entendido.chamados && entendido.chamados.length
+          ? "Apareceu: " + (entendido.todas ? "todas" : entendido.chamados.join(", ")) +
+            " · fala direcionada para: " + (entendido.direcionadoPara || "todas") + " · "
+          : "") +
         "Entendido: " + partes.join(" · ") + " — " + entendido.linhaKod);
+      caixa.style.boxShadow = "0 0 22px #22c55e";
+      setTimeout(function () { caixa.style.boxShadow = ""; }, 4000);
       mostrar("kov-resposta", "K-ONVERSA: " + resposta);
       falar(resposta);
       return resposta;
@@ -242,43 +304,83 @@
     // navegador em pt-BR, transcrição ao vivo, sem baixar modelo.
     var Reconhecimento = window.SpeechRecognition ||
       window.webkitSpeechRecognition;
-    var ouvindo = null;
-    el("kov-falar").onclick = function () {
+    var ouvindo = null, standBy = false, falandoAgora = false;
+    function iniciarEscuta() {
       if (!Reconhecimento) {
         mostrar("kov-transcricao",
           "Este navegador não tem reconhecimento de voz. " +
           "Use o Chrome no celular ou no computador, ou escreva no campo.");
-        return;
+        return false;
       }
-      if (ouvindo) return;
+      if (ouvindo) return true;
       var rec = new Reconhecimento();
       rec.lang = "pt-BR";
       rec.interimResults = true;
-      rec.continuous = false;
+      rec.continuous = true;
       ouvindo = rec;
-      mostrar("kov-transcricao", "K-LONE ouvindo… pode falar, chefe.");
+      mostrar("kov-transcricao",
+        "Em stand-by, K-LONE escutando… chame qualquer uma ou todas pelo nome, chefe.");
       rec.onresult = function (ev) {
         var parcial = "", final = "";
         for (var i = ev.resultIndex; i < ev.results.length; i++) {
           if (ev.results[i].isFinal) final += ev.results[i][0].transcript;
           else parcial += ev.results[i][0].transcript;
         }
-        mostrar("kov-transcricao",
-          "Você: " + (final || parcial));
-        if (final.trim()) processar(final.trim());
+        mostrar("kov-transcricao", "Você: " + (final || parcial));
+        var texto = final.trim();
+        if (!texto || falandoAgora) return;
+        // Não se ouvir a si mesma respondendo.
+        if (/aqui,? chefe\.? pode falar/i.test(texto)) return;
+        var entendido = interpretar(texto);
+        var palavras = semAcento(texto).split(" ").filter(Boolean);
+        var soChamada = entendido.chamados.length &&
+          palavras.length <= entendido.chamados.length + 2;
+        if (soChamada) {
+          // Chamou pelo nome: cada chamado aparece, responde e interage,
+          // ativa pelo konector e fica esperando o comando.
+          ativarKonector(entendido.linhaKod);
+          var quem = entendido.todas ? ["Todas"] : entendido.chamados;
+          mostrar("kov-entendido",
+            "Apareceu: " + quem.join(", ") +
+            " · fala direcionada para: " + (entendido.direcionadoPara || "todas") +
+            " — " + entendido.linhaKod);
+          mostrar("kov-resposta",
+            quem.join(", ") + ": aqui, chefe. Pode falar.");
+          falandoAgora = true;
+          quem.forEach(function (nome, idx) {
+            falar(nome + " aqui, chefe." + (idx === 0 ? " Pode falar." : ""));
+          });
+          setTimeout(function () { falandoAgora = false; }, 3500);
+          return;
+        }
+        processar(texto);
       };
       rec.onerror = function (ev) {
         mostrar("kov-transcricao",
-          "K-LONE não conseguiu ouvir (" + ev.error + "). Tente de novo.");
+          "K-LONE não conseguiu ouvir (" + ev.error +
+          "). Toque em Falar uma vez para permitir o microfone.");
       };
-      rec.onend = function () { ouvindo = null; };
-      rec.start();
+      rec.onend = function () {
+        ouvindo = null;
+        if (standBy) { try { iniciarEscuta(); } catch (e) {} }
+      };
+      try { rec.start(); } catch (e) { ouvindo = null; return false; }
+      return true;
+    }
+    el("kov-falar").onclick = function () {
+      standBy = true;
+      iniciarEscuta();
     };
     el("kov-parar").onclick = function () {
+      standBy = false;
       if (ouvindo) { try { ouvindo.stop(); } catch (e) {} ouvindo = null; }
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       mostrar("kov-transcricao", "Parado.");
     };
+    // Stand-by ao abrir: se o navegador exigir toque/permissão, basta
+    // tocar em Falar uma vez; depois não precisa apertar botão.
+    standBy = true;
+    iniciarEscuta();
 
     el("kov-campo").addEventListener("keydown", function (ev) {
       if (ev.key === "Enter" && this.value.trim()) {
