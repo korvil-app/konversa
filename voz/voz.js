@@ -21,6 +21,20 @@
 // que precisar:
 // K- K-ONVERSA konector K-LONE Kor K-B.D Kai K-
 //
+//
+// REGRA DO KOD SEMPRE ATIVO: quando ativar o código KOD, colocar a
+// descrição e fechar o código, já fica sempre ativo em todos os lugares
+// que tiverem essa linguagem ativa, pronto para usar. Se for preciso, usa
+// todas as IAs do KORVIL e todos os funcionamentos de todas, só o que for
+// preciso para cada função: se na função de voz da K-ONVERSA precisar usar
+// dez IAs e trinta funcionamentos de cada um, já usa automaticamente.
+// Deixar sempre ativo, porque a linguagem KOD é universal. O que muda é
+// só colocar o konector na frente, que é para dizer que vai conectar
+// alguma coisa; aí já é diferente. Se ele não quiser conectar todas as
+// funções do código, ele especifica na descrição (por exemplo "só o Kor"
+// ou "sem o Kai"); sem especificação contrária, todas as IAs e funções
+// ficam disponíveis e são usadas as necessárias.
+//
 // PADRÃO para este e os outros arquivos (modelo para os próximos):
 // escreve o konector, digita em texto normal o que é pra ser feito, e no
 // final fecha a chave com a linguagem KOD (K- no final). Aí ativa a
@@ -76,13 +90,32 @@
       if (i >= 0) achados.push({ nome: nome, i: i });
     });
     achados.sort(function (a, b) { return a.i - b.i; });
-    var nomes = achados.map(function (a) { return a.nome; });
-    if (nomes.indexOf("K-ONVERSA") < 0) nomes.unshift("K-ONVERSA");
-    var outros = nomes.filter(function (n) { return n !== "K-ONVERSA"; });
+    var citados = achados.map(function (a) { return a.nome; });
+    // KOD sempre ativo e universal: por padrão, todas as IAs e setores
+    // ficam disponíveis e são usados os necessários. Só limita se a
+    // descrição/comando especificar: "só/apenas X" usa só os citados;
+    // "sem X" exclui os citados depois do "sem".
+    var disponiveis = IAS.concat(SETORES);
+    var especificado = /\b(so|apenas|somente)\b/.test(alvo);
+    var excluidos = [];
+    var posSem = alvo.indexOf(" sem ");
+    if (posSem >= 0) {
+      excluidos = achados.filter(function (a) { return a.i > posSem; })
+        .map(function (a) { return a.nome; });
+    }
+    var outros;
+    if (especificado && citados.length) {
+      outros = citados.filter(function (n) { return n !== "K-ONVERSA"; });
+    } else {
+      outros = disponiveis.filter(function (n) {
+        return n !== "K-ONVERSA" && excluidos.indexOf(n) < 0;
+      });
+    }
     if (!outros.length) outros = ["K-LONE", "Kor", "K-B.D", "Kai"];
     var linhaKod = "K- K-ONVERSA konector " + outros.join(" ") + " K-";
     return { texto: texto, nomes: ["K-ONVERSA"].concat(outros),
-             linhaKod: linhaKod };
+             disponiveis: disponiveis, especificado: especificado,
+             excluidos: excluidos, sempreAtivo: true, linhaKod: linhaKod };
   }
 
   // Para teste fora do navegador.

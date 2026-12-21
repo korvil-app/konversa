@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>K-ONVERSA — voz</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;width:100%;height:100%;min-height:100dvh;background:#04120a;color:#eafff1;font-family:system-ui,Arial,sans-serif}
+  main{min-height:100dvh;display:flex;flex-direction:column;gap:12px;padding:16px}
+  h1{margin:0;color:#22c55e;font-size:clamp(22px,5vw,40px)}
+  p{margin:0;line-height:1.5}
+  .acoes{display:flex;gap:10px;flex-wrap:wrap}
+  button{font:inherit;font-weight:700;padding:12px 16px;border-radius:12px;border:2px solid #22c55e;background:#062e18;color:#eafff1;cursor:pointer}
+  button:active{transform:scale(.98)}
+</style>
+</head>
+<body>
+<main>
+  <h1>K-ONVERSA — voz</h1>
+  <p>Página de teste da função de voz. A tela da voz aparece abaixo, montada pelo voz.js.</p>
+  <div class="acoes">
+    <button id="baixar" type="button">Baixar arquivo completo</button>
+    <button id="copiar" type="button">Copiar todo o código do arquivo completo</button>
+  </div>
+  <p id="aviso" aria-live="polite"></p>
+</main>
+<script>
+(function(){
+  function codigoCompleto(){return "<!DOCTYPE html>\n"+document.documentElement.outerHTML;}
+  document.getElementById("baixar").addEventListener("click",function(){
+    var blob=new Blob([codigoCompleto()],{type:"text/html;charset=utf-8"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);a.download="index.html";a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+  });
+  document.getElementById("copiar").addEventListener("click",function(){
+    var aviso=document.getElementById("aviso");
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(codigoCompleto()).then(function(){aviso.textContent="Código completo copiado.";},function(){aviso.textContent="Não consegui copiar automaticamente.";});
+    }else{aviso.textContent="Copiar não disponível neste navegador.";}
+  });
+})();
+</script>
+<script src="voz.js"></script>
+</body>
+</html>
