@@ -230,7 +230,7 @@
     });
 
     var sel = el("koi-idioma");
-    koiIOMAS.forEach(function (i) { var o = document.createElement("option"); o.value = i.codigo; o.textContent = i.nome; sel.appendChild(o); });
+    IDIOMAS.forEach(function (i) { var o = document.createElement("option"); o.value = i.codigo; o.textContent = i.nome; sel.appendChild(o); });
     el("koi-falar").addEventListener("click", function () {
       var texto = el("koi-campo").value.trim() || "ola";
       var dito = traduzirFrase(texto, sel.value);
