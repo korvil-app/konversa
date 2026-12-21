@@ -15,6 +15,11 @@
 // API que ele já criou, sistematizada no S.O.K. e ativada pelo Cloudflare,
 // sem chave escrita no código, para pesquisar, navegar e importar coisas
 // novas para o repositório dela e ir ficando mais inteligente nas funções.
+// Com o endereço do Worker do Cloudflare configurado na página, o pedido
+// vai para ele: a IA chamada usa a API dela (chave guardada como secret no
+// Cloudflare, pelo nome dela, nunca nesta página) e as outras APIs entram
+// em conjunto como reserva, respondendo de verdade, falando e escrevendo.
+// Sem Worker, continua offline/interno com os conteúdos que já tem.
 // Sempre grátis e automático, sem baixar modelo de nada: escuta e fala com
 // a voz que já tem no navegador e no aparelho. Escrever em texto normal o
 // que é pra fazer e fechar com a linguagem KOD ativa o código para todos
@@ -229,7 +234,9 @@
       'placeholder="Ou escreva aqui: K- K-ONVERSA konector K-LONE Kor K-">' +
       '<div id="kov-transcricao" style="margin-top:8px"></div>' +
       '<div id="kov-entendido" style="margin-top:8px"></div>' +
-      '<div id="kov-resposta" style="margin-top:8px"></div>';
+      '<div id="kov-resposta" style="margin-top:8px"></div>' +
+      '<input id="kov-worker" type="url" style="width:100%;margin-top:8px" ' +
+      'placeholder="endereço do Worker (Cloudflare) — vazio = offline interno">';
     document.body.appendChild(caixa);
     // Telas em conjunto: cada função sobe um pouco para não cobrir a outra.
     caixa.style.bottom = (8 + (document.querySelectorAll(
@@ -281,10 +288,47 @@
       return resposta;
     }
 
+    // Online real: se houver endereço do Worker (Cloudflare) configurado
+    // na página, o pedido vai para ele, a IA chamada usa a API dela (e as
+    // outras em conjunto como reserva) e a resposta real é falada e
+    // mostrada. Sem Worker, continua offline com os conteúdos internos.
+    // O endereço fica guardado só neste aparelho; nenhuma chave na página.
+    function enderecoWorker() {
+      var campo = el("kov-worker");
+      var url = (campo && campo.value || "").trim().replace(/\/$/, "");
+      try {
+        if (url) localStorage.setItem("korvil-worker-url", url);
+        else url = localStorage.getItem("korvil-worker-url") || "";
+        if (campo && !campo.value && url) campo.value = url;
+      } catch (e) {}
+      return url;
+    }
+
     function processar(texto) {
       var entendido = interpretar(texto);
       ativarKonector(entendido.linhaKod);
-      return responder(entendido);
+      var worker = enderecoWorker();
+      if (!worker || el("kov-externo").checked) return responder(entendido);
+      mostrar("kov-resposta", "K-ONVERSA: chamando " +
+        (entendido.direcionadoPara || "K-ONVERSA") + " pelo Cloudflare...");
+      return fetch(worker + "/conversar", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ia: entendido.direcionadoPara || "K-ONVERSA",
+          texto: texto
+        })
+      }).then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (!d || !d.resposta) throw new Error("sem resposta");
+          mostrar("kov-entendido", "Entendido: " + entendido.linhaKod +
+            (d.apiUsada && d.apiUsada !== d.ia
+              ? " · API reserva de " + d.apiUsada + " em conjunto" : ""));
+          mostrar("kov-resposta", (d.ia || "K-ONVERSA") + ": " + d.resposta);
+          falar(d.resposta);
+          return d.resposta;
+        })
+        .catch(function () { return responder(entendido); });
     }
 
     // Boca da K-ONVERSA: voz do navegador em português, sem baixar modelo.
