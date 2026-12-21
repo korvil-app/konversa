@@ -62,6 +62,7 @@
 (function () {
   "use strict";
 
+  var FUNCAO = "voz";
   var COMANDO_KOD = "K- K-ONVERSA konector K-LONE Kor K-B.D Kai K-";
   var PLUGIN_URL = "https://korvil-app.github.io/kod/konector/plugin.js";
 
@@ -174,6 +175,9 @@
       '<div id="kov-entendido" style="margin-top:8px"></div>' +
       '<div id="kov-resposta" style="margin-top:8px"></div>';
     document.body.appendChild(caixa);
+    // Telas em conjunto: cada função sobe um pouco para não cobrir a outra.
+    caixa.style.bottom = (8 + (document.querySelectorAll(
+      '[id^="k-onversa-"]').length - 1) * 52) + "px";
     return caixa;
   }
 
@@ -326,6 +330,44 @@
     });
 
     window.KOnversaVoz.processar = processar;
+
+    // CONEXÃO DO CONJUNTO: todas as funções da K-ONVERSA (voz, comunicação,
+    // diálogo, idiomas, interpretação, interação e conversa) se registram,
+    // se ouvem pelo mesmo evento e pelo mesmo canal, e funcionam em
+    // conjunto dentro de todos os lugares. Não é separado no funcionamento.
+    window.KOnversaFuncoes = window.KOnversaFuncoes || {};
+    window.KOnversaFuncoes[FUNCAO] = { interpretar: interpretar,
+                                       comando: COMANDO_KOD };
+    var bcConjunto = null;
+    try { bcConjunto = new BroadcastChannel("k-onversa-comunicacao"); } catch (e) {}
+    function conectarConjunto(tipo, detalhe) {
+      var m = { canal: "conjunto", funcao: FUNCAO, tipo: tipo,
+                texto: (detalhe && detalhe.texto) || "",
+                linhaKod: (detalhe && detalhe.linhaKod) || COMANDO_KOD,
+                autor: "K-ONVERSA", quando: new Date().toISOString() };
+      window.dispatchEvent(new CustomEvent("k-onversa:conjunto", { detail: m }));
+      if (bcConjunto) { try { bcConjunto.postMessage(m); } catch (e) {} }
+      return m;
+    }
+    function ouvirConjunto(m) {
+      if (!m || m.funcao === FUNCAO) return;
+      var c = caixa.querySelector('[id$="-comando"]');
+      if (c && m.linhaKod) c.textContent = m.linhaKod;
+      caixa.setAttribute("data-conjunto-ultimo", (m.funcao || "") + ":" + (m.tipo || ""));
+    }
+    window.addEventListener("k-onversa:conjunto", function (e) { ouvirConjunto(e.detail); });
+    ["k-onversa:mensagem", "k-onversa:dialogo", "k-onversa:interpretado",
+     "k-onversa:interacao"].forEach(function (nome) {
+      window.addEventListener(nome, function (e) {
+        ouvirConjunto({ funcao: nome, tipo: nome,
+                        linhaKod: e.detail && e.detail.linhaKod });
+      });
+    });
+    if (bcConjunto) bcConjunto.onmessage = function (e) { ouvirConjunto(e.data); };
+    caixa.addEventListener("click", function () {
+      conectarConjunto("uso", interpretar(FUNCAO));
+    });
+    conectarConjunto("ativa", { linhaKod: COMANDO_KOD });
     window.KOnversaVoz.falar = falar;
   }
 

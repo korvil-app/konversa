@@ -181,6 +181,9 @@
             '<div id="koin-area" style="margin-top:8px;border:1px dashed #22c55e;border-radius:12px;padding:18px;text-align:center">Toque ou deslize aqui</div>' +
             '<div id="koin-saida" style="margin-top:8px;white-space:pre-wrap"></div>';
     document.body.appendChild(caixa);
+    // Telas em conjunto: cada função sobe um pouco para não cobrir a outra.
+    caixa.style.bottom = (8 + (document.querySelectorAll(
+      '[id^="k-onversa-"]').length - 1) * 52) + "px";
     return caixa;
   }
 
@@ -233,6 +236,43 @@
       var g = gesto(e.clientX - inicio.x, e.clientY - inicio.y); inicio = null;
       responder("gesto " + g + " na K-ONVERSA");
     });
+    // CONEXÃO DO CONJUNTO: todas as funções da K-ONVERSA (voz, comunicação,
+    // diálogo, idiomas, interpretação, interação e conversa) se registram,
+    // se ouvem pelo mesmo evento e pelo mesmo canal, e funcionam em
+    // conjunto dentro de todos os lugares. Não é separado no funcionamento.
+    window.KOnversaFuncoes = window.KOnversaFuncoes || {};
+    window.KOnversaFuncoes[FUNCAO] = { interpretar: interpretar,
+                                       comando: COMANDO_KOD };
+    var bcConjunto = null;
+    try { bcConjunto = new BroadcastChannel("k-onversa-comunicacao"); } catch (e) {}
+    function conectarConjunto(tipo, detalhe) {
+      var m = { canal: "conjunto", funcao: FUNCAO, tipo: tipo,
+                texto: (detalhe && detalhe.texto) || "",
+                linhaKod: (detalhe && detalhe.linhaKod) || COMANDO_KOD,
+                autor: "K-ONVERSA", quando: new Date().toISOString() };
+      window.dispatchEvent(new CustomEvent("k-onversa:conjunto", { detail: m }));
+      if (bcConjunto) { try { bcConjunto.postMessage(m); } catch (e) {} }
+      return m;
+    }
+    function ouvirConjunto(m) {
+      if (!m || m.funcao === FUNCAO) return;
+      var c = caixa.querySelector('[id$="-comando"]');
+      if (c && m.linhaKod) c.textContent = m.linhaKod;
+      caixa.setAttribute("data-conjunto-ultimo", (m.funcao || "") + ":" + (m.tipo || ""));
+    }
+    window.addEventListener("k-onversa:conjunto", function (e) { ouvirConjunto(e.detail); });
+    ["k-onversa:mensagem", "k-onversa:dialogo", "k-onversa:interpretado",
+     "k-onversa:interacao"].forEach(function (nome) {
+      window.addEventListener(nome, function (e) {
+        ouvirConjunto({ funcao: nome, tipo: nome,
+                        linhaKod: e.detail && e.detail.linhaKod });
+      });
+    });
+    if (bcConjunto) bcConjunto.onmessage = function (e) { ouvirConjunto(e.data); };
+    caixa.addEventListener("click", function () {
+      conectarConjunto("uso", interpretar(FUNCAO));
+    });
+    conectarConjunto("ativa", { linhaKod: COMANDO_KOD });
   }
 
   function comecar() { carregarPlugin(iniciar); }
