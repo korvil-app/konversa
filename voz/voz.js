@@ -1,1 +1,292 @@
-Ly8gdm96LmpzIOKAlCBmdW7Dp8OjbyBkZSB2b3ogZGEgSy1PTlZFUlNBLCB1bSBhcnF1aXZvIHPDsy4KLy8KLy8gRGVzY3Jpw6fDo28gZW0gdGV4dG8gbm9ybWFsIGRvIHF1ZSDDqSBwcmEgZmF6ZXI6IGEgSy1PTlZFUlNBIMOpIGEgYm9jYSBlIGEKLy8gdm96LiBFbGEgZmFsYSBlIG1vc3RyYS4gUGFyYSBmdW5jaW9uYXIsIGVsYSB1c2EgbyBrb25lY3RvciBjb20gYXMgb3V0cmFzCi8vIElBczogbyBLLUxPTkUgb3V2ZSwgbyBLb3IgdsOqLCBvIEstQi5EIGZheiBhIGzDs2dpY2EsIG8gS2FpIGFycXVpdGV0YSBlCi8vIGV4ZWN1dGEsIGUgcXVhbHF1ZXIgb3V0cmEgSUEgcG9kZSBlbnRyYXIgc2UgZm9yIHByZWNpc28uIFRvZG9zIHVzYW0KLy8gdG9kYXMgYXMgZnVuw6fDtWVzIGRlIGNhZGEgdW0sIGVtIHF1YWxxdWVyIGNvbWJpbmHDp8OjbzogdW1hIGNvbSB1bWEsIGR1YXMsCi8vIHRyw6pzLCBxdWF0cm8sIHF1YWxxdWVyIHVtYSwgZW0gY29uanVudG8gb3UgaW5kaXZpZHVhbG1lbnRlLiBBcyBmdW7Dp8O1ZXMKLy8gZmljYW0gc2FsdmFzIGRlbnRybyBkb3MgcmVwb3NpdMOzcmlvcyBkZSBjYWRhIElBLCBkZW50cm8gZGUgY2FkYSBwYXN0YSBkZQovLyBjYWRhIHVtOyBhcXVpIG7Do28gc2UgY29waWEgY29udGXDumRvIGRvcyBvdXRyb3MsIHPDsyBzZSBjaGFtYSBwZWxvCi8vIGtvbmVjdG9yLCBxdWUgcHV4YSBhcyBpbmZvcm1hw6fDtWVzIGRlIGNhZGEgcmVwb3NpdMOzcmlvLCBjb21iaW5hLCBlIGZheiBhCi8vIElBIHF1ZSBlc3RpdmVyIHVzYW5kbyBmYWxhciBvdSBtb3N0cmFyLiBObyBtb2RvIGludGVybm8sIGZhbGEgdHVkbyBwYXJhCi8vIG8gS09SVklMLCBsaXRlcmFsbWVudGUgZ2VyYWwuIE5vIG1vZG8gZXh0ZXJubywgw6kgbGltaXRhZG86IG7Do28gZmFsYQovLyBjb2lzYXMgcHJpdmFkYXMgbmVtIGNvaXNhcyBkZSBjw7NkaWdvIHBhcmEgb3MgdXN1w6FyaW9zLiBPbmxpbmUsIHVzYSBhCi8vIEFQSSBxdWUgZWxlIGrDoSBjcmlvdSwgc2lzdGVtYXRpemFkYSBubyBTLk8uSy4gZSBhdGl2YWRhIHBlbG8gQ2xvdWRmbGFyZSwKLy8gc2VtIGNoYXZlIGVzY3JpdGEgbm8gY8OzZGlnbywgcGFyYSBwZXNxdWlzYXIsIG5hdmVnYXIgZSBpbXBvcnRhciBjb2lzYXMKLy8gbm92YXMgcGFyYSBvIHJlcG9zaXTDs3JpbyBkZWxhIGUgaXIgZmljYW5kbyBtYWlzIGludGVsaWdlbnRlIG5hcyBmdW7Dp8O1ZXMuCi8vIFNlbXByZSBncsOhdGlzIGUgYXV0b23DoXRpY28sIHNlbSBiYWl4YXIgbW9kZWxvIGRlIG5hZGE6IGVzY3V0YSBlIGZhbGEgY29tCi8vIGEgdm96IHF1ZSBqw6EgdGVtIG5vIG5hdmVnYWRvciBlIG5vIGFwYXJlbGhvLiBFc2NyZXZlciBlbSB0ZXh0byBub3JtYWwgbwovLyBxdWUgw6kgcHJhIGZhemVyIGUgZmVjaGFyIGNvbSBhIGxpbmd1YWdlbSBLT0QgYXRpdmEgbyBjw7NkaWdvIHBhcmEgdG9kb3MKLy8gcXVlIHByZWNpc2FyOgovLyBLLSBLLU9OVkVSU0Ega29uZWN0b3IgSy1MT05FIEtvciBLLUIuRCBLYWkgSy0KLy8KLy8gUEFEUsODTyBwYXJhIGVzdGUgZSBvcyBvdXRyb3MgYXJxdWl2b3MgKG1vZGVsbyBwYXJhIG9zIHByw7N4aW1vcyk6Ci8vIGVzY3JldmUgbyBrb25lY3RvciwgZGlnaXRhIGVtIHRleHRvIG5vcm1hbCBvIHF1ZSDDqSBwcmEgc2VyIGZlaXRvLCBlIG5vCi8vIGZpbmFsIGZlY2hhIGEgY2hhdmUgY29tIGEgbGluZ3VhZ2VtIEtPRCAoSy0gbm8gZmluYWwpLiBBw60gYXRpdmEgYQovLyBmdW7Dp8OjbyBwYXJhIHRvZG9zIG9zIGx1Z2FyZXMuIEZ1bsOnw6NvIGRlIHZveiwgZnVuw6fDo28gZGUgY29tdW5pY2HDp8OjbywKLy8gZnVuw6fDo28gZGUgaW50ZXJwcmV0YcOnw6NvIGUgb3Mgb3V0cm9zIGFycXVpdm9zOiBtZXNtYSBpZGVpYSwgYXNzaW0gdmFpLgovLyBFeGVtcGxvIGRvIHBhZHLDo286Ci8vIEstIEstT05WRVJTQSBrb25lY3RvciA8dGV4dG8gbm9ybWFsIGRvIHF1ZSDDqSBwcmEgc2VyIGZlaXRvLCBjb20gbyBub21lCi8vIGRhcyBJQXMgcXVlIHByZWNpc2EgY29uZWN0YXI+IEstCi8vCi8vIENvbW8gdXNhcjogY29sb2NhciBVTUEgbGluaGEgZW0gcXVhbHF1ZXIgcMOhZ2luYSBkZWxlOgovLyA8c2NyaXB0IHNyYz0iaHR0cHM6Ly9rb3J2aWwtYXBwLmdpdGh1Yi5pby9rb252ZXJzYS92b3ovdm96LmpzIj48L3NjcmlwdD4KLy8gQSB0ZWxhIGRhIHZveiBhcGFyZWNlIHNvemluaGE6IGJvdMOjbyBmYWxhci9wYXJhciwgdHJhbnNjcmnDp8OjbyBhbyB2aXZvLAovLyBvIHF1ZSBmb2kgZW50ZW5kaWRvLCBhIHJlc3Bvc3RhIGZhbGFkYSBlIG1vc3RyYWRhLCBlIG9zIGJvdMO1ZXMgZGUgYmFpeGFyCi8vIG8gYXJxdWl2byBjb21wbGV0byBlIGNvcGlhciB0b2RvIG8gY8OzZGlnbyBkbyBhcnF1aXZvIGNvbXBsZXRvLgoKKGZ1bmN0aW9uICgpIHsKICAidXNlIHN0cmljdCI7CgogIHZhciBDT01BTkRPX0tPRCA9ICJLLSBLLU9OVkVSU0Ega29uZWN0b3IgSy1MT05FIEtvciBLLUIuRCBLYWkgSy0iOwogIHZhciBQTFVHSU5fVVJMID0gImh0dHBzOi8va29ydmlsLWFwcC5naXRodWIuaW8va29kL2tvbmVjdG9yL3BsdWdpbi5qcyI7CgogIHZhciBJQVMgPSBbIkfDqm5lc2lzIiwgIlMuTy5LLiIsICJFc3RydXR1w6FyaW8iLCAiQUxGQSIsICJLb3IiLCAiSy1CLkQiLAogICAgIkstTE9ORSIsICJLLU9OVkVSU0EiLCAiS09EIiwgIkFybWFnZWRvbSIsICJGb3JqYSIsICJLLU9NRk9NRSIsICJLYWkiLAogICAgIkstRURJVE9SIiwgIkVzY3JpdHXDoXJpbyIsICJBcG9jYWxpcHNlIiwgIsOUbWVnYSIsICJLLkwiLCAiSy1VQU5UVVMiLAogICAgIktPUlZJTCJdOwogIHZhciBTRVRPUkVTID0gWyJTSVNURU1BIEsiLCAiSy1UUCIsICJLLUFGT1JUVU5BRE8iLCAiSy1BTE1BIl07CiAgdmFyIEZVTkNPRVMgPSB7CiAgICAiSy1MT05FIjogIm91dmUiLCAiS29yIjogInbDqiIsICJLLUIuRCI6ICJmYXogYSBsw7NnaWNhIiwKICAgICJLYWkiOiAiYXJxdWl0ZXRhIGUgZXhlY3V0YSIsICJLLU9OVkVSU0EiOiAiZmFsYSBlIG1vc3RyYSIsCiAgICAiR8OqbmVzaXMiOiAiY3JpYSIsICJTLk8uSy4iOiAic2lzdGVtYXRpemEgbyBjb3JwbyIsCiAgICAiQUxGQSI6ICJjYWJlw6dhLCBjw6lyZWJybywgbWVtw7NyaWEgZSBtZW50YWxpZGFkZSIsCiAgICAiS09EIjogImzDrW5ndWEgZSBsaW5ndWFnZW0gZGUgY8OzZGlnbyIsCiAgICAiQXJtYWdlZG9tIjogImNvcmHDp8OjbywgdmlnaWxhbnRlIGUgc2VndXJhbsOnYSIsCiAgICAiRm9yamEiOiAiY29yZSwgZ2VyYSIsICJLLU9NRk9NRSI6ICJlc3TDtG1hZ28gZSBmb21lIiwKICAgICJLLUVESVRPUiI6ICJtw6NvcywgZWRpdGEiLCAiRXNjcml0dcOhcmlvIjogImRlZG9zIGUgY29uZXjDtWVzIiwKICAgICJFc3RydXR1w6FyaW8iOiAiZXNxdWVsZXRvIGUgZXN0cnV0dXJhIiwgIkFwb2NhbGlwc2UiOiAicGVybmFzIiwKICAgICLDlG1lZ2EiOiAicMOpcywgY29uY2x1c8OjbyBmaW5hbCIsICJLLkwiOiAiYXJtYWR1cmEiLAogICAgIkstVUFOVFVTIjogInNhbmd1ZSIsICJLT1JWSUwiOiAidG9kYXMganVudGFzLCBvIGNvbXBsZXRvIgogIH07CgogIGZ1bmN0aW9uIHNlbUFjZW50byh4KSB7CiAgICByZXR1cm4gU3RyaW5nKHgpLnRvTG93ZXJDYXNlKCkubm9ybWFsaXplKCJORkQiKQogICAgICAucmVwbGFjZSgvW1x1MDMwMC1cdTAzNmZdL2csICIiKTsKICB9CgogIC8vIEludGVycHJldGEgbyB0ZXh0byBmYWxhZG8vZXNjcml0bzogcmVjb25oZWNlIG5vbWVzIGRlIElBcyBlIHNldG9yZXMKICAvLyBjb20gb3Ugc2VtIGFjZW50bywgZW0gcXVhbHF1ZXIgY29tYmluYcOnw6NvLCBlIG1vbnRhIGEgbGluaGEgS09ELgogIGZ1bmN0aW9uIGludGVycHJldGFyKHRleHRvKSB7CiAgICB2YXIgYWx2byA9ICIgIiArIHNlbUFjZW50byh0ZXh0bykgKyAiICI7CiAgICB2YXIgYWNoYWRvcyA9IFtdOwogICAgSUFTLmNvbmNhdChTRVRPUkVTKS5mb3JFYWNoKGZ1bmN0aW9uIChub21lKSB7CiAgICAgIHZhciBpID0gYWx2by5pbmRleE9mKHNlbUFjZW50byhub21lKSk7CiAgICAgIGlmIChpID49IDApIGFjaGFkb3MucHVzaCh7IG5vbWU6IG5vbWUsIGk6IGkgfSk7CiAgICB9KTsKICAgIGFjaGFkb3Muc29ydChmdW5jdGlvbiAoYSwgYikgeyByZXR1cm4gYS5pIC0gYi5pOyB9KTsKICAgIHZhciBub21lcyA9IGFjaGFkb3MubWFwKGZ1bmN0aW9uIChhKSB7IHJldHVybiBhLm5vbWU7IH0pOwogICAgaWYgKG5vbWVzLmluZGV4T2YoIkstT05WRVJTQSIpIDwgMCkgbm9tZXMudW5zaGlmdCgiSy1PTlZFUlNBIik7CiAgICB2YXIgb3V0cm9zID0gbm9tZXMuZmlsdGVyKGZ1bmN0aW9uIChuKSB7IHJldHVybiBuICE9PSAiSy1PTlZFUlNBIjsgfSk7CiAgICBpZiAoIW91dHJvcy5sZW5ndGgpIG91dHJvcyA9IFsiSy1MT05FIiwgIktvciIsICJLLUIuRCIsICJLYWkiXTsKICAgIHZhciBsaW5oYUtvZCA9ICJLLSBLLU9OVkVSU0Ega29uZWN0b3IgIiArIG91dHJvcy5qb2luKCIgIikgKyAiIEstIjsKICAgIHJldHVybiB7IHRleHRvOiB0ZXh0bywgbm9tZXM6IFsiSy1PTlZFUlNBIl0uY29uY2F0KG91dHJvcyksCiAgICAgICAgICAgICBsaW5oYUtvZDogbGluaGFLb2QgfTsKICB9CgogIC8vIFBhcmEgdGVzdGUgZm9yYSBkbyBuYXZlZ2Fkb3IuCiAgaWYgKHR5cGVvZiBtb2R1bGUgIT09ICJ1bmRlZmluZWQiICYmIG1vZHVsZS5leHBvcnRzKSB7CiAgICBtb2R1bGUuZXhwb3J0cyA9IHsgaW50ZXJwcmV0YXI6IGludGVycHJldGFyLCBDT01BTkRPX0tPRDogQ09NQU5ET19LT0QgfTsKICAgIHJldHVybjsKICB9CiAgaWYgKHR5cGVvZiB3aW5kb3cgPT09ICJ1bmRlZmluZWQiIHx8IHdpbmRvdy5LT252ZXJzYVZveikgcmV0dXJuOwogIHdpbmRvdy5LT252ZXJzYVZveiA9IHsgaW50ZXJwcmV0YXI6IGludGVycHJldGFyLCBjb21hbmRvOiBDT01BTkRPX0tPRCB9OwoKICB2YXIgc2NyaXB0QXR1YWwgPSBkb2N1bWVudC5jdXJyZW50U2NyaXB0OwogIHZhciB1cmxEZXN0ZUFycXVpdm8gPSBzY3JpcHRBdHVhbCAmJiBzY3JpcHRBdHVhbC5zcmMKICAgID8gc2NyaXB0QXR1YWwuc3JjCiAgICA6ICJodHRwczovL2tvcnZpbC1hcHAuZ2l0aHViLmlvL2tvbnZlcnNhL3Zvei92b3ouanMiOwoKICAvLyBDYXJyZWdhIG8gcGx1Z2luIGRvIGtvbmVjdG9yIGUgcmVnaXN0cmEgYSBsw7NnaWNhIGRhIHZveiBuZWxlLgogIGZ1bmN0aW9uIGNhcnJlZ2FyUGx1Z2luKHByb250bykgewogICAgaWYgKHdpbmRvdy5Lb25lY3RvclBsdWdpbikgcmV0dXJuIHByb250bygpOwogICAgdmFyIHMgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCJzY3JpcHQiKTsKICAgIHMuc3JjID0gUExVR0lOX1VSTDsKICAgIHMub25sb2FkID0gcHJvbnRvOwogICAgcy5vbmVycm9yID0gcHJvbnRvOyAvLyBzZW0gcGx1Z2luLCBhIHZveiBjb250aW51YSBlIGF2aXNhIG5hIHRlbGEKICAgIGRvY3VtZW50LmhlYWQuYXBwZW5kQ2hpbGQocyk7CiAgfQoKICBmdW5jdGlvbiBtb250YXJUZWxhKCkgewogICAgdmFyIGNhaXhhID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgiZGl2Iik7CiAgICBjYWl4YS5pZCA9ICJrLW9udmVyc2Etdm96IjsKICAgIGNhaXhhLnN0eWxlLmNzc1RleHQgPSAicG9zaXRpb246Zml4ZWQ7aW5zZXQ6YXV0byA4cHggOHB4IDhweDsiICsKICAgICAgInotaW5kZXg6MjE0NzQ4MzY0NjtiYWNrZ3JvdW5kOiMwNDEyMGE7Y29sb3I6I2VhZmZmMTsiICsKICAgICAgImJvcmRlcjoycHggc29saWQgIzIyYzU1ZTtib3JkZXItcmFkaXVzOjE2cHg7cGFkZGluZzoxMnB4OyIgKwogICAgICAiZm9udC1mYW1pbHk6c3lzdGVtLXVpLEFyaWFsLHNhbnMtc2VyaWY7bWF4LWhlaWdodDo3MHZoO292ZXJmbG93OmF1dG87IiArCiAgICAgICJib3gtc2hhZG93OjAgMCAxOHB4IHJnYmEoMzQsMTk3LDk0LC41NSkiOwogICAgY2FpeGEuaW5uZXJIVE1MID0KICAgICAgJzxkaXYgc3R5bGU9ImRpc3BsYXk6ZmxleDtnYXA6OHB4O2ZsZXgtd3JhcDp3cmFwO2FsaWduLWl0ZW1zOmNlbnRlciI+JyArCiAgICAgICc8c3Ryb25nIHN0eWxlPSJjb2xvcjojMjJjNTVlIj5LLU9OVkVSU0Eg4oCUIHZvejwvc3Ryb25nPicgKwogICAgICAnPGJ1dHRvbiBpZD0ia292LWZhbGFyIiB0eXBlPSJidXR0b24iPkZhbGFyPC9idXR0b24+JyArCiAgICAgICc8YnV0dG9uIGlkPSJrb3YtcGFyYXIiIHR5cGU9ImJ1dHRvbiI+UGFyYXI8L2J1dHRvbj4nICsKICAgICAgJzxsYWJlbD48aW5wdXQgaWQ9Imtvdi1leHRlcm5vIiB0eXBlPSJjaGVja2JveCI+IG1vZG8gZXh0ZXJubyAobGltaXRhZG8pPC9sYWJlbD4nICsKICAgICAgJzxidXR0b24gaWQ9Imtvdi1iYWl4YXIiIHR5cGU9ImJ1dHRvbiI+QmFpeGFyIGFycXVpdm8gY29tcGxldG88L2J1dHRvbj4nICsKICAgICAgJzxidXR0b24gaWQ9Imtvdi1jb3BpYXIiIHR5cGU9ImJ1dHRvbiI+Q29waWFyIHRvZG8gbyBjw7NkaWdvIGRvIGFycXVpdm8gY29tcGxldG88L2J1dHRvbj4nICsKICAgICAgIjwvZGl2PiIgKwogICAgICAnPGRpdiBpZD0ia292LWNvbWFuZG8iIHN0eWxlPSJjb2xvcjojMzViNmZmO21hcmdpbi10b3A6OHB4Ij48L2Rpdj4nICsKICAgICAgJzxpbnB1dCBpZD0ia292LWNhbXBvIiB0eXBlPSJ0ZXh0IiBzdHlsZT0id2lkdGg6MTAwJTttYXJnaW4tdG9wOjhweCIgJyArCiAgICAgICdwbGFjZWhvbGRlcj0iT3UgZXNjcmV2YSBhcXVpOiBLLSBLLU9OVkVSU0Ega29uZWN0b3IgSy1MT05FIEtvciBLLSI+JyArCiAgICAgICc8ZGl2IGlkPSJrb3YtdHJhbnNjcmljYW8iIHN0eWxlPSJtYXJnaW4tdG9wOjhweCI+PC9kaXY+JyArCiAgICAgICc8ZGl2IGlkPSJrb3YtZW50ZW5kaWRvIiBzdHlsZT0ibWFyZ2luLXRvcDo4cHgiPjwvZGl2PicgKwogICAgICAnPGRpdiBpZD0ia292LXJlc3Bvc3RhIiBzdHlsZT0ibWFyZ2luLXRvcDo4cHgiPjwvZGl2Pic7CiAgICBkb2N1bWVudC5ib2R5LmFwcGVuZENoaWxkKGNhaXhhKTsKICAgIHJldHVybiBjYWl4YTsKICB9CgogIGZ1bmN0aW9uIGluaWNpYXIoKSB7CiAgICB2YXIgY2FpeGEgPSBtb250YXJUZWxhKCk7CiAgICB2YXIgZWwgPSBmdW5jdGlvbiAoaWQpIHsgcmV0dXJuIGNhaXhhLnF1ZXJ5U2VsZWN0b3IoIiMiICsgaWQpOyB9OwogICAgZWwoImtvdi1jb21hbmRvIikudGV4dENvbnRlbnQgPSBDT01BTkRPX0tPRDsKCiAgICBmdW5jdGlvbiBtb3N0cmFyKGlkLCB0ZXh0bykgeyBlbChpZCkudGV4dENvbnRlbnQgPSB0ZXh0bzsgfQoKICAgIC8vIEF0aXZhIG8gY29tYW5kbyBLT0Qgbm8gcGx1Z2luIGRvIGtvbmVjdG9yOiBlc2NyZXZlciBhIGxpbmhhIG5vCiAgICAvLyBjYW1wbyBkaXNwYXJhIG8gcGx1Z2luLCBxdWUgbW9zdHJhIG8gw61jb25lIGF6dWwsIGEgY29udGFnZW0gZSBvCiAgICAvLyBDb25jbHXDrWRvIHBpc2NhbmRvLCBlIGNoYW1hIGFzIGzDs2dpY2FzIHJlZ2lzdHJhZGFzLgogICAgZnVuY3Rpb24gYXRpdmFyS29uZWN0b3IobGluaGFLb2QpIHsKICAgICAgdmFyIGNhbXBvID0gZWwoImtvdi1jYW1wbyIpOwogICAgICBjYW1wby52YWx1ZSA9IGxpbmhhS29kOwogICAgICBjYW1wby5kaXNwYXRjaEV2ZW50KG5ldyBFdmVudCgiaW5wdXQiLCB7IGJ1YmJsZXM6IHRydWUgfSkpOwogICAgICBpZiAod2luZG93LktvbmVjdG9yUGx1Z2luICYmIHdpbmRvdy5Lb25lY3RvclBsdWdpbi5hbmFsaXNhcikgewogICAgICAgIHRyeSB7IHdpbmRvdy5Lb25lY3RvclBsdWdpbi5hbmFsaXNhcihjYW1wbyk7IH0gY2F0Y2ggKGUpIHt9CiAgICAgIH0KICAgIH0KCiAgICBmdW5jdGlvbiByZXNwb25kZXIoZW50ZW5kaWRvKSB7CiAgICAgIHZhciBleHRlcm5vID0gZWwoImtvdi1leHRlcm5vIikuY2hlY2tlZDsKICAgICAgdmFyIHBhcnRlcyA9IGVudGVuZGlkby5ub21lcy5tYXAoZnVuY3Rpb24gKG5vbWUpIHsKICAgICAgICByZXR1cm4gbm9tZSArIChGVU5DT0VTW25vbWVdID8gIiAoIiArIEZVTkNPRVNbbm9tZV0gKyAiKSIgOiAiIik7CiAgICAgIH0pOwogICAgICB2YXIgcmVzcG9zdGEgPSBleHRlcm5vCiAgICAgICAgPyAiT2zDoSEgUG9zc28gY29udmVyc2FyIGUgYWp1ZGFyIGNvbSBvcyBzZXJ2acOnb3MuICIgKwogICAgICAgICAgIk7Do28gZmFsbyBkZSBjb2lzYXMgcHJpdmFkYXMgbmVtIGRlIGPDs2RpZ28uIgogICAgICAgIDogIkVudGVuZGksIGNoZWZlLiBWb2PDqiBkaXNzZTogIiArIGVudGVuZGlkby50ZXh0byArCiAgICAgICAgICAiLiBDb21iaW5hbmRvIHBlbG8ga29uZWN0b3I6ICIgKyBwYXJ0ZXMuam9pbigiLCAiKSArCiAgICAgICAgICAiLiBUb2RvcyB1c2FtIHRvZGFzIGFzIGZ1bsOnw7VlcyBkZSBjYWRhIHVtLCBwdXhhbmRvIGFzICIgKwogICAgICAgICAgImluZm9ybWHDp8O1ZXMgZGUgY2FkYSByZXBvc2l0w7NyaW8sIHNlbSBjb3BpYXIgY29udGXDumRvIHByYSBjw6EuIjsKICAgICAgbW9zdHJhcigia292LWVudGVuZGlkbyIsCiAgICAgICAgIkVudGVuZGlkbzogIiArIHBhcnRlcy5qb2luKCIgwrcgIikgKyAiIOKAlCAiICsgZW50ZW5kaWRvLmxpbmhhS29kKTsKICAgICAgbW9zdHJhcigia292LXJlc3Bvc3RhIiwgIkstT05WRVJTQTogIiArIHJlc3Bvc3RhKTsKICAgICAgZmFsYXIocmVzcG9zdGEpOwogICAgICByZXR1cm4gcmVzcG9zdGE7CiAgICB9CgogICAgZnVuY3Rpb24gcHJvY2Vzc2FyKHRleHRvKSB7CiAgICAgIHZhciBlbnRlbmRpZG8gPSBpbnRlcnByZXRhcih0ZXh0byk7CiAgICAgIGF0aXZhcktvbmVjdG9yKGVudGVuZGlkby5saW5oYUtvZCk7CiAgICAgIHJldHVybiByZXNwb25kZXIoZW50ZW5kaWRvKTsKICAgIH0KCiAgICAvLyBCb2NhIGRhIEstT05WRVJTQTogdm96IGRvIG5hdmVnYWRvciBlbSBwb3J0dWd1w6pzLCBzZW0gYmFpeGFyIG1vZGVsby4KICAgIGZ1bmN0aW9uIGZhbGFyKHRleHRvKSB7CiAgICAgIGlmICghKCJzcGVlY2hTeW50aGVzaXMiIGluIHdpbmRvdykpIHJldHVybjsKICAgICAgd2luZG93LnNwZWVjaFN5bnRoZXNpcy5jYW5jZWwoKTsKICAgICAgdmFyIGZhbGEgPSBuZXcgU3BlZWNoU3ludGhlc2lzVXR0ZXJhbmNlKHRleHRvKTsKICAgICAgZmFsYS5sYW5nID0gInB0LUJSIjsKICAgICAgdmFyIHZvemVzID0gd2luZG93LnNwZWVjaFN5bnRoZXNpcy5nZXRWb2ljZXMoKS5maWx0ZXIoZnVuY3Rpb24gKHYpIHsKICAgICAgICByZXR1cm4gdi5sYW5nICYmIHYubGFuZy50b0xvd2VyQ2FzZSgpLmluZGV4T2YoInB0IikgPT09IDA7CiAgICAgIH0pOwogICAgICBpZiAodm96ZXMubGVuZ3RoKSBmYWxhLnZvaWNlID0gdm96ZXNbMF07CiAgICAgIHdpbmRvdy5zcGVlY2hTeW50aGVzaXMuc3BlYWsoZmFsYSk7CiAgICB9CgogICAgLy8gT3V2aWRvIGRvIEstTE9ORSwgY2hhbWFkbyBwZWxvIGtvbmVjdG9yOiByZWNvbmhlY2ltZW50byBkZSB2b3ogZG8KICAgIC8vIG5hdmVnYWRvciBlbSBwdC1CUiwgdHJhbnNjcmnDp8OjbyBhbyB2aXZvLCBzZW0gYmFpeGFyIG1vZGVsby4KICAgIHZhciBSZWNvbmhlY2ltZW50byA9IHdpbmRvdy5TcGVlY2hSZWNvZ25pdGlvbiB8fAogICAgICB3aW5kb3cud2Via2l0U3BlZWNoUmVjb2duaXRpb247CiAgICB2YXIgb3V2aW5kbyA9IG51bGw7CiAgICBlbCgia292LWZhbGFyIikub25jbGljayA9IGZ1bmN0aW9uICgpIHsKICAgICAgaWYgKCFSZWNvbmhlY2ltZW50bykgewogICAgICAgIG1vc3RyYXIoImtvdi10cmFuc2NyaWNhbyIsCiAgICAgICAgICAiRXN0ZSBuYXZlZ2Fkb3IgbsOjbyB0ZW0gcmVjb25oZWNpbWVudG8gZGUgdm96LiAiICsKICAgICAgICAgICJVc2UgbyBDaHJvbWUgbm8gY2VsdWxhciBvdSBubyBjb21wdXRhZG9yLCBvdSBlc2NyZXZhIG5vIGNhbXBvLiIpOwogICAgICAgIHJldHVybjsKICAgICAgfQogICAgICBpZiAob3V2aW5kbykgcmV0dXJuOwogICAgICB2YXIgcmVjID0gbmV3IFJlY29uaGVjaW1lbnRvKCk7CiAgICAgIHJlYy5sYW5nID0gInB0LUJSIjsKICAgICAgcmVjLmludGVyaW1SZXN1bHRzID0gdHJ1ZTsKICAgICAgcmVjLmNvbnRpbnVvdXMgPSBmYWxzZTsKICAgICAgb3V2aW5kbyA9IHJlYzsKICAgICAgbW9zdHJhcigia292LXRyYW5zY3JpY2FvIiwgIkstTE9ORSBvdXZpbmRv4oCmIHBvZGUgZmFsYXIsIGNoZWZlLiIpOwogICAgICByZWMub25yZXN1bHQgPSBmdW5jdGlvbiAoZXYpIHsKICAgICAgICB2YXIgcGFyY2lhbCA9ICIiLCBmaW5hbCA9ICIiOwogICAgICAgIGZvciAodmFyIGkgPSBldi5yZXN1bHRJbmRleDsgaSA8IGV2LnJlc3VsdHMubGVuZ3RoOyBpKyspIHsKICAgICAgICAgIGlmIChldi5yZXN1bHRzW2ldLmlzRmluYWwpIGZpbmFsICs9IGV2LnJlc3VsdHNbaV1bMF0udHJhbnNjcmlwdDsKICAgICAgICAgIGVsc2UgcGFyY2lhbCArPSBldi5yZXN1bHRzW2ldWzBdLnRyYW5zY3JpcHQ7CiAgICAgICAgfQogICAgICAgIG1vc3RyYXIoImtvdi10cmFuc2NyaWNhbyIsCiAgICAgICAgICAiVm9jw6o6ICIgKyAoZmluYWwgfHwgcGFyY2lhbCkpOwogICAgICAgIGlmIChmaW5hbC50cmltKCkpIHByb2Nlc3NhcihmaW5hbC50cmltKCkpOwogICAgICB9OwogICAgICByZWMub25lcnJvciA9IGZ1bmN0aW9uIChldikgewogICAgICAgIG1vc3RyYXIoImtvdi10cmFuc2NyaWNhbyIsCiAgICAgICAgICAiSy1MT05FIG7Do28gY29uc2VndWl1IG91dmlyICgiICsgZXYuZXJyb3IgKyAiKS4gVGVudGUgZGUgbm92by4iKTsKICAgICAgfTsKICAgICAgcmVjLm9uZW5kID0gZnVuY3Rpb24gKCkgeyBvdXZpbmRvID0gbnVsbDsgfTsKICAgICAgcmVjLnN0YXJ0KCk7CiAgICB9OwogICAgZWwoImtvdi1wYXJhciIpLm9uY2xpY2sgPSBmdW5jdGlvbiAoKSB7CiAgICAgIGlmIChvdXZpbmRvKSB7IHRyeSB7IG91dmluZG8uc3RvcCgpOyB9IGNhdGNoIChlKSB7fSBvdXZpbmRvID0gbnVsbDsgfQogICAgICBpZiAoInNwZWVjaFN5bnRoZXNpcyIgaW4gd2luZG93KSB3aW5kb3cuc3BlZWNoU3ludGhlc2lzLmNhbmNlbCgpOwogICAgICBtb3N0cmFyKCJrb3YtdHJhbnNjcmljYW8iLCAiUGFyYWRvLiIpOwogICAgfTsKCiAgICBlbCgia292LWNhbXBvIikuYWRkRXZlbnRMaXN0ZW5lcigia2V5ZG93biIsIGZ1bmN0aW9uIChldikgewogICAgICBpZiAoZXYua2V5ID09PSAiRW50ZXIiICYmIHRoaXMudmFsdWUudHJpbSgpKSB7CiAgICAgICAgcHJvY2Vzc2FyKHRoaXMudmFsdWUucmVwbGFjZSgvXkstXHMqLywgIiIpLnJlcGxhY2UoL1xzKkstJC8sICIiKSk7CiAgICAgIH0KICAgIH0pOwoKICAgIC8vIEJhaXhhci9jb3BpYXIgbyBhcnF1aXZvIGNvbXBsZXRvLCBzZW1wcmUgdmlzw612ZWlzLgogICAgZnVuY3Rpb24gY29kaWdvQ29tcGxldG8oKSB7CiAgICAgIHJldHVybiBmZXRjaCh1cmxEZXN0ZUFycXVpdm8pLnRoZW4oZnVuY3Rpb24gKHIpIHsgcmV0dXJuIHIudGV4dCgpOyB9KTsKICAgIH0KICAgIGVsKCJrb3YtYmFpeGFyIikub25jbGljayA9IGZ1bmN0aW9uICgpIHsKICAgICAgY29kaWdvQ29tcGxldG8oKS50aGVuKGZ1bmN0aW9uIChjb2RpZ28pIHsKICAgICAgICB2YXIgYSA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoImEiKTsKICAgICAgICBhLmhyZWYgPSBVUkwuY3JlYXRlT2JqZWN0VVJMKAogICAgICAgICAgbmV3IEJsb2IoW2NvZGlnb10sIHsgdHlwZTogInRleHQvamF2YXNjcmlwdCIgfSkpOwogICAgICAgIGEuZG93bmxvYWQgPSAidm96LmpzIjsKICAgICAgICBhLmNsaWNrKCk7CiAgICAgICAgc2V0VGltZW91dChmdW5jdGlvbiAoKSB7IFVSTC5yZXZva2VPYmplY3RVUkwoYS5ocmVmKTsgfSwgNDAwMCk7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsgd2luZG93Lm9wZW4odXJsRGVzdGVBcnF1aXZvLCAiX2JsYW5rIik7IH0pOwogICAgfTsKICAgIGVsKCJrb3YtY29waWFyIikub25jbGljayA9IGZ1bmN0aW9uICgpIHsKICAgICAgY29kaWdvQ29tcGxldG8oKS50aGVuKGZ1bmN0aW9uIChjb2RpZ28pIHsKICAgICAgICByZXR1cm4gbmF2aWdhdG9yLmNsaXBib2FyZC53cml0ZVRleHQoY29kaWdvKTsKICAgICAgfSkudGhlbihmdW5jdGlvbiAoKSB7CiAgICAgICAgbW9zdHJhcigia292LXJlc3Bvc3RhIiwgIkPDs2RpZ28gY29tcGxldG8gY29waWFkbzogdm96LmpzIik7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsKICAgICAgICBtb3N0cmFyKCJrb3YtcmVzcG9zdGEiLAogICAgICAgICAgIk7Do28gY29uc2VndWkgY29waWFyIGFxdWk7IHVzZSBCYWl4YXIgYXJxdWl2byBjb21wbGV0by4iKTsKICAgICAgfSk7CiAgICB9OwoKICAgIGNhcnJlZ2FyUGx1Z2luKGZ1bmN0aW9uICgpIHsKICAgICAgaWYgKHdpbmRvdy5Lb25lY3RvclBsdWdpbiAmJgogICAgICAgICAgd2luZG93LktvbmVjdG9yUGx1Z2luLnJlZ2lzdHJhckxvZ2ljYSkgewogICAgICAgIHdpbmRvdy5Lb25lY3RvclBsdWdpbi5yZWdpc3RyYXJMb2dpY2EoImstb252ZXJzYS12b3oiLAogICAgICAgICAgZnVuY3Rpb24gKGNvbmV4YW8pIHsKICAgICAgICAgICAgbW9zdHJhcigia292LWVudGVuZGlkbyIsCiAgICAgICAgICAgICAgIktvbmVjdG9yIGF0aXZhZG86ICIgKyAoY29uZXhhby5saW5oYUtvZCB8fCBDT01BTkRPX0tPRCkpOwogICAgICAgICAgfSk7CiAgICAgICAgbW9zdHJhcigia292LXRyYW5zY3JpY2FvIiwKICAgICAgICAgICJLb25lY3RvciBjYXJyZWdhZG8uIFRvcXVlIGVtIEZhbGFyIGUgZmFsZSwgY2hlZmUuIik7CiAgICAgIH0gZWxzZSB7CiAgICAgICAgbW9zdHJhcigia292LXRyYW5zY3JpY2FvIiwKICAgICAgICAgICJQbHVnaW4gZG8ga29uZWN0b3IgbsOjbyBjYXJyZWdvdSAoc2VtIGludGVybmV0Pyk7ICIgKwogICAgICAgICAgImEgdm96IGZ1bmNpb25hIGUgbyBjb21hbmRvIGZpY2EgcHJvbnRvIHBhcmEgYXRpdmFyLiIpOwogICAgICB9CiAgICAgIGF0aXZhcktvbmVjdG9yKENPTUFORE9fS09EKTsKICAgIH0pOwoKICAgIHdpbmRvdy5LT252ZXJzYVZvei5wcm9jZXNzYXIgPSBwcm9jZXNzYXI7CiAgICB3aW5kb3cuS09udmVyc2FWb3ouZmFsYXIgPSBmYWxhcjsKICB9CgogIGlmIChkb2N1bWVudC5ib2R5KSBpbmljaWFyKCk7CiAgZWxzZSBkb2N1bWVudC5hZGRFdmVudExpc3RlbmVyKCJET01Db250ZW50TG9hZGVkIiwgaW5pY2lhcik7Cn0pKCk7Cg==
+// voz.js — função de voz da K-ONVERSA, um arquivo só.
+//
+// Descrição em texto normal do que é pra fazer: a K-ONVERSA é a boca e a
+// voz. Ela fala e mostra. Para funcionar, ela usa o konector com as outras
+// IAs: o K-LONE ouve, o Kor vê, o K-B.D faz a lógica, o Kai arquiteta e
+// executa, e qualquer outra IA pode entrar se for preciso. Todos usam
+// todas as funções de cada um, em qualquer combinação: uma com uma, duas,
+// três, quatro, qualquer uma, em conjunto ou individualmente. As funções
+// ficam salvas dentro dos repositórios de cada IA, dentro de cada pasta de
+// cada um; aqui não se copia conteúdo dos outros, só se chama pelo
+// konector, que puxa as informações de cada repositório, combina, e faz a
+// IA que estiver usando falar ou mostrar. No modo interno, fala tudo para
+// o KORVIL, literalmente geral. No modo externo, é limitado: não fala
+// coisas privadas nem coisas de código para os usuários. Online, usa a
+// API que ele já criou, sistematizada no S.O.K. e ativada pelo Cloudflare,
+// sem chave escrita no código, para pesquisar, navegar e importar coisas
+// novas para o repositório dela e ir ficando mais inteligente nas funções.
+// Sempre grátis e automático, sem baixar modelo de nada: escuta e fala com
+// a voz que já tem no navegador e no aparelho. Escrever em texto normal o
+// que é pra fazer e fechar com a linguagem KOD ativa o código para todos
+// que precisar:
+// K- K-ONVERSA konector K-LONE Kor K-B.D Kai K-
+//
+// PADRÃO para este e os outros arquivos (modelo para os próximos):
+// escreve o konector, digita em texto normal o que é pra ser feito, e no
+// final fecha a chave com a linguagem KOD (K- no final). Aí ativa a
+// função para todos os lugares. Função de voz, função de comunicação,
+// função de interpretação e os outros arquivos: mesma ideia, assim vai.
+// Exemplo do padrão:
+// K- K-ONVERSA konector <texto normal do que é pra ser feito, com o nome
+// das IAs que precisa conectar> K-
+//
+// Como usar: colocar UMA linha em qualquer página dele:
+// <script src="https://korvil-app.github.io/konversa/voz/voz.js"></script>
+// A tela da voz aparece sozinha: botão falar/parar, transcrição ao vivo,
+// o que foi entendido, a resposta falada e mostrada, e os botões de baixar
+// o arquivo completo e copiar todo o código do arquivo completo.
+
+(function () {
+  "use strict";
+
+  var COMANDO_KOD = "K- K-ONVERSA konector K-LONE Kor K-B.D Kai K-";
+  var PLUGIN_URL = "https://korvil-app.github.io/kod/konector/plugin.js";
+
+  var IAS = ["Gênesis", "S.O.K.", "Estrutuário", "ALFA", "Kor", "K-B.D",
+    "K-LONE", "K-ONVERSA", "KOD", "Armagedom", "Forja", "K-OMFOME", "Kai",
+    "K-EDITOR", "Escrituário", "Apocalipse", "Ômega", "K.L", "K-UANTUS",
+    "KORVIL"];
+  var SETORES = ["SISTEMA K", "K-TP", "K-AFORTUNADO", "K-ALMA"];
+  var FUNCOES = {
+    "K-LONE": "ouve", "Kor": "vê", "K-B.D": "faz a lógica",
+    "Kai": "arquiteta e executa", "K-ONVERSA": "fala e mostra",
+    "Gênesis": "cria", "S.O.K.": "sistematiza o corpo",
+    "ALFA": "cabeça, cérebro, memória e mentalidade",
+    "KOD": "língua e linguagem de código",
+    "Armagedom": "coração, vigilante e segurança",
+    "Forja": "core, gera", "K-OMFOME": "estômago e fome",
+    "K-EDITOR": "mãos, edita", "Escrituário": "dedos e conexões",
+    "Estrutuário": "esqueleto e estrutura", "Apocalipse": "pernas",
+    "Ômega": "pés, conclusão final", "K.L": "armadura",
+    "K-UANTUS": "sangue", "KORVIL": "todas juntas, o completo"
+  };
+
+  function semAcento(x) {
+    return String(x).toLowerCase().normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  }
+
+  // Interpreta o texto falado/escrito: reconhece nomes de IAs e setores
+  // com ou sem acento, em qualquer combinação, e monta a linha KOD.
+  function interpretar(texto) {
+    var alvo = " " + semAcento(texto) + " ";
+    var achados = [];
+    IAS.concat(SETORES).forEach(function (nome) {
+      var i = alvo.indexOf(semAcento(nome));
+      if (i >= 0) achados.push({ nome: nome, i: i });
+    });
+    achados.sort(function (a, b) { return a.i - b.i; });
+    var nomes = achados.map(function (a) { return a.nome; });
+    if (nomes.indexOf("K-ONVERSA") < 0) nomes.unshift("K-ONVERSA");
+    var outros = nomes.filter(function (n) { return n !== "K-ONVERSA"; });
+    if (!outros.length) outros = ["K-LONE", "Kor", "K-B.D", "Kai"];
+    var linhaKod = "K- K-ONVERSA konector " + outros.join(" ") + " K-";
+    return { texto: texto, nomes: ["K-ONVERSA"].concat(outros),
+             linhaKod: linhaKod };
+  }
+
+  // Para teste fora do navegador.
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { interpretar: interpretar, COMANDO_KOD: COMANDO_KOD };
+    return;
+  }
+  if (typeof window === "undefined" || window.KOnversaVoz) return;
+  window.KOnversaVoz = { interpretar: interpretar, comando: COMANDO_KOD };
+
+  var scriptAtual = document.currentScript;
+  var urlDesteArquivo = scriptAtual && scriptAtual.src
+    ? scriptAtual.src
+    : "https://korvil-app.github.io/konversa/voz/voz.js";
+
+  // Carrega o plugin do konector e registra a lógica da voz nele.
+  function carregarPlugin(pronto) {
+    if (window.KonectorPlugin) return pronto();
+    var s = document.createElement("script");
+    s.src = PLUGIN_URL;
+    s.onload = pronto;
+    s.onerror = pronto; // sem plugin, a voz continua e avisa na tela
+    document.head.appendChild(s);
+  }
+
+  function montarTela() {
+    var caixa = document.createElement("div");
+    caixa.id = "k-onversa-voz";
+    caixa.style.cssText = "position:fixed;inset:auto 8px 8px 8px;" +
+      "z-index:2147483646;background:#04120a;color:#eafff1;" +
+      "border:2px solid #22c55e;border-radius:16px;padding:12px;" +
+      "font-family:system-ui,Arial,sans-serif;max-height:70vh;overflow:auto;" +
+      "box-shadow:0 0 18px rgba(34,197,94,.55)";
+    caixa.innerHTML =
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">' +
+      '<strong style="color:#22c55e">K-ONVERSA — voz</strong>' +
+      '<button id="kov-falar" type="button">Falar</button>' +
+      '<button id="kov-parar" type="button">Parar</button>' +
+      '<label><input id="kov-externo" type="checkbox"> modo externo (limitado)</label>' +
+      '<button id="kov-baixar" type="button">Baixar arquivo completo</button>' +
+      '<button id="kov-copiar" type="button">Copiar todo o código do arquivo completo</button>' +
+      "</div>" +
+      '<div id="kov-comando" style="color:#35b6ff;margin-top:8px"></div>' +
+      '<input id="kov-campo" type="text" style="width:100%;margin-top:8px" ' +
+      'placeholder="Ou escreva aqui: K- K-ONVERSA konector K-LONE Kor K-">' +
+      '<div id="kov-transcricao" style="margin-top:8px"></div>' +
+      '<div id="kov-entendido" style="margin-top:8px"></div>' +
+      '<div id="kov-resposta" style="margin-top:8px"></div>';
+    document.body.appendChild(caixa);
+    return caixa;
+  }
+
+  function iniciar() {
+    var caixa = montarTela();
+    var el = function (id) { return caixa.querySelector("#" + id); };
+    el("kov-comando").textContent = COMANDO_KOD;
+
+    function mostrar(id, texto) { el(id).textContent = texto; }
+
+    // Ativa o comando KOD no plugin do konector: escrever a linha no
+    // campo dispara o plugin, que mostra o ícone azul, a contagem e o
+    // Concluído piscando, e chama as lógicas registradas.
+    function ativarKonector(linhaKod) {
+      var campo = el("kov-campo");
+      campo.value = linhaKod;
+      campo.dispatchEvent(new Event("input", { bubbles: true }));
+      if (window.KonectorPlugin && window.KonectorPlugin.analisar) {
+        try { window.KonectorPlugin.analisar(campo); } catch (e) {}
+      }
+    }
+
+    function responder(entendido) {
+      var externo = el("kov-externo").checked;
+      var partes = entendido.nomes.map(function (nome) {
+        return nome + (FUNCOES[nome] ? " (" + FUNCOES[nome] + ")" : "");
+      });
+      var resposta = externo
+        ? "Olá! Posso conversar e ajudar com os serviços. " +
+          "Não falo de coisas privadas nem de código."
+        : "Entendi, chefe. Você disse: " + entendido.texto +
+          ". Combinando pelo konector: " + partes.join(", ") +
+          ". Todos usam todas as funções de cada um, puxando as " +
+          "informações de cada repositório, sem copiar conteúdo pra cá.";
+      mostrar("kov-entendido",
+        "Entendido: " + partes.join(" · ") + " — " + entendido.linhaKod);
+      mostrar("kov-resposta", "K-ONVERSA: " + resposta);
+      falar(resposta);
+      return resposta;
+    }
+
+    function processar(texto) {
+      var entendido = interpretar(texto);
+      ativarKonector(entendido.linhaKod);
+      return responder(entendido);
+    }
+
+    // Boca da K-ONVERSA: voz do navegador em português, sem baixar modelo.
+    function falar(texto) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      var fala = new SpeechSynthesisUtterance(texto);
+      fala.lang = "pt-BR";
+      var vozes = window.speechSynthesis.getVoices().filter(function (v) {
+        return v.lang && v.lang.toLowerCase().indexOf("pt") === 0;
+      });
+      if (vozes.length) fala.voice = vozes[0];
+      window.speechSynthesis.speak(fala);
+    }
+
+    // Ouvido do K-LONE, chamado pelo konector: reconhecimento de voz do
+    // navegador em pt-BR, transcrição ao vivo, sem baixar modelo.
+    var Reconhecimento = window.SpeechRecognition ||
+      window.webkitSpeechRecognition;
+    var ouvindo = null;
+    el("kov-falar").onclick = function () {
+      if (!Reconhecimento) {
+        mostrar("kov-transcricao",
+          "Este navegador não tem reconhecimento de voz. " +
+          "Use o Chrome no celular ou no computador, ou escreva no campo.");
+        return;
+      }
+      if (ouvindo) return;
+      var rec = new Reconhecimento();
+      rec.lang = "pt-BR";
+      rec.interimResults = true;
+      rec.continuous = false;
+      ouvindo = rec;
+      mostrar("kov-transcricao", "K-LONE ouvindo… pode falar, chefe.");
+      rec.onresult = function (ev) {
+        var parcial = "", final = "";
+        for (var i = ev.resultIndex; i < ev.results.length; i++) {
+          if (ev.results[i].isFinal) final += ev.results[i][0].transcript;
+          else parcial += ev.results[i][0].transcript;
+        }
+        mostrar("kov-transcricao",
+          "Você: " + (final || parcial));
+        if (final.trim()) processar(final.trim());
+      };
+      rec.onerror = function (ev) {
+        mostrar("kov-transcricao",
+          "K-LONE não conseguiu ouvir (" + ev.error + "). Tente de novo.");
+      };
+      rec.onend = function () { ouvindo = null; };
+      rec.start();
+    };
+    el("kov-parar").onclick = function () {
+      if (ouvindo) { try { ouvindo.stop(); } catch (e) {} ouvindo = null; }
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      mostrar("kov-transcricao", "Parado.");
+    };
+
+    el("kov-campo").addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" && this.value.trim()) {
+        processar(this.value.replace(/^K-\s*/, "").replace(/\s*K-$/, ""));
+      }
+    });
+
+    // Baixar/copiar o arquivo completo, sempre visíveis.
+    function codigoCompleto() {
+      return fetch(urlDesteArquivo).then(function (r) { return r.text(); });
+    }
+    el("kov-baixar").onclick = function () {
+      codigoCompleto().then(function (codigo) {
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(
+          new Blob([codigo], { type: "text/javascript" }));
+        a.download = "voz.js";
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      }).catch(function () { window.open(urlDesteArquivo, "_blank"); });
+    };
+    el("kov-copiar").onclick = function () {
+      codigoCompleto().then(function (codigo) {
+        return navigator.clipboard.writeText(codigo);
+      }).then(function () {
+        mostrar("kov-resposta", "Código completo copiado: voz.js");
+      }).catch(function () {
+        mostrar("kov-resposta",
+          "Não consegui copiar aqui; use Baixar arquivo completo.");
+      });
+    };
+
+    carregarPlugin(function () {
+      if (window.KonectorPlugin &&
+          window.KonectorPlugin.registrarLogica) {
+        window.KonectorPlugin.registrarLogica("k-onversa-voz",
+          function (conexao) {
+            mostrar("kov-entendido",
+              "Konector ativado: " + (conexao.linhaKod || COMANDO_KOD));
+          });
+        mostrar("kov-transcricao",
+          "Konector carregado. Toque em Falar e fale, chefe.");
+      } else {
+        mostrar("kov-transcricao",
+          "Plugin do konector não carregou (sem internet?); " +
+          "a voz funciona e o comando fica pronto para ativar.");
+      }
+      ativarKonector(COMANDO_KOD);
+    });
+
+    window.KOnversaVoz.processar = processar;
+    window.KOnversaVoz.falar = falar;
+  }
+
+  if (document.body) iniciar();
+  else document.addEventListener("DOMContentLoaded", iniciar);
+})();
