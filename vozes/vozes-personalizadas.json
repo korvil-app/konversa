@@ -7,7 +7,7 @@
       "rate": 0.92,
       "ambiente": "floresta",
       "tipoDeVoz": "voz feminina do aparelho",
-      "modeloDeVoz": "voz do aparelho com tom e velocidade próprios",
+      "modeloDeVoz": "Modelo voz Gênesis: voz do aparelho com tom e velocidade próprios",
       "hzReferencia": null
     },
     "S.O.K.": {
@@ -16,7 +16,7 @@
       "rate": 0.95,
       "ambiente": "vento",
       "tipoDeVoz": "voz masculina do aparelho",
-      "modeloDeVoz": "voz do aparelho com tom e velocidade próprios",
+      "modeloDeVoz": "Modelo voz S.O.K.: voz do aparelho com tom e velocidade próprios",
       "hzReferencia": null
     },
     "Estrutuário": {
@@ -25,7 +25,7 @@
       "rate": 0.9,
       "ambiente": "vento",
       "tipoDeVoz": "voz masculina do aparelho",
-      "modeloDeVoz": "voz do aparelho com tom e velocidade próprios",
+      "modeloDeVoz": "Modelo voz Estrutuário: voz do aparelho com tom e velocidade próprios",
       "hzReferencia": null
     },
     "ALFA": {
@@ -34,25 +34,25 @@
       "rate": 0.88,
       "ambiente": "noite",
       "tipoDeVoz": "voz masculina do aparelho",
-      "modeloDeVoz": "voz do aparelho com tom e velocidade próprios",
+      "modeloDeVoz": "Modelo voz ALFA: voz do aparelho com tom e velocidade próprios",
       "hzReferencia": null
     },
     "Kor": {
       "genero": "masculina",
-      "pitch": 0.95,
-      "rate": 1.05,
+      "pitch": 1.05,
+      "rate": 1.12,
       "ambiente": "vento",
       "tipoDeVoz": "voz masculina do aparelho",
-      "modeloDeVoz": "voz do aparelho com tom e velocidade próprios",
+      "modeloDeVoz": "Modelo voz Kor: masculina jovem e animada",
       "hzReferencia": null
     },
     "K-B.D": {
       "genero": "masculina",
-      "pitch": 1.0,
-      "rate": 1.15,
+      "pitch": 0.7,
+      "rate": 0.85,
       "ambiente": "nenhum",
       "tipoDeVoz": "voz masculina do aparelho",
-      "modeloDeVoz": "voz do aparelho com tom e velocidade próprios",
+      "modeloDeVoz": "Modelo voz K-B.D: masculina grave e pausada",
       "hzReferencia": null
     },
     "K-LONE": {
@@ -61,7 +61,7 @@
       "rate": 0.95,
       "ambiente": "floresta",
       "tipoDeVoz": "voz masculina do aparelho",
-      "modeloDeVoz": "voz do aparelho com tom e velocidade próprios",
+      "modeloDeVoz": "Modelo voz K-LONE: voz do aparelho com tom e velocidade próprios",
       "hzReferencia": null
     },
     "K-ONVERSA": {
@@ -70,7 +70,7 @@
       "rate": 1.0,
       "ambiente": "chuva",
       "tipoDeVoz": "voz feminina do aparelho",
-      "modeloDeVoz": "voz do aparelho com tom e velocidade próprios",
+      "modeloDeVoz": "Modelo voz K-ONVERSA: voz do aparelho com tom e velocidade próprios",
       "hzReferencia": null
     },
     "KOD": {
@@ -79,7 +79,7 @@
       "rate": 1.1,
       "ambiente": "nenhum",
       "tipoDeVoz": "voz masculina do aparelho",
-      "modeloDeVoz": "voz do aparelho com tom e velocidade próprios",
+      "modeloDeVoz": "Modelo voz KOD: voz do aparelho com tom e velocidade próprios",
       "hzReferencia": null
     },
     "Armagedom": {
@@ -88,16 +88,16 @@
       "rate": 0.85,
       "ambiente": "vento",
       "tipoDeVoz": "voz masculina do aparelho",
-      "modeloDeVoz": "voz do aparelho com tom e velocidade próprios",
+      "modeloDeVoz": "Modelo voz Armagedom: voz do aparelho com tom e velocidade próprios",
       "hzReferencia": null
     },
     "Forja": {
       "genero": "masculina",
-      "pitch": 0.65,
-      "rate": 0.92,
+      "pitch": 0.6,
+      "rate": 0.9,
       "ambiente": "fogo",
       "tipoDeVoz": "voz masculina do aparelho",
-      "modeloDeVoz": "voz do aparelho com tom e velocidade próprios",
+      "modeloDeVoz": "Modelo voz Forja: masculina bem grave e firme",
       "hzReferencia": null
     },
     "K-OMFOME": {
@@ -106,16 +106,16 @@
       "rate": 1.08,
       "ambiente": "nenhum",
       "tipoDeVoz": "voz masculina do aparelho",
-      "modeloDeVoz": "voz do aparelho com tom e velocidade próprios",
+      "modeloDeVoz": "Modelo voz K-OMFOME: voz do aparelho com tom e velocidade próprios",
       "hzReferencia": null
     },
     "Kai": {
       "genero": "masculina",
-      "pitch": 1.0,
+      "pitch": 0.9,
       "rate": 1.0,
       "ambiente": "chuva",
       "tipoDeVoz": "voz masculina do aparelho",
-      "modeloDeVoz": "voz personalizada do KORVIL: gravar o tom dele na página de voz e salvar aqui altura/velocidade",
+      "modeloDeVoz": "Modelo voz Kai: voz masculina média e clara, personalizada com o tom gravado do KORVIL (altura/velocidade salvas aqui)",
       "hzReferencia": null
     },
     "K-EDITOR": {
@@ -124,7 +124,7 @@
       "rate": 1.12,
       "ambiente": "nenhum",
       "tipoDeVoz": "voz masculina do aparelho",
-      "modeloDeVoz": "voz do aparelho com tom e velocidade próprios",
+      "modeloDeVoz": "Modelo voz K-EDITOR: voz do aparelho com tom e velocidade próprios",
       "hzReferencia": null
     },
     "Escrituário": {
@@ -133,7 +133,7 @@
       "rate": 1.05,
       "ambiente": "floresta",
       "tipoDeVoz": "voz feminina do aparelho",
-      "modeloDeVoz": "voz do aparelho com tom e velocidade próprios",
+      "modeloDeVoz": "Modelo voz Escrituário: voz do aparelho com tom e velocidade próprios",
       "hzReferencia": null
     },
     "Apocalipse": {
@@ -142,7 +142,7 @@
       "rate": 0.8,
       "ambiente": "vento",
       "tipoDeVoz": "voz masculina do aparelho",
-      "modeloDeVoz": "voz do aparelho com tom e velocidade próprios",
+      "modeloDeVoz": "Modelo voz Apocalipse: voz do aparelho com tom e velocidade próprios",
       "hzReferencia": null
     },
     "Ômega": {
@@ -151,7 +151,7 @@
       "rate": 0.82,
       "ambiente": "mar",
       "tipoDeVoz": "voz masculina do aparelho",
-      "modeloDeVoz": "voz do aparelho com tom e velocidade próprios",
+      "modeloDeVoz": "Modelo voz Ômega: voz do aparelho com tom e velocidade próprios",
       "hzReferencia": null
     },
     "K.L": {
@@ -160,7 +160,7 @@
       "rate": 0.98,
       "ambiente": "nenhum",
       "tipoDeVoz": "voz feminina do aparelho",
-      "modeloDeVoz": "voz do aparelho com tom e velocidade próprios",
+      "modeloDeVoz": "Modelo voz K.L: voz do aparelho com tom e velocidade próprios",
       "hzReferencia": null
     },
     "K-UANTUS": {
@@ -169,7 +169,7 @@
       "rate": 1.02,
       "ambiente": "mar",
       "tipoDeVoz": "voz masculina do aparelho",
-      "modeloDeVoz": "voz do aparelho com tom e velocidade próprios",
+      "modeloDeVoz": "Modelo voz K-UANTUS: voz do aparelho com tom e velocidade próprios",
       "hzReferencia": null
     },
     "KORVIL": {
@@ -178,7 +178,7 @@
       "rate": 0.97,
       "ambiente": "chuva",
       "tipoDeVoz": "voz masculina do aparelho",
-      "modeloDeVoz": "voz do aparelho com tom e velocidade próprios",
+      "modeloDeVoz": "Modelo voz KORVIL: voz do aparelho com tom e velocidade próprios",
       "hzReferencia": null
     },
     "SISTEMA K": {
@@ -187,7 +187,7 @@
       "rate": 1.0,
       "ambiente": "nenhum",
       "tipoDeVoz": "voz masculina do aparelho",
-      "modeloDeVoz": "voz do aparelho com tom e velocidade próprios",
+      "modeloDeVoz": "Modelo voz SISTEMA K: voz do aparelho com tom e velocidade próprios",
       "hzReferencia": null
     },
     "K-TP": {
@@ -196,7 +196,7 @@
       "rate": 1.18,
       "ambiente": "vento",
       "tipoDeVoz": "voz masculina do aparelho",
-      "modeloDeVoz": "voz do aparelho com tom e velocidade próprios",
+      "modeloDeVoz": "Modelo voz K-TP: voz do aparelho com tom e velocidade próprios",
       "hzReferencia": null
     },
     "K-AFORTUNADO": {
@@ -205,7 +205,7 @@
       "rate": 1.06,
       "ambiente": "nenhum",
       "tipoDeVoz": "voz masculina do aparelho",
-      "modeloDeVoz": "voz do aparelho com tom e velocidade próprios",
+      "modeloDeVoz": "Modelo voz K-AFORTUNADO: voz do aparelho com tom e velocidade próprios",
       "hzReferencia": null
     },
     "K-ALMA": {
@@ -214,7 +214,7 @@
       "rate": 0.9,
       "ambiente": "mar",
       "tipoDeVoz": "voz feminina do aparelho",
-      "modeloDeVoz": "voz do aparelho com tom e velocidade próprios",
+      "modeloDeVoz": "Modelo voz K-ALMA: voz do aparelho com tom e velocidade próprios",
       "hzReferencia": null
     }
   }

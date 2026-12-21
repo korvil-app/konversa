@@ -112,15 +112,15 @@
     "S.O.K.":       { genero: "masculina", pitch: 0.75, rate: 0.95, ambiente: "vento" },
     "Estrutuário":  { genero: "masculina", pitch: 0.85, rate: 0.90, ambiente: "vento" },
     "ALFA":         { genero: "masculina", pitch: 0.80, rate: 0.88, ambiente: "noite" },
-    "Kor":          { genero: "masculina", pitch: 0.95, rate: 1.05, ambiente: "vento" },
-    "K-B.D":        { genero: "masculina", pitch: 1.00, rate: 1.15, ambiente: "nenhum" },
+    "Kor":          { genero: "masculina", pitch: 1.05, rate: 1.12, ambiente: "vento" },
+    "K-B.D":        { genero: "masculina", pitch: 0.7, rate: 0.85, ambiente: "nenhum" },
     "K-LONE":       { genero: "masculina", pitch: 1.05, rate: 0.95, ambiente: "floresta" },
     "K-ONVERSA":    { genero: "feminina",  pitch: 1.10, rate: 1.00, ambiente: "chuva" },
     "KOD":          { genero: "masculina", pitch: 0.90, rate: 1.10, ambiente: "nenhum" },
     "Armagedom":    { genero: "masculina", pitch: 0.55, rate: 0.85, ambiente: "vento" },
-    "Forja":        { genero: "masculina", pitch: 0.65, rate: 0.92, ambiente: "fogo" },
+    "Forja":        { genero: "masculina", pitch: 0.6, rate: 0.9, ambiente: "fogo" },
     "K-OMFOME":     { genero: "masculina", pitch: 0.70, rate: 1.08, ambiente: "nenhum" },
-    "Kai":          { genero: "masculina", pitch: 1.00, rate: 1.00, ambiente: "chuva" },
+    "Kai":          { genero: "masculina", pitch: 0.9, rate: 1.0, ambiente: "chuva" },
     "K-EDITOR":     { genero: "masculina", pitch: 1.08, rate: 1.12, ambiente: "nenhum" },
     "Escrituário":  { genero: "feminina",  pitch: 1.25, rate: 1.05, ambiente: "floresta" },
     "Apocalipse":   { genero: "masculina", pitch: 0.60, rate: 0.80, ambiente: "vento" },
@@ -581,6 +581,9 @@
             '<button id="koi-salvar-voz" type="button">Salvar personalização</button>' +
             '<button id="koi-restaurar-voz" type="button">Restaurar voz dela</button></div>' +
             '<div id="koi-voz-info" style="margin-top:6px"></div>' +
+      '<div style="margin-top:8px"><strong>Modelos prontos — toque para escolher e editar:</strong>' +
+      '<div id="koi-modelos" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"></div></div>' +
+
       '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px">' +
       '<label>Som de ambiente <select id="koi-ambiente">' +
       '<option value="nenhum">nenhum</option><option value="chuva">chuva</option>' +
@@ -813,6 +816,27 @@
           base.rate + ajuste[1]));
         salvarEscolhas(); mostrarCfg();
       });
+
+      // MODELOS PRONTOS: um modelo para cada IA, já editado (gênero, tom,
+      // velocidade, idade, tipo e ambiente). Ele só escolhe: tocar no
+      // modelo seleciona aquela IA, mostra a configuração dela, ouve a
+      // voz dela e deixa editar tudo nos controles acima, já salvando.
+      (function montarModelos() {
+        var grade = el("koi-modelos");
+        IAS.concat(SETORES).forEach(function (nome) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.textContent = "Modelo voz " + nome;
+          b.onclick = function () {
+            sel.value = nome;
+            mostrarCfg(); mostrarEscolhas();
+            var selAmb = el("koi-ambiente");
+            if (selAmb) selAmb.value = vozDe(nome).ambiente;
+            falar(nome + " aqui, chefe. Esta é a minha voz.", "pt-BR", nome);
+          };
+          grade.appendChild(b);
+        });
+      })();
       carregarVozesDoRepositorio(urlDesteArquivo, function () {
         mostrarCfg(); mostrarEscolhas();
         el("koi-ambiente").value = vozDe(sel.value).ambiente;
