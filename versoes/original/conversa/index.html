@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K-ONVERSA — Treinamento da Conversa</title>
+<style>body{font-family:system-ui;background:#07130c;color:#eafff1;margin:0;padding:16px}
+button,input{font-size:16px;padding:12px;border-radius:12px;border:1px solid #2e7d4f}
+button{background:#123d24;color:#eafff1}input{width:70%;background:#0b2013;color:#fff}
+.card{background:#0b2013;border:1px solid #1e5c38;border-radius:16px;padding:14px;margin:12px 0}
+small{color:#9fd8b4}</style></head><body>
+<div>
+<button onclick="baixar()">Baixar arquivo completo</button>
+<button onclick="copiar()">Copiar código completo</button>
+</div>
+<h1>K-ONVERSA</h1>
+<p>Boca e voz. Treinamento da conversa, visual primeiro.</p>
+<div class="card"><b>Fluxo</b><br>
+1. Audição + interpretação dentro — K-LONE ouvidos<br>
+2. Lógica e entendimento — K-B.D<br>
+3. Treinamento professor — K-TP<br>
+4. Cérebro estuda e guarda — ALFA<br>
+5. Boca e voz responde — K-ONVERSA<br>
+<small>Linguagem KOD, mestres compactados: uma letra/palavra/sinal comanda milhares.</small></div>
+<div class="card">
+<button id="mic">🎤 Ouvir</button>
+<input id="texto" placeholder="Ou digite: konversa lembra do cérebro">
+<button id="enviar">Enviar</button>
+<p id="estado"><small>Microfone pede permissão na primeira vez.</small></p>
+<p id="resposta"></p>
+</div>
+<div class="card"><b>Fila offline de treino:</b> <span id="fila">0</span> pares guardados neste aparelho.</div>
+<script src="https://korvil-app.github.io/kod/linguagem/mestres.js"></script>
+<script src="https://korvil-app.github.io/klone/versoes/interna/audicao/conversa.js"></script>
+<script src="https://korvil-app.github.io/kbd/versoes/interna/logica/conversa.js"></script>
+<script src="https://korvil-app.github.io/ktp/versoes/interna/treinamento/conversa.js"></script>
+<script src="https://korvil-app.github.io/alfa/cerebro/conversa.js"></script>
+<script src="https://korvil-app.github.io/kod/konector/conversa.js"></script>
+<script>
+function fila(){try{return JSON.parse(localStorage.getItem("konversa-treino")||"[]")}catch(e){return[]}}
+function mostraFila(){document.getElementById("fila").textContent=fila().length}
+function falar(t){document.getElementById("resposta").textContent=t;
+  if(window.speechSynthesis){var u=new SpeechSynthesisUtterance(t);u.lang="pt-BR";speechSynthesis.speak(u);}}
+function processar(texto){
+  var r;
+  if(window.KorvilFluxoConversa&&window.KorvilAudicao){
+    r=KorvilFluxoConversa.ciclo(texto,{audicao:KorvilAudicao,logica:KorvilLogicaConversa,
+      treino:KorvilTreinoConversa,cerebro:KorvilCerebroConversa,mestres:KorvilMestresKod});
+  } else { r={falar:"Pontes ainda carregando ou Pages atualizando, chefe. Guardei na fila offline."}; }
+  var f=fila();f.push({texto:texto,resposta:r.falar,em:new Date().toISOString()});
+  localStorage.setItem("konversa-treino",JSON.stringify(f));mostraFila();falar(r.falar);
+}
+document.getElementById("enviar").onclick=function(){processar(document.getElementById("texto").value)};
+document.getElementById("mic").onclick=function(){
+  if(!window.KorvilAudicao){falar("Audição do K-LONE ainda não carregou.");return;}
+  KorvilAudicao.ouvir(function(o,final){
+    document.getElementById("estado").textContent="Ouvindo: "+o.texto;
+    if(final)processar(o.texto);
+  },function(e){document.getElementById("estado").textContent="Microfone: "+e;});
+};
+function baixar(){var b=new Blob(["<!doctype html>\n"+document.documentElement.outerHTML],{type:"text/html"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="konversa-treino.html";a.click();}
+function copiar(){navigator.clipboard.writeText("<!doctype html>\n"+document.documentElement.outerHTML);}
+mostraFila();
+</script></body></html>
