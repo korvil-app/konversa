@@ -1,0 +1,31 @@
+{
+  "ia": "K-ONVERSA",
+  "repo": "korvil-app/konversa",
+  "oficiais": {
+    "original": {
+      "papel": "interna, só do KORVIL, acesso total, painel, configurações, APIs",
+      "url": "https://korvil-app.github.io/konversa/versoes/original/index.html",
+      "path": "versoes/original/index.html"
+    },
+    "rede_social_krs": {
+      "papel": "externa, clientes, nada privado, nada de comandos, nada de ativação de API",
+      "url": "https://korvil-app.github.io/konversa/versoes/k-r-s/index.html",
+      "path": "versoes/k-r-s/index.html"
+    }
+  },
+  "interligacao": "botão da rede social dentro do original abre a K-R-S",
+  "regra": "sem duplicar, sem excluir originais; duplicata vira ponte; conteúdo de outro repo só por ponte/konector",
+  "duplicatas_ponte": [
+    "k-onversa.html",
+    "k-onversa/index.html",
+    "app/index.html",
+    "K-ONVERSA/",
+    "conversa/",
+    "dialogo/",
+    "comunicacao/",
+    "interacao/",
+    "cabeca/",
+    "biblioteca-korvil/",
+    "organizacao-korvil/"
+  ]
+}
