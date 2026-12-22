@@ -479,7 +479,9 @@
       '<div id="kov-entendido" style="margin-top:8px"></div>' +
       '<div id="kov-resposta" style="margin-top:8px"></div>' +
       '<input id="kov-worker" type="url" style="width:100%;margin-top:8px" ' +
-      'placeholder="endereço do Worker (Cloudflare) — vazio = offline interno">' +
+      'placeholder="endereço do Worker (Cloudflare) — vazio usa o korvil-konector">' +
+      '<input id="kov-codigo" type="password" autocomplete="off" style="width:100%;margin-top:8px" ' +
+      'placeholder="seu código de acesso (só nesta tela, nunca salvo)">' +
       '<div style="margin-top:10px;border-top:1px solid #22c55e;padding-top:8px">' +
       '<strong style="color:#22c55e">Voz de cada IA — personalizar</strong>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px">' +
@@ -599,6 +601,7 @@
         if (url) localStorage.setItem("korvil-worker-url", url);
         else url = localStorage.getItem("korvil-worker-url") || "";
         if (campo && !campo.value && url) campo.value = url;
+        if (!url) url = "https://korvil-konector.korvil-sok.workers.dev";
       } catch (e) {}
       return url;
     }
@@ -610,14 +613,27 @@
       if (!worker || el("kov-externo").checked) return responder(entendido);
       mostrar("kov-resposta", "K-ONVERSA: chamando " +
         (entendido.direcionadoPara || "K-ONVERSA") + " pelo Cloudflare...");
-      return fetch(worker + "/conversar", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ia: entendido.direcionadoPara || "K-ONVERSA",
-          texto: texto
+      var codigoAcesso = (el("kov-codigo") && el("kov-codigo").value || "").trim() ||
+        (document.getElementById("km-codigo") &&
+         document.getElementById("km-codigo").value || "").trim();
+      var chamarRota = function (rota, corpo) {
+        return fetch(worker + rota, { method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(corpo) }).then(function (r) { return r.json(); });
+      };
+      // K-ONVERSA primeiro no grátis do Cloudflare (/gratis); se a cota
+      // acabar ou a rota ainda não estiver no ar, cai na união (/conversar).
+      return chamarRota("/gratis", { codigo: codigoAcesso, ia: "konversa",
+          funcao: "dialogo-rapido", texto: texto })
+        .then(function (d) {
+          if (d && d.resposta) return d;
+          return chamarRota("/conversar", { codigo: codigoAcesso,
+            ia: entendido.direcionadoPara || "konversa", texto: texto });
         })
-      }).then(function (r) { return r.json(); })
+        .catch(function () {
+          return chamarRota("/conversar", { codigo: codigoAcesso,
+            ia: entendido.direcionadoPara || "konversa", texto: texto });
+        })
         .then(function (d) {
           if (!d || !d.resposta) throw new Error("sem resposta");
           mostrar("kov-entendido", "Entendido: " + entendido.linhaKod +
