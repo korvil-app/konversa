@@ -1,0 +1,35 @@
+{
+ "dono": "K-ONVERSA",
+ "versao": "V139",
+ "regra": "configuracao de voz de cada IA fica no K-ONVERSA e aparece nas Configuracoes do app, na IA K-ONVERSA; gratis, sem pagar, sem baixar modelo de ninguem; sons gerados/convertidos leves pelo K-ONVERTOR",
+ "campos_por_ia": [
+  "voz",
+  "tom",
+  "genero",
+  "nacionalidade_sotaque",
+  "velocidade",
+  "pausa",
+  "personalidade",
+  "som_fundo",
+  "voz_gravada"
+ ],
+ "sons_fundo_leves": [
+  "nenhum",
+  "corvo",
+  "ambiente",
+  "carro",
+  "objeto",
+  "vento",
+  "chuva"
+ ],
+ "personalidades": [
+  "normal",
+  "profissional",
+  "timido",
+  "animado",
+  "calmo",
+  "firme"
+ ],
+ "gravacao": "gravar a propria voz ou outra voz no app, converter leve e escolher para qualquer IA",
+ "armazenamento": "local no aparelho (korvil-voz-config), nunca chave/senha aqui"
+}

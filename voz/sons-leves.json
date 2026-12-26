@@ -1,0 +1,11 @@
+{
+ "regra": "sonzinhos gerados por codigo (WebAudio), zero download, zero peso",
+ "sons": {
+  "corvo": "dois pulsos graves curtos",
+  "ambiente": "ruido suave filtrado",
+  "carro": "tom grave continuo baixo",
+  "objeto": "clique metalico curto",
+  "vento": "ruido com varredura",
+  "chuva": "ruido agudo suave"
+ }
+}
