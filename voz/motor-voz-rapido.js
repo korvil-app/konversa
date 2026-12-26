@@ -1,4 +1,4 @@
-/* K-ONVERSA V139 - motor de voz rapido/instantaneo.
+/* K-ONVERSA V148 - motor de voz rapido/instantaneo.
    Estrutura padrao (wake-word -> bip imediato -> ASR parcial ->
    comando), reescrita propria, sem modelo/codigo de terceiros,
    gratis, sem baixar nada. Quem reconhece no aparelho e o
@@ -9,7 +9,7 @@
    infinitas, acompanhamento em tempo real). */
 (function(g){
 "use strict";
-var SILENCIO_MS=1200, BIP_MS=90;
+var SILENCIO_MS=1400, BIP_MS=90;
 function bip(){try{var C=g.AudioContext||g.webkitAudioContext;if(!C)return;
  var ctx=bip._c||(bip._c=new C()),o=ctx.createOscillator(),v=ctx.createGain();
  o.frequency.value=1568;v.gain.value=.12;o.connect(v);v.connect(ctx.destination);
@@ -30,3 +30,7 @@ function detector(nomes,aoChamar){
   return null;};}
 g.KonversaMotorRapido={bip:bip,detector:detector,SILENCIO_MS:SILENCIO_MS};
 })(typeof window!=="undefined"?window:globalThis);
+
+/* V148: stand by leve, bip imediato no parcial, sem frase
+   generica, Wi-Fi primeiro (rede nunca usa dados moveis),
+   camera fechada em stand by, tile desligado desativa tudo. */
