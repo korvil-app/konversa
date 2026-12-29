@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-ONVERSA — Leitura Labial em Voz</title>
+<style>body{margin:0;background:#02060f;color:#eaf4ff;font-family:system-ui,sans-serif;padding:20px}
+button{background:linear-gradient(135deg,#3ee6ff,#0077ff);border:0;border-radius:16px;padding:16px 22px;font-size:18px;font-weight:700;color:#00131f}
+#texto{font-size:22px;margin:18px 0;min-height:30px}.sub{color:#9fd8ff;font-size:14px}</style></head>
+<body><h1>Leitura Labial em Voz</h1>
+<p class="sub">Parte de voz da K-ONVERSA: recebe o texto que o CRL do KOR
+(CG/CRL, câmera lendo a boca) reconheceu e reproduz em voz.</p>
+<div id="texto"></div>
+<button id="falar" type="button">Falar</button>
+<script>
+const caixa=document.getElementById('texto');
+function falar(texto){
+  if(!texto)return;
+  caixa.textContent=texto;
+  const u=new SpeechSynthesisUtterance(texto);
+  u.lang='pt-BR';
+  speechSynthesis.cancel();speechSynthesis.speak(u);
+}
+document.getElementById('falar').onclick=()=>falar(caixa.textContent);
+const q=new URLSearchParams(location.search).get('texto');
+if(q){caixa.textContent=q;}
+window.addEventListener('message',e=>{
+  const d=e.data||{};
+  if(d.tipo==='leitura-labial'&&d.texto)falar(String(d.texto));
+});
+window.__konversaLeituraLabialVoz={falar};
+</script></body></html>
