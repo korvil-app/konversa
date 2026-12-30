@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>Teste Leitura Labial</title>
+<title>Teste Leitura Labial — CLL</title>
 <style>
   :root{
     --bg:#04070d; --panel:#0a1220; --panel2:#0d1830; --line:#1c3a63;
@@ -17,14 +17,57 @@
   body{
     margin:0; background:radial-gradient(900px 500px at 50% -10%, #0b2a52 0%, var(--bg) 60%);
     color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    padding-bottom:calc(120px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
   }
-  button,input{font:inherit}
+  button,input,select{font:inherit}
   button{cursor:pointer}
   button:disabled{opacity:.45; cursor:not-allowed}
   .wrap{max-width:760px; margin:0 auto; padding:14px 14px 40px}
 
-  /* ---------- câmera (fica fixa no topo enquanto rola) ---------- */
+  /* ---------- barra superior: Kor / olhinho / CG / CLL ---------- */
+  .topbar{display:flex; flex-wrap:wrap; gap:10px; align-items:stretch; margin-bottom:12px}
+  .topbtn{
+    min-height:58px; padding:10px 16px; border-radius:14px; border:1px solid var(--line);
+    background:var(--panel); color:var(--ink); font-weight:800; font-size:16px; line-height:1.15;
+  }
+  .topbtn small{display:block; font-size:12px; font-weight:600; color:var(--muted)}
+  .topbtn.on{border-color:var(--green); background:#0a2418}
+  .topbtn.on small{color:var(--green)}
+  #btnKor{border-color:var(--cyan); background:linear-gradient(180deg,#0e3a5c,#082a4a)}
+  .cllpill{
+    margin-left:auto; display:flex; align-items:center; gap:8px; padding:10px 14px;
+    border-radius:14px; border:1px solid var(--line); background:var(--panel);
+    font-weight:800; font-size:15px;
+  }
+  .cllpill i{width:12px; height:12px; border-radius:50%; background:#475569; display:block}
+  .cllpill.on{border-color:var(--green)} .cllpill.on i{background:var(--green); box-shadow:0 0 10px var(--green)}
+  .sheet{
+    display:none; margin-bottom:12px; background:var(--panel); border:1px solid var(--cyan);
+    border-radius:var(--radius); padding:14px;
+  }
+  .sheet.show{display:block}
+  .sheet h3{margin:0 0 4px; font-size:18px}
+  .sheet p{margin:0 0 12px; color:var(--muted); line-height:1.5; font-size:14.5px}
+  .menurow{display:flex; flex-wrap:wrap; gap:10px}
+  .menurow .big{flex:1 1 180px}
+  .cgitem{
+    display:flex; align-items:center; gap:12px; width:100%; text-align:left;
+    background:var(--panel2); border:2px solid var(--line); color:var(--ink);
+    border-radius:14px; padding:14px 16px; min-height:60px; margin-bottom:10px;
+  }
+  .cgitem b{font-size:17px}
+  .cgitem span{display:block; color:var(--muted); font-size:13.5px; font-weight:600; margin-top:2px}
+  .cgitem .state{margin-left:auto; font-weight:900; font-size:14px; color:var(--muted); white-space:nowrap}
+  .cgitem.on{border-color:var(--green)}
+  .cgitem.on .state{color:var(--green)}
+  .ialink{display:flex; flex-wrap:wrap; gap:7px; margin-top:10px}
+  .ialink span{
+    font-size:13px; font-weight:800; padding:6px 11px; border-radius:99px;
+    border:1px solid var(--line); color:var(--muted); background:var(--panel2);
+  }
+  .ialink span.on{border-color:var(--green); color:#a7f3d0; background:#0a2418}
+
+  /* ---------- câmera ---------- */
   .cambox{
     position:sticky; top:10px; z-index:20;
     background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
@@ -36,15 +79,22 @@
   }
   .stage video,.stage canvas.overlay{
     position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
-    transform:scaleX(-1); /* espelho, como selfie */
+    transform:scaleX(-1);
   }
+  .stage.hidden-cam{aspect-ratio:auto; height:64px; max-height:64px}
+  .stage.hidden-cam video,.stage.hidden-cam canvas.overlay,.stage.hidden-cam .guide{visibility:hidden}
+  .camhiddenbar{
+    position:absolute; inset:0; display:none; align-items:center; justify-content:center; gap:10px;
+    color:var(--green); font-weight:800; font-size:16px; text-align:center; padding:10px;
+  }
+  .stage.hidden-cam .camhiddenbar{display:flex}
   .guide{
     position:absolute; left:50%; top:50%; width:56%; height:78%;
     transform:translate(-50%,-50%); border:2px dashed rgba(34,211,238,.55);
     border-radius:50%; pointer-events:none;
   }
   .guide::after{
-    content:"boca aqui dentro"; position:absolute; left:50%; bottom:-4px;
+    content:"rosto aqui dentro"; position:absolute; left:50%; bottom:-4px;
     transform:translate(-50%,100%); font-size:12px; color:var(--cyan);
     background:rgba(2,6,16,.75); padding:2px 10px; border-radius:99px; white-space:nowrap;
   }
@@ -52,22 +102,33 @@
     position:absolute; inset:0; display:flex; flex-direction:column; gap:10px;
     align-items:center; justify-content:center; text-align:center; padding:20px;
   }
-  .stage .placeholder p{margin:0; color:var(--muted); max-width:34ch; line-height:1.45}
+  .stage .placeholder p{margin:0; color:var(--muted); max-width:38ch; line-height:1.45}
   .recbar{position:absolute; left:0; right:0; bottom:0; height:8px; background:rgba(255,255,255,.12); display:none}
   .recbar i{display:block; height:100%; width:0; background:var(--red)}
   .reclabel{
     position:absolute; top:10px; left:50%; transform:translateX(-50%);
-    background:rgba(2,6,16,.82); border:1px solid var(--red); color:#fff;
+    background:rgba(2,6,16,.85); border:1px solid var(--red); color:#fff;
     padding:8px 16px; border-radius:99px; font-weight:700; display:none; white-space:nowrap;
+    max-width:94%; overflow:hidden; text-overflow:ellipsis;
   }
   .camrow{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:10px}
   .status{flex:1 1 200px; color:var(--muted); font-size:14px; line-height:1.4}
   .status b{color:var(--ink)}
+  .faceinfo{display:flex; flex-wrap:wrap; gap:7px; margin-top:10px}
+  .faceinfo span{
+    font-size:13px; font-weight:700; padding:6px 11px; border-radius:99px;
+    border:1px solid var(--line); color:var(--muted); background:var(--panel2);
+  }
+  .faceinfo span.warn{border-color:var(--amber); color:var(--amber)}
+  .caption{
+    display:none; margin-top:10px; background:#02060f; border:1px solid var(--cyan);
+    border-radius:12px; padding:12px 14px; font-size:19px; font-weight:800; line-height:1.3;
+  }
+  .caption small{display:block; font-size:13px; color:var(--muted); font-weight:700; margin-top:3px}
+  .caption.show{display:block}
 
-  /* medidor de luz */
   .light{margin-top:10px; background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:10px 12px}
   .light .top{display:flex; justify-content:space-between; gap:10px; font-size:14px}
-  .light .top b{font-size:15px}
   .meter{height:14px; border-radius:99px; background:#12233f; overflow:hidden; margin-top:8px}
   .meter i{display:block; height:100%; width:0; border-radius:99px; background:var(--red); transition:width .35s, background .35s}
   .light p{margin:8px 0 0; color:var(--muted); font-size:13.5px; line-height:1.45}
@@ -81,15 +142,14 @@
   .big:active{transform:scale(.985)}
   .big.primary{background:linear-gradient(180deg,#1d6fe0,#124fa8); border-color:#5aa2ff}
   .big.rec{background:linear-gradient(180deg,#b91c3f,#7f1230); border-color:#fb7185}
+  .big.green{background:linear-gradient(180deg,#0f766e,#115e59); border-color:var(--green)}
   .big.ghost{background:transparent; border-color:var(--line); color:var(--muted); font-weight:700; font-size:15px; min-height:52px}
   .wide{width:100%}
-  /* botão gigante único de permissão */
   .big.giant{
     width:100%; min-height:84px; font-size:23px; line-height:1.2; border-radius:18px;
     border:2px solid #5aa2ff; box-shadow:0 10px 30px rgba(47,123,255,.35);
   }
   .stage .placeholder .big.giant{max-width:420px}
-  /* passo a passo de desbloqueio */
   .help{
     display:none; margin-top:12px; border:1px solid #6b5410; background:#1d1806;
     color:#fde68a; border-radius:14px; padding:14px 16px; line-height:1.55; font-size:15px;
@@ -109,6 +169,17 @@
     border-radius:var(--radius); padding:14px 16px; line-height:1.55; font-size:15px;
   }
   .honest b{color:#fff}
+  .syncCard{
+    display:none; margin-top:14px; background:var(--panel2); border:2px solid var(--red);
+    border-radius:var(--radius); padding:18px; text-align:center;
+  }
+  .syncCard.show{display:block}
+  .syncCard .angle{color:var(--amber); font-weight:800; font-size:16px}
+  .syncCard .say{font-size:30px; font-weight:900; line-height:1.25; margin:10px 0}
+  .syncCard .heard{color:var(--muted); font-size:15px; min-height:22px; line-height:1.4}
+  .syncCard .prog{height:12px; border-radius:99px; background:#12233f; overflow:hidden; margin-top:12px}
+  .syncCard .prog i{display:block; height:100%; width:0; background:var(--cyan)}
+  .syncCard .step{color:var(--muted); font-size:14px; font-weight:700; margin-top:8px}
 
   .phrases{display:flex; flex-direction:column; gap:10px}
   .phrase{
@@ -130,8 +201,13 @@
     background:var(--panel2); color:#fff; font-weight:800; font-size:16px}
   .rowbtns{display:flex; flex-wrap:wrap; gap:10px; margin-top:12px}
   .rowbtns .big{flex:1 1 200px}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px}
+  .chip{
+    min-height:48px; padding:10px 16px; border-radius:99px; border:1px solid var(--line);
+    background:var(--panel); color:var(--muted); font-weight:800; font-size:15px;
+  }
+  .chip.sel{border-color:var(--cyan); color:#fff; background:var(--panel2)}
 
-  /* resultado */
   .result{
     display:none; margin-top:14px; background:var(--panel); border:1px solid var(--line);
     border-radius:var(--radius); padding:16px;
@@ -149,30 +225,137 @@
   }
   .alt span{color:var(--muted); font-size:14px; font-weight:700}
 
-  /* chat */
+  /* tela de ação (teste) */
+  .phonescreen{
+    background:linear-gradient(180deg,#0a1a33,#050b18); border:2px solid var(--line);
+    border-radius:26px; padding:22px 18px; min-height:190px; text-align:center;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+  }
+  .phonescreen.lit{background:linear-gradient(180deg,#fef9c3,#fde68a); color:#422006; border-color:var(--amber)}
+  .phonescreen .t{font-size:26px; font-weight:900; line-height:1.2}
+  .phonescreen .d{color:var(--muted); line-height:1.5; max-width:42ch}
+  .phonescreen.lit .d{color:#713f12}
+  .phonescreen .grid{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:8px}
+  .phonescreen .grid span{border:1px solid var(--line); background:var(--panel2); border-radius:12px; padding:9px 13px; font-weight:800; font-size:14px}
+
   .chat{
     background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
     padding:14px; min-height:130px; display:flex; flex-direction:column; gap:10px;
   }
-  .chat .empty{color:var(--muted); margin:auto; text-align:center; line-height:1.5; max-width:36ch}
+  .chat .empty{color:var(--muted); margin:auto; text-align:center; line-height:1.5; max-width:38ch}
   .bubble{
     align-self:flex-end; max-width:88%; background:linear-gradient(180deg,#1d6fe0,#124fa8);
     color:#fff; padding:12px 16px; border-radius:18px 18px 4px 18px;
     font-size:18px; font-weight:700; line-height:1.35; word-break:break-word;
   }
   .bubble small{display:block; font-size:12px; font-weight:600; opacity:.75; margin-top:4px}
+
+  .log{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:14px 16px; max-height:280px; overflow:auto; font-size:14px; line-height:1.55;
+  }
+  .log div{padding:7px 0; border-bottom:1px solid #12233f; color:var(--muted)}
+  .log div:last-child{border-bottom:none}
+  .log b{color:var(--ink)}
+  .log .when{color:var(--cyan); font-weight:700; font-size:12.5px}
+
+  /* flutuantes: clique mágico + CG */
+  .floatbtn{
+    position:fixed; z-index:60; min-width:74px; min-height:74px; border-radius:50%;
+    border:2px solid var(--cyan); background:linear-gradient(180deg,#0e3a5c,#082a4a);
+    color:#fff; font-weight:900; font-size:15px; line-height:1.1; padding:8px;
+    box-shadow:0 12px 32px rgba(0,0,0,.6);
+    bottom:calc(16px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  #btnMagic{left:14px}
+  #btnCGFloat{right:14px; border-color:var(--green)}
+  .floatbtn.armed{border-color:var(--amber); background:linear-gradient(180deg,#92400e,#78350f)}
+  .floatbtn small{display:block; font-size:10.5px; font-weight:700; opacity:.85}
+  .holdring{
+    position:fixed; z-index:70; width:64px; height:64px; margin:-32px 0 0 -32px;
+    border-radius:50%; border:5px solid rgba(251,191,36,.25); border-top-color:var(--amber);
+    pointer-events:none; display:none; animation:spin 2s linear forwards;
+  }
+  @keyframes spin{from{transform:rotate(0)} to{transform:rotate(360deg)}}
+
+  /* pop-ups */
+  .modal{
+    position:fixed; inset:0; z-index:80; display:none; align-items:flex-end; justify-content:center;
+    background:rgba(1,4,10,.72); padding:14px;
+    padding-bottom:calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  .modal.show{display:flex}
+  .modalcard{
+    width:100%; max-width:520px; background:var(--panel); border:2px solid var(--cyan);
+    border-radius:22px; padding:20px;
+  }
+  .modalcard h3{margin:0 0 6px; font-size:22px}
+  .modalcard p{margin:0 0 14px; color:var(--muted); line-height:1.5}
+  .modalcard .bigsay{font-size:26px; font-weight:900; color:var(--ink); line-height:1.25}
+  .modalcard input{
+    width:100%; min-height:58px; border-radius:14px; border:1px solid var(--line);
+    background:var(--panel2); color:var(--ink); padding:0 16px; font-size:17px; margin-bottom:12px;
+  }
+  .modalbtns{display:flex; gap:10px}
+  .modalbtns .big{flex:1}
   .toast{
-    position:fixed; left:50%; bottom:calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    position:fixed; left:50%; bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
     transform:translateX(-50%) translateY(20px); background:#0d2b1d; color:#a7f3d0;
     border:1px solid var(--green); padding:12px 20px; border-radius:99px; font-weight:700;
-    opacity:0; pointer-events:none; transition:.25s; z-index:50; max-width:92vw; text-align:center;
+    opacity:0; pointer-events:none; transition:.25s; z-index:90; max-width:92vw; text-align:center;
   }
   .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
-  @media (prefers-reduced-motion: reduce){ *{transition:none !important} html{scroll-behavior:auto} }
+  @media (prefers-reduced-motion: reduce){ *{transition:none !important; animation:none !important} html{scroll-behavior:auto} }
 </style>
 </head>
 <body>
 <div class="wrap">
+
+  <!-- BARRA: Kor (segurar) / olhinho do chat do Kai / CG / CLL -->
+  <div class="topbar">
+    <button class="topbtn" id="btnKor" type="button">Kor<small>segure: painel de funções</small></button>
+    <button class="topbtn" id="btnEye" type="button">👁 Olhinho<small>chat do Kai</small></button>
+    <button class="topbtn" id="btnCG" type="button">CG<small>comandos de gestos</small></button>
+    <div class="cllpill on" id="cllPill"><i></i><span>CLL ligada</span></div>
+  </div>
+
+  <!-- opções do olhinho -->
+  <div class="sheet" id="eyeSheet">
+    <h3>👁 Olhinho — chat do Kai</h3>
+    <p>Opções da visão e dos comandos, igual dentro do aplicativo.</p>
+    <div class="menurow">
+      <button class="big" id="eyeCam" type="button">Abrir câmera</button>
+      <button class="big" id="eyeHideCam" type="button">Câmera ativa escondida</button>
+      <button class="big" id="eyeCG" type="button">CG — comandos de gestos</button>
+      <button class="big" id="eyeCLL" type="button">CLL — leitura labial</button>
+    </div>
+  </div>
+
+  <!-- CG: comandos de gestos -->
+  <div class="sheet" id="cgSheet">
+    <h3>CG — Comandos de Gestos</h3>
+    <p><b>CG total</b> liga todos os comandos de gestos. Ou abra a lista e ligue <b>só um</b> — por exemplo só o <b>CLL</b>, a leitura labial.
+    Nesta página de teste, quem lê de verdade é o CLL; os outros ficam ligados/registrados para o aplicativo nativo.</p>
+    <div class="menurow" style="margin-bottom:14px">
+      <button class="big green" id="btnCGTotal" type="button">CG total — ligar todos</button>
+      <button class="big" id="btnCGOnlyCLL" type="button">Só o CLL</button>
+    </div>
+    <div id="cgList"></div>
+    <p style="margin-top:6px"><b style="color:var(--ink)">CLL ligada às outras IAs</b> — não fica só no Kor. Com o CLL ligado, todas estas ficam ligadas juntas:</p>
+    <div class="ialink" id="iaLink"></div>
+  </div>
+
+  <!-- painel de funções do Kor -->
+  <div class="sheet" id="korSheet">
+    <h3>Painel de funções do Kor</h3>
+    <p>Todas as funções do Kor num lugar só. Daqui você entra no CG e nas configurações do CG para arrumar, melhorar e sincronizar a leitura labial.</p>
+    <div class="menurow">
+      <button class="big" id="korCG" type="button">CG — comandos de gestos</button>
+      <button class="big" id="korSync" type="button">Configurações do CG: sincronizar CLL</button>
+      <button class="big ghost" type="button" data-soon="Scanner">Scanner</button>
+      <button class="big ghost" type="button" data-soon="Tela anti-espião">Tela anti-espião</button>
+    </div>
+  </div>
 
   <!-- CÂMERA -->
   <div class="cambox">
@@ -180,27 +363,38 @@
       <video id="video" playsinline muted autoplay></video>
       <canvas class="overlay" id="overlay"></canvas>
       <div class="guide" id="guide" hidden></div>
+      <div class="camhiddenbar">● Câmera ativa escondida — lendo sua boca sem mostrar a imagem</div>
       <div class="reclabel" id="reclabel">Mexa a boca agora — sem voz</div>
       <div class="recbar" id="recbar"><i id="recfill"></i></div>
       <div class="placeholder" id="placeholder">
-        <p><b style="color:var(--ink);font-size:18px">Teste de leitura labial</b><br>
-        A câmera frontal lê o movimento da sua boca. Você fala <b>sem sair voz</b> e a frase aparece digitada no chat.</p>
-        <button class="big primary giant" id="btnCam">📷&nbsp; Permitir câmera e começar</button>
-        <p style="font-size:13.5px" id="permNote">Ao abrir, a página já tenta ligar a câmera sozinha. Se o celular mostrar o pedido,
-        toque em <b>Permitir</b> uma vez só — o navegador salva e nas próximas vezes liga direto, sem pedir de novo.
-        Nenhuma página consegue pular essa permissão do sistema. É só a câmera, sem microfone:
-        nada é gravado nem enviado, a leitura acontece só neste aparelho.</p>
+        <p><b style="color:var(--ink);font-size:18px">CLL — Leitura labial</b><br>
+        A câmera lê o rosto inteiro e a boca. Você fala <b>sem sair voz</b> e a frase aparece digitada, podendo virar ação.</p>
+        <button class="big primary giant" id="btnCam">📷&nbsp; Permitir câmera e microfone</button>
+        <p style="font-size:13.5px" id="permNote">Ao abrir, a página já tenta ligar sozinha. Se o celular mostrar o pedido,
+        toque em <b>Permitir</b> uma vez só — o navegador salva e nas próximas vezes liga direto.
+        O microfone serve para a sincronização com som confirmar as palavras; no uso, você fala sem voz.
+        Nada é enviado: a leitura acontece só neste aparelho.</p>
       </div>
+    </div>
+
+    <div class="caption" id="caption" aria-live="polite"></div>
+
+    <div class="faceinfo" id="faceInfo">
+      <span id="fiFace">rosto: —</span>
+      <span id="fiAngle">ângulo: —</span>
+      <span id="fiExpr">expressão: —</span>
+      <span id="fiPeople">pessoas: —</span>
     </div>
 
     <div class="light" aria-live="polite">
       <div class="top"><span>💡 Luz no rosto</span><b id="lightLabel">câmera desligada</b></div>
       <div class="meter"><i id="lightFill"></i></div>
-      <p id="lightHint">Sem infravermelho, este teste precisa de luz de verdade no rosto. No escuro a câmera comum não enxerga a boca.</p>
+      <p id="lightHint">No escuro, o programa clareia só a boca por dentro (visão noturna interna, sem mostrar) para continuar lendo. Infravermelho ainda não tem — com luz nenhuma, a câmera comum não enxerga.</p>
     </div>
 
     <div class="camrow">
       <div class="status" id="status">Tentando ligar a câmera…</div>
+      <button class="big ghost" id="btnHideCam" hidden>Esconder imagem</button>
       <button class="big ghost" id="btnCamOff" hidden>Desligar câmera</button>
     </div>
 
@@ -211,49 +405,54 @@
         <li><b>Se abriu pelo WhatsApp:</b> toque nos <b>três pontinhos ⋮</b> no topo e escolha
           <b>“Abrir no navegador”</b> (ou “Abrir no Chrome”). Dentro do WhatsApp a câmera costuma ficar bloqueada.</li>
         <li><b>No Chrome:</b> toque no <b>cadeado 🔒</b> ao lado do endereço, depois em
-          <b>Permissões → Câmera → Permitir</b>. Volte e recarregue a página.</li>
-        <li><b>Se ainda não abrir:</b> no celular, vá em <b>Configurações → Apps → Chrome → Permissões → Câmera → Permitir</b>
-          (faça o mesmo no WhatsApp, se for abrir por ele).</li>
-        <li>Depois toque no botão abaixo. Com a permissão salva, da próxima vez a câmera liga sozinha ao abrir.</li>
+          <b>Permissões → Câmera e Microfone → Permitir</b>. Volte e recarregue a página.</li>
+        <li><b>Se ainda não abrir:</b> no celular, vá em <b>Configurações → Apps → Chrome → Permissões → Câmera e Microfone → Permitir</b>.</li>
+        <li>Depois toque no botão abaixo. Com a permissão salva, da próxima vez liga sozinho ao abrir.</li>
       </ol>
       <button class="big primary wide" id="btnRetry" type="button">📷&nbsp; Tentar de novo</button>
     </div>
   </div>
 
   <div class="honest">
-    <b>Como funciona de verdade:</b> precisão alta só nas <b>frases que você treinar</b> aqui (passo 1).
-    Fala livre, qualquer palavra, ainda não acerta tudo — nenhuma leitura labial acerta 100%, porque letras
-    como <b>B, P e M</b> têm o mesmo movimento de boca. Treine cada frase <b>3 vezes</b>, mexendo a boca
-    do mesmo jeito que vai usar no teste.
+    <b>Teste da função:</b> aqui dentro você sincroniza, fala sem voz e as ações acontecem nesta página.
+    Abrir aplicativo instalado e ficar por cima dos outros apps de verdade pede o <b>APK nativo do KORVIL</b> com acessibilidade — página de navegador não faz isso.
+    Precisão alta vem da <b>sincronização</b> e do uso: cada confirmação acrescenta registro, <b>nunca apaga nem altera o que já está salvo</b>.
   </div>
 
-  <!-- PASSO 1: TREINO -->
-  <section id="treino">
-    <h2>Passo 1 — Treinar suas frases</h2>
-    <p class="sub">Toque numa frase, depois toque em <b>Gravar exemplo</b> e mexa a boca falando a frase
-    <b>sem voz</b>, de frente pra câmera. Repita 3 vezes em cada frase que quiser usar.
-    O treino fica só enquanto esta página estiver aberta.</p>
+  <!-- SINCRONIZAÇÃO: um botão só -->
+  <section id="syncSec">
+    <h2>Sincronizar — um botão só</h2>
+    <p class="sub">Toque no botão e fale <b>com som</b> as frases que aparecerem, do jeito natural.
+    A sincronização é única: frases de calibração (que já são o treinamento) + combinações com os nomes de todas as IAs,
+    falando direto, sem falar traço nem ponto — “Kor”, “K B D”, “Kai”. Ela pede ângulos diferentes ao longo do caminho,
+    sem fazer um por um. O som confirma a palavra e a câmera grava a boca ao mesmo tempo, leve.</p>
+    <button class="big rec giant" id="btnSync" disabled>●&nbsp; Gravar e sincronizar</button>
+
+    <div class="syncCard" id="syncCard" aria-live="polite">
+      <div class="angle" id="syncAngle">De frente para a câmera</div>
+      <div class="say" id="syncSay">—</div>
+      <div class="heard" id="syncHeard">ouvindo…</div>
+      <div class="prog"><i id="syncProg"></i></div>
+      <div class="step" id="syncStep"></div>
+    </div>
+    <p class="sub" id="syncMsg" style="margin-top:12px" aria-live="polite"></p>
 
     <div class="phrases" id="phraseList"></div>
-
     <div class="addrow">
-      <input id="newPhrase" type="text" maxlength="60" placeholder="Escreva sua própria frase curta…" autocomplete="off">
+      <input id="newPhrase" type="text" maxlength="60" placeholder="Adicionar palavra ou frase (português, inglês, qualquer língua)…" autocomplete="off">
       <button id="btnAdd" type="button">Adicionar</button>
     </div>
-
-    <div class="rowbtns">
-      <button class="big rec" id="btnRecord" disabled>● Gravar exemplo</button>
-      <button class="big ghost" id="btnDelPhrase">Apagar frase escolhida</button>
-    </div>
-    <p class="sub" id="trainMsg" style="margin-top:12px" aria-live="polite"></p>
+    <p class="sub" style="margin-top:10px">Palavra adicionada entra na próxima sincronização e já pode ser reconhecida depois de gravada nela.</p>
   </section>
 
-  <!-- PASSO 2: TESTE -->
+  <!-- USO SEM VOZ -->
   <section id="teste">
-    <h2>Passo 2 — Falar sem voz</h2>
-    <p class="sub">Toque no botão, mexa a boca falando <b>uma das frases treinadas</b>, sem sair voz.
-    O app compara o movimento com seus exemplos e digita a frase no chat.</p>
-    <button class="big primary wide" id="btnTest" disabled>👄&nbsp; Falar sem voz</button>
+    <h2>Falar sem voz</h2>
+    <p class="sub">Escolha o assunto do lugar onde você está (ajuda a entender pelo contexto), toque no botão e
+    mexa a boca falando <b>naturalmente, sem mirar a câmera</b> — vários ângulos. Se sair algum som, ele confirma a palavra.
+    Se outra pessoa aparecer, pausa sozinho.</p>
+    <div class="chips" id="contextChips"></div>
+    <button class="big primary giant" id="btnTest" disabled>👄&nbsp; Falar sem voz</button>
 
     <div class="result" id="result" aria-live="polite">
       <div class="conf" id="resultLabel">Entendi:</div>
@@ -264,79 +463,573 @@
     </div>
   </section>
 
+  <!-- TELA ONDE A AÇÃO ACONTECE -->
+  <section id="telaSec">
+    <h2>Tela</h2>
+    <p class="sub">É aqui que a ação acontece neste teste. Fale sem voz, por exemplo: <b>“abra o KORVIL app”</b> ou <b>“abrir tela de evoluções”</b> — sem precisar especificar o resto.</p>
+    <div class="phonescreen" id="phoneScreen" data-magic="Tela principal">
+      <div class="t" id="screenTitle">Tela inicial</div>
+      <div class="d" id="screenDesc">Esperando seu comando sem voz.</div>
+      <div class="grid" id="screenGrid"></div>
+    </div>
+  </section>
+
   <!-- CHAT -->
   <section id="chatSec">
-    <h2>Chat</h2>
+    <h2>Chat do Kai</h2>
     <p class="sub">O que a leitura labial entender cai aqui, digitado.</p>
     <div class="chat" id="chat">
-      <p class="empty" id="chatEmpty">Nada ainda. Treine uma frase no passo 1 e fale sem voz no passo 2.</p>
+      <p class="empty" id="chatEmpty">Nada ainda. Sincronize uma vez e fale sem voz.</p>
     </div>
     <div class="rowbtns">
       <button class="big ghost" id="btnCopy">Copiar conversa</button>
       <button class="big ghost" id="btnClearChat">Limpar chat</button>
-      <button class="big ghost" id="btnReset">Apagar todo o treino</button>
     </div>
   </section>
 
+  <!-- PERFIL E REGISTROS -->
+  <section id="perfilSec">
+    <h2>Seu perfil e registros</h2>
+    <p class="sub">Tudo que sincronizar, confirmar e corrigir vira registro acrescentado — nunca altera o que já está salvo,
+    só soma, e a frequência de uso aumenta a precisão. O perfil <b>salva automaticamente neste aparelho</b>
+    (sincronização, registros, confirmações, frequência e clique mágico) e <b>carrega sozinho ao abrir</b> de novo.
+    Baixar uma cópia é só um extra, como reserva.</p>
+    <p class="sub" id="saveStatus" aria-live="polite">Verificando o salvamento neste aparelho…</p>
+    <div class="help" id="storageWarn" aria-live="polite"></div>
+    <div class="rowbtns">
+      <button class="big" id="btnDownloadProfile">⬇ Baixar cópia do perfil</button>
+      <button class="big ghost" id="btnImportProfile">Carregar cópia salva</button>
+      <input type="file" id="profileFile" accept="application/json,.json" hidden>
+    </div>
+    <h2 style="margin-top:22px; font-size:18px">Registros (só acrescenta)</h2>
+    <div class="log" id="recordLog"><div>Nenhum registro ainda.</div></div>
+    <h2 style="margin-top:22px; font-size:18px">Clique mágico salvo</h2>
+    <div class="log" id="bindingLog"><div>Nenhum local salvo ainda. Toque no botão <b>Clique mágico</b>, depois segure 2 segundos num local da página.</div></div>
+  </section>
+
 </div>
+
+<!-- flutuantes -->
+<button class="floatbtn" id="btnMagic" type="button">✦<small>clique mágico</small></button>
+<button class="floatbtn" id="btnCGFloat" type="button">CG<small>gestos</small></button>
+<div class="holdring" id="holdRing"></div>
+
+<!-- pop-up: tá certo ou não? -->
+<div class="modal" id="confirmModal" role="dialog" aria-modal="true">
+  <div class="modalcard">
+    <h3>Tá certo ou não?</h3>
+    <p class="bigsay" id="confirmSay">—</p>
+    <p id="confirmDesc"></p>
+    <div id="confirmFix" hidden>
+      <p><b style="color:var(--ink)">O que você queria fazer?</b> Escreva e confirme — fica registrado e da próxima vez reconhece.</p>
+      <input id="confirmInput" type="text" maxlength="80" placeholder="Ex.: abrir tela de evoluções" autocomplete="off">
+      <div class="modalbtns">
+        <button class="big primary" id="btnConfirmFix" type="button">Confirmar</button>
+        <button class="big ghost" id="btnConfirmCancel" type="button">Cancelar</button>
+      </div>
+    </div>
+    <div class="modalbtns" id="confirmBtns">
+      <button class="big green" id="btnConfirmYes" type="button">✓ Sim, tá certo</button>
+      <button class="big rec" id="btnConfirmNo" type="button">✗ Não</button>
+    </div>
+  </div>
+</div>
+
+<!-- pop-up: clique mágico -->
+<div class="modal" id="magicModal" role="dialog" aria-modal="true">
+  <div class="modalcard">
+    <h3>✦ Clique mágico</h3>
+    <p id="magicDesc">Salvar este local ligado à sua leitura labial?</p>
+    <input id="magicTitle" type="text" maxlength="80" placeholder="Título: o que você fala sem voz para abrir aqui" autocomplete="off">
+    <div class="modalbtns">
+      <button class="big green" id="btnMagicConfirm" type="button">Confirmar</button>
+      <button class="big ghost" id="btnMagicRedo" type="button">Refazer</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
 "use strict";
 /* ============================================================
-   Leitura labial treinável — sem fingir reconhecimento.
-   - Câmera frontal (getUserMedia)
-   - Rastreio dos lábios: MediaPipe FaceMesh (CDN, script clássico)
-   - Cada gravação vira uma sequência de vetores de movimento da boca
-   - Reconhecimento: DTW (comparação de sequências) contra os exemplos
-     que o próprio usuário gravou. Sem treino, sem reconhecimento.
+   CLL — leitura labial dentro do CG (comandos de gestos).
+   - Câmera + microfone (permissão uma vez, depois liga sozinho)
+   - Rosto completo: MediaPipe FaceMesh (CDN, script clássico)
+   - Sincronização única com som: 1 botão, frases de calibração
+     + nomes de todas as IAs, vários ângulos, transcrição ao vivo
+   - Uso sem voz: DTW contra os exemplos sincronizados, contexto,
+     frequência de uso e som (se houver) confirmando a palavra
+   - Registros só acrescentam; perfil baixa/carrega em arquivo.
+   Nada é enviado: tudo acontece neste aparelho, nesta página.
    ============================================================ */
 
 var $ = function(id){ return document.getElementById(id); };
 var video = $("video"), overlay = $("overlay"), octx = overlay.getContext("2d");
 
-/* Pontos dos lábios no FaceMesh (468 pontos) */
 var LIP_OUTER = [61,185,40,39,37,0,267,269,270,409,291,375,321,405,314,17,84,181,91,146];
 var LIP_INNER = [78,191,80,81,82,13,312,311,310,415,308,324,318,402,317,14,87,178,88,95];
 var FEATURE_PTS = LIP_OUTER.concat(LIP_INNER);
 
-var state = {
-  stream: null,
-  starting: false,       /* tentativa de ligar em andamento */
-  userStopped: false,    /* ele desligou na mão: não religar sozinho */
-  permState: null,       /* 'granted' | 'prompt' | 'denied' (navigator.permissions) */
-  faceMesh: null,
-  meshReady: false,
-  sending: false,
-  lastLandmarks: null,
-  lastLandmarkAt: 0,
-  recording: null,       /* {mode:'train'|'test', frames:[], startedAt, duration} */
-  phrases: [
-    { text:"Ligar a luz",    examples:[] },
-    { text:"Desligar a luz", examples:[] },
-    { text:"Abrir o KORVIL", examples:[] },
-    { text:"Fechar tudo",    examples:[] },
-    { text:"Sim",            examples:[] },
-    { text:"Não",            examples:[] },
-    { text:"Obrigado",       examples:[] },
-    { text:"Bom dia",       examples:[] }
-  ],
-  selected: 0,
-  lastResult: null,
-  chatLines: []
-};
+/* ---------- todas as IAs e setores do KORVIL ---------- */
+var IAS = [
+  { name:"Kor",          spoken:["kor","k o r","k ou r","ka o erre","cá ó erre"] },
+  { name:"Kai",          spoken:["kai","k a i","cai"] },
+  { name:"K-B.D",        spoken:["k b d","ka be de","k be d"] },
+  { name:"K-ONVERSA",    spoken:["k conversa","ka conversa","conversa"] },
+  { name:"K-LONE",       spoken:["k lone","ka lone","clone","lone"] },
+  { name:"K-EDITOR",     spoken:["k editor","ka editor","editor"] },
+  { name:"Forja",        spoken:["forja"] },
+  { name:"Alfa",         spoken:["alfa"] },
+  { name:"Ômega",        spoken:["omega"] },
+  { name:"S.O.K",        spoken:["s o k","esse o ka","sok"] },
+  { name:"KOD",          spoken:["kod","k o d","code"] },
+  { name:"K.L",          spoken:["k l","ka ele","ka l"] },
+  { name:"K-OMFOME",     spoken:["k omfome","ka omfome","omfome","com fome"] },
+  { name:"Estrutuário",  spoken:["estrutuario"] },
+  { name:"Escrituário",  spoken:["escrituario"] },
+  { name:"Gênesis",      spoken:["genesis"] },
+  { name:"Armagedom",    spoken:["armagedom"] },
+  { name:"Apocalipse",   spoken:["apocalipse"] },
+  { name:"K-UANTUS",     spoken:["k uantus","ka uantus","uantus","quantos"] },
+  { name:"KORVIL",       spoken:["korvil","corvil","corviu"] },
+  { name:"K-TREINAMENTO",spoken:["k treinamento","ka treinamento","treinamento"] },
+  { name:"K-ALMA",       spoken:["k alma","ka alma","calma"] },
+  { name:"K-AFORTUNADO", spoken:["k afortunado","ka afortunado","afortunado"] }
+];
 
-/* ---------------- utilidades ---------------- */
+function norm(s){
+  return (s || "").toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim();
+}
+/* Escreve o nome certo mesmo falando sem traço, ponto ou maiúscula:
+   "kor", "k o r", "K-O.R" e "abrir o kor" viram Kor.
+   Mas "cor" sozinho NÃO vira Kor, e "cor" de cor mesmo
+   (ex.: "que cor é essa", "a cor azul") continua cor sempre.
+   Só vira Kor quando "cor" está em nome/comando/contexto de IA
+   (ex.: "abrir o cor", "chama o cor", "cor, abre a câmera"). */
+var SPOKEN_INDEX = [];
+IAS.forEach(function(ia){
+  ia.spoken.forEach(function(sp){
+    SPOKEN_INDEX.push({ words: sp.split(" "), name: ia.name });
+  });
+});
+SPOKEN_INDEX.sort(function(a, b){
+  return (b.words.length - a.words.length) ||
+         (b.words.join(" ").length - a.words.join(" ").length);
+});
+function corIsKor(units, i){
+  function at(k){ return (k >= 0 && k < units.length) ? units[k].n : ""; }
+  var prev = at(i - 1), prev2 = at(i - 2), prev3 = at(i - 3), next = at(i + 1);
+  var verbs = ["abre","abrir","abra","liga","ligar","ligue","chama","chamar","chame",
+               "fala","falar","fale","ativa","ativar","ative","acorda","acordar",
+               "escuta","escutar","olha","olhar","mostra","mostrar","usa","usar",
+               "oi","ola","ei"];
+  if (verbs.indexOf(prev) >= 0) return true;                 /* "chama cor", "oi cor" */
+  if (["o","a","ao"].indexOf(prev) >= 0 && verbs.indexOf(prev2) >= 0)
+    return true;                                              /* "abrir o cor" */
+  if (prev === "o" && prev2 === "com" && verbs.indexOf(prev3) >= 0)
+    return true;                                              /* "fala com o cor" */
+  if (["do","da","de"].indexOf(prev) >= 0 &&
+      ["gestos","gesto","funcoes","funcao","comandos","comando","painel","menu","olhinho"].indexOf(prev2) >= 0)
+    return true;                                              /* "gestos do cor" */
+  if (i === 0 && next &&
+      ["abre","abrir","abra","liga","ligar","chama","chamar","fecha","fechar",
+       "mostra","mostrar","escuta","olha","ativa","ativar"].indexOf(next) >= 0)
+    return true;                                              /* "cor, abre a câmera" */
+  return false; /* sozinho ou cor de verdade: continua cor */
+}
+function canonicalize(text){
+  if (!text) return "";
+  var rawTokens = String(text).trim().split(/\s+/).filter(Boolean);
+  var units = [];
+  rawTokens.forEach(function(tok, ri){
+    var parts = norm(tok).split(" ").filter(Boolean);
+    if (!parts.length) { units.push({ n: "", raw: tok, ri: ri, multi: false }); return; }
+    parts.forEach(function(p){
+      units.push({ n: p, raw: tok, ri: ri, multi: parts.length > 1 });
+    });
+  });
+  var out = [], i = 0;
+  while (i < units.length) {
+    var matched = null;
+    for (var s = 0; s < SPOKEN_INDEX.length; s++) {
+      var cand = SPOKEN_INDEX[s], ok = true;
+      if (i + cand.words.length > units.length) continue;
+      for (var k = 0; k < cand.words.length; k++)
+        if (units[i + k].n !== cand.words[k]) { ok = false; break; }
+      if (ok) { matched = cand; break; }
+    }
+    if (matched) {
+      var lastRaw = units[i + matched.words.length - 1].raw;
+      var punct = (lastRaw.match(/[,.!?;:]+$/) || [""])[0];
+      out.push(matched.name + punct);
+      i += matched.words.length;
+    } else if (units[i].n === "cor" && corIsKor(units, i)) {
+      var punct2 = (units[i].raw.match(/[,.!?;:]+$/) || [""])[0];
+      out.push("Kor" + punct2);
+      i++;
+    } else {
+      out.push(units[i].multi ? units[i].n : units[i].raw);
+      i++;
+    }
+  }
+  return out.join(" ").replace(/\s+([,.!?;:])/g, "$1").trim();
+}
+
+/* ---------- frases: calibração + nomes das IAs + ações ---------- */
+var ANGLES = [
+  "De frente para a câmera",
+  "Virado um pouco para a esquerda, falando natural",
+  "Virado um pouco para a direita, falando natural",
+  "Olhando um pouco para cima",
+  "Olhando um pouco para baixo",
+  "Natural, sem mirar a câmera — como você fala no dia a dia"
+];
+var SYNC_PHRASES = [
+  /* calibração curta: cobre os sons da boca */
+  "Bom dia, tudo bem",
+  "Obrigado pela ajuda",
+  "Sim, pode fazer",
+  "Não, espera um pouco",
+  "A boca abre e fecha",
+  /* combinações com os nomes das IAs, falando direto */
+  "Kor, abre o KORVIL app",
+  "Kai, chama a K-ONVERSA",
+  "K B D, guarda isso",
+  "K-LONE, escuta aqui",
+  "K-EDITOR, arruma esse vídeo",
+  "Forja, faz essa ferramenta",
+  "Alfa, começa a missão",
+  "Ômega, termina e organiza",
+  "S O K, organiza tudo",
+  "KOD, conecta aqui",
+  "K L, veste a roupa",
+  "K-OMFOME, tô com fome",
+  "Estrutuário, monta a estrutura",
+  "Escrituário, escreve isso",
+  "Gênesis, lembra do começo",
+  "Armagedom, fica de guarda",
+  "Apocalipse, mostra o sinal",
+  "K-UANTUS, mostra meu dinheiro",
+  "K-TREINAMENTO, treino de hoje",
+  "K-ALMA, cuida da saúde",
+  "K-AFORTUNADO, mostra a sorte",
+  /* ações do dia a dia */
+  "Abrir tela de evoluções",
+  "Ligar a luz",
+  "Desligar a luz",
+  "Fechar tudo"
+];
+var CONTEXTS = ["Geral", "Chat do Kai", "Aplicativos", "Tela de evoluções", "Casa", "IAs do KORVIL"];
+
+var state = {
+  stream: null, starting: false, userStopped: false, permState: null,
+  micOk: false, faceMesh: null, meshReady: false, sending: false,
+  lastLandmarks: null, lastLandmarkAt: 0, faceCount: 0,
+  light: null, camHidden: false,
+  cg: { cll: true, maos: false, cabeca: false, olhos: false, corpo: false },
+  phrases: [], selected: 0, context: "Geral",
+  recording: null,   /* {mode:'test', frames, startedAt, duration, lastTick} */
+  sync: null,        /* {queue, idx, frames, startedAt, duration, lastTick, done, failed} */
+  lastSeq: null, lastResult: null, pending: null,
+  records: [], bindings: [], actionConfirms: {}, chatLines: [],
+  magicArmed: false, magicTarget: null,
+  sr: null, srText: "", srFinal: ""
+};
+SYNC_PHRASES.forEach(function(t){ state.phrases.push({ text:t, examples:[], freq:0 }); });
+
+/* ---------- utilidades ---------- */
 function toast(msg){
   var t = $("toast"); t.textContent = msg; t.classList.add("show");
-  clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+  clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("show"); }, 3000);
 }
 function setStatus(html){ $("status").innerHTML = html; }
 function vibrate(ms){ if (navigator.vibrate) { try{ navigator.vibrate(ms); }catch(e){} } }
-function esc(s){ return s.replace(/[&<>"']/g, function(c){
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){
   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function nowTime(){
+  var d = new Date();
+  return ("0"+d.getHours()).slice(-2) + ":" + ("0"+d.getMinutes()).slice(-2) + ":" + ("0"+d.getSeconds()).slice(-2);
+}
+/* registro só acrescenta: nunca altera nem apaga o que já está salvo */
+function addRecord(kind, text){
+  state.records.push({ at: new Date().toISOString(), kind: kind, text: text });
+  renderRecords();
+  scheduleSave(); /* todo registro novo já salva o perfil no aparelho */
+}
+function renderRecords(){
+  var box = $("recordLog");
+  if (!state.records.length) { box.innerHTML = "<div>Nenhum registro ainda.</div>"; return; }
+  box.innerHTML = state.records.slice(-40).reverse().map(function(r){
+    return '<div><span class="when">' + esc(r.at.slice(11,19)) + "</span> <b>" + esc(r.kind) + "</b> — " + esc(r.text) + "</div>";
+  }).join("");
+}
+function renderBindings(){
+  var box = $("bindingLog");
+  if (!state.bindings.length) {
+    box.innerHTML = '<div>Nenhum local salvo ainda. Toque no botão <b>Clique mágico</b>, depois segure 2 segundos num local da página.</div>';
+    return;
+  }
+  box.innerHTML = state.bindings.slice().reverse().map(function(b){
+    return '<div><span class="when">' + esc(b.at.slice(11,19)) + "</span> <b>“" + esc(b.title) + "”</b> → " + esc(b.target) + "</div>";
+  }).join("");
+}
+function phraseByText(text){
+  var n = norm(canonicalize(text));
+  for (var i = 0; i < state.phrases.length; i++)
+    if (norm(state.phrases[i].text) === n) return state.phrases[i];
+  return null;
+}
+function ensurePhrase(text){
+  var clean = canonicalize(text);
+  var p = phraseByText(clean);
+  if (!p) {
+    var display = clean ? clean.charAt(0).toUpperCase() + clean.slice(1) : clean;
+    p = { text: display, examples: [], freq: 0 };
+    state.phrases.push(p);
+  }
+  return p;
+}
+function trainedCount(){
+  return state.phrases.filter(function(p){ return p.examples.length > 0; }).length;
+}
 
-/* ---------------- frases / treino (UI) ---------------- */
+/* ---------- perfil salvo no aparelho (automático) ----------
+   Sincronização, registros, confirmações, frequência e clique
+   mágico salvam sozinhos no armazenamento local do aparelho e
+   carregam sozinhos ao abrir. Baixar/carregar cópia é só extra.
+   Se o navegador bloquear, avisa e orienta abrir no Chrome. */
+var STORAGE_KEY = "cll-leitura-labial-perfil-v1";
+var storageBlocked = false, saveDirty = false, saveTimer = null;
+function setSaveStatus(msg){
+  var el = $("saveStatus");
+  if (el) el.textContent = msg;
+}
+function storageWarn(show, html){
+  var w = $("storageWarn");
+  if (!w) return;
+  if (html) w.innerHTML = html;
+  w.classList.toggle("show", !!show);
+}
+function blockedHtml(){
+  return "<b>Não consegui salvar neste navegador.</b> O salvamento no aparelho está bloqueado aqui " +
+    "(acontece dentro do WhatsApp e em aba anônima). <b>Abra esta página no Chrome</b> — toque nos " +
+    "<b>três pontinhos ⋮</b> e escolha <b>“Abrir no navegador”</b> — que aí salva sozinho e carrega ao abrir. " +
+    "Enquanto isso, use <b>Baixar cópia do perfil</b> aqui embaixo para não perder a sincronização.";
+}
+function compactExample(ex){
+  if (ex && ex.seq) return {
+    seq: ex.seq.map(function(v){
+      return v.map(function(n){ return Math.round(n * 10000) / 10000; });
+    }),
+    angle: ex.angle || "", voice: !!ex.voice, at: ex.at || ""
+  };
+  return ex;
+}
+function saveProfileNow(){
+  if (storageBlocked) return false;
+  try {
+    var profile = {
+      app: "CLL — leitura labial KORVIL",
+      savedAt: new Date().toISOString(),
+      cg: state.cg,
+      context: state.context,
+      phrases: state.phrases.map(function(p){
+        return { text: p.text, freq: p.freq || 0, examples: p.examples.map(compactExample) };
+      }),
+      records: state.records,
+      bindings: state.bindings,
+      actionConfirms: state.actionConfirms
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+    saveDirty = false;
+    storageWarn(false);
+    setSaveStatus("💾 Salvo automaticamente neste aparelho às " + nowTime() +
+      ". Ao abrir de novo, carrega sozinho.");
+    return true;
+  } catch (e) {
+    storageBlocked = true;
+    storageWarn(true, blockedHtml());
+    setSaveStatus("⚠️ Salvamento automático bloqueado neste navegador — abra no Chrome.");
+    return false;
+  }
+}
+function scheduleSave(){
+  saveDirty = true;
+  if (storageBlocked) return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveProfileNow, 400);
+}
+function loadProfile(){
+  var probeOk = false;
+  try {
+    localStorage.setItem(STORAGE_KEY + ":probe", "1");
+    localStorage.removeItem(STORAGE_KEY + ":probe");
+    probeOk = true;
+  } catch (e) { probeOk = false; }
+  if (!probeOk) {
+    storageBlocked = true;
+    storageWarn(true, blockedHtml());
+    setSaveStatus("⚠️ Salvamento automático bloqueado neste navegador — abra no Chrome.");
+    toast("Salvamento bloqueado aqui — abra no Chrome para salvar no aparelho.");
+    return;
+  }
+  var raw = null;
+  try { raw = localStorage.getItem(STORAGE_KEY); } catch (e) { raw = null; }
+  if (!raw) {
+    setSaveStatus("💾 Salvamento automático ligado neste aparelho: sincronização, registros, " +
+      "confirmações, frequência e clique mágico salvam sozinhos.");
+    return;
+  }
+  try {
+    var profile = JSON.parse(raw);
+    (profile.phrases || []).forEach(function(pp){
+      if (!pp || typeof pp.text !== "string") return;
+      var p = ensurePhrase(pp.text);
+      (pp.examples || []).forEach(function(ex){
+        if (ex && Array.isArray(ex.seq) && ex.seq.length && Array.isArray(ex.seq[0]))
+          p.examples.push(ex);
+        else if (Array.isArray(ex) && ex.length)
+          p.examples.push(ex);
+      });
+      p.freq = Math.max(p.freq || 0, +pp.freq || 0);
+    });
+    (profile.bindings || []).forEach(function(b){
+      if (b && typeof b.title === "string" && typeof b.target === "string")
+        state.bindings.push({ title: b.title, target: b.target, at: b.at || "" });
+    });
+    (profile.records || []).forEach(function(r){
+      if (r && typeof r.kind === "string" && typeof r.text === "string")
+        state.records.push({ at: r.at || "", kind: r.kind, text: r.text });
+    });
+    Object.keys(profile.actionConfirms || {}).forEach(function(k){
+      state.actionConfirms[k] = Math.max(state.actionConfirms[k] || 0, +profile.actionConfirms[k] || 0);
+    });
+    if (profile.cg) Object.keys(state.cg).forEach(function(k){
+      if (typeof profile.cg[k] === "boolean") state.cg[k] = profile.cg[k];
+    });
+    if (CONTEXTS.indexOf(profile.context) >= 0) state.context = profile.context;
+    setSaveStatus("💾 Perfil carregado deste aparelho: " + trainedCount() +
+      " frase(s) sincronizada(s), " + state.records.length + " registro(s). Salvando automaticamente.");
+  } catch (e) {
+    setSaveStatus("⚠️ A cópia salva neste aparelho não leu. Sincronize de novo que ela salva por cima, ou carregue uma cópia baixada.");
+  }
+}
+loadProfile();
+window.addEventListener("pagehide", function(){ if (saveDirty) saveProfileNow(); });
+document.addEventListener("visibilitychange", function(){
+  if (document.visibilityState === "hidden" && saveDirty) saveProfileNow();
+});
+
+/* ---------- CG / CLL / olhinho / painel do Kor ---------- */
+var CG_ITEMS = [
+  { key:"cll",    name:"CLL — Leitura Labial", desc:"Comando de gesto da boca: falar sem voz e acontecer. É este arquivo." },
+  { key:"maos",   name:"Gestos de mão",         desc:"Comandos com a mão (liga no aplicativo nativo)." },
+  { key:"cabeca", name:"Gestos de cabeça",      desc:"Comandos virando a cabeça (liga no aplicativo nativo)." },
+  { key:"olhos",  name:"Gestos de olhos",       desc:"Comandos com o olhar (liga no aplicativo nativo)." },
+  { key:"corpo",  name:"Gestos de corpo",       desc:"Comandos com o corpo (liga no aplicativo nativo)." }
+];
+function renderCG(){
+  var box = $("cgList"); box.innerHTML = "";
+  CG_ITEMS.forEach(function(item){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "cgitem" + (state.cg[item.key] ? " on" : "");
+    b.innerHTML = "<span style='margin:0'><b>" + esc(item.name) + "</b><span>" + esc(item.desc) + "</span></span>" +
+      '<span class="state">' + (state.cg[item.key] ? "● LIGADO" : "○ desligado") + "</span>";
+    b.addEventListener("click", function(){
+      state.cg[item.key] = !state.cg[item.key];
+      addRecord("CG", item.name + (state.cg[item.key] ? " ligado" : " desligado"));
+      renderCG(); updateButtons();
+    });
+    box.appendChild(b);
+  });
+  var anyOn = CG_ITEMS.some(function(i){ return state.cg[i.key]; });
+  $("btnCG").classList.toggle("on", anyOn);
+  $("btnCG").querySelector("small").textContent =
+    CG_ITEMS.every(function(i){ return state.cg[i.key]; }) ? "CG total ligado" :
+    state.cg.cll && !state.cg.maos && !state.cg.cabeca && !state.cg.olhos && !state.cg.corpo ? "só o CLL ligado" :
+    anyOn ? "comandos de gestos" : "tudo desligado";
+  $("cllPill").className = "cllpill" + (state.cg.cll ? " on" : "");
+  $("cllPill").querySelector("span").textContent = state.cg.cll ? "CLL ligada" : "CLL desligada";
+  $("iaLink").innerHTML = IAS.map(function(ia){
+    return '<span class="' + (state.cg.cll ? "on" : "") + '">' + esc(ia.name) + "</span>";
+  }).join("");
+}
+$("btnCGTotal").addEventListener("click", function(){
+  CG_ITEMS.forEach(function(i){ state.cg[i.key] = true; });
+  addRecord("CG", "CG total: todos os comandos de gestos ligados");
+  renderCG(); updateButtons(); toast("CG total ligado: todos os comandos de gestos.");
+});
+$("btnCGOnlyCLL").addEventListener("click", function(){
+  CG_ITEMS.forEach(function(i){ state.cg[i.key] = (i.key === "cll"); });
+  addRecord("CG", "Só o CLL ligado dentro do CG");
+  renderCG(); updateButtons(); toast("Só o CLL ligado: leitura labial.");
+});
+function toggleSheet(id){
+  ["eyeSheet","cgSheet","korSheet"].forEach(function(s){
+    $(s).classList.toggle("show", s === id && !$(s).classList.contains("show"));
+  });
+}
+$("btnEye").addEventListener("click", function(){ toggleSheet("eyeSheet"); });
+$("btnCG").addEventListener("click", function(){ toggleSheet("cgSheet"); });
+$("btnCGFloat").addEventListener("click", function(){
+  toggleSheet("cgSheet");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+/* segurar no Kor abre o painel de funções total */
+(function(){
+  var timer = null, held = false;
+  var btn = $("btnKor");
+  btn.addEventListener("pointerdown", function(){
+    held = false;
+    timer = setTimeout(function(){ held = true; toggleSheet("korSheet"); vibrate(50); }, 500);
+  });
+  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
+    btn.addEventListener(ev, function(){ clearTimeout(timer); });
+  });
+  btn.addEventListener("click", function(){
+    if (!held) toast("Segure o botão Kor para abrir o painel de funções.");
+    held = false;
+  });
+  btn.addEventListener("keydown", function(e){
+    if (e.key === "Enter") { e.preventDefault(); toggleSheet("korSheet"); }
+  });
+})();
+$("eyeCam").addEventListener("click", function(){ startCamera(false); $("stage").scrollIntoView({behavior:"smooth"}); });
+$("eyeHideCam").addEventListener("click", function(){ setCamHidden(!state.camHidden); });
+$("eyeCG").addEventListener("click", function(){ toggleSheet("cgSheet"); });
+$("eyeCLL").addEventListener("click", function(){
+  state.cg.cll = !state.cg.cll;
+  addRecord("CLL", state.cg.cll ? "Leitura labial ligada pelo olhinho" : "Leitura labial desligada pelo olhinho");
+  renderCG(); updateButtons();
+  toast(state.cg.cll ? "CLL ligada, junto com todas as IAs." : "CLL desligada.");
+});
+$("korCG").addEventListener("click", function(){ toggleSheet("cgSheet"); });
+$("korSync").addEventListener("click", function(){
+  toggleSheet(null);
+  $("syncSec").scrollIntoView({ behavior:"smooth" });
+});
+document.querySelectorAll("[data-soon]").forEach(function(b){
+  b.addEventListener("click", function(){
+    toast(b.getAttribute("data-soon") + " fica no painel do Kor no aplicativo/repositório dele.");
+  });
+});
+function setCamHidden(hide){
+  state.camHidden = hide;
+  $("stage").classList.toggle("hidden-cam", hide && !!state.stream);
+  $("btnHideCam").textContent = hide ? "Mostrar imagem" : "Esconder imagem";
+  if (hide && !state.stream) toast("Ligue a câmera primeiro — depois ela fica ativa escondida.");
+  else if (hide) toast("Câmera ativa escondida: lendo sem mostrar a imagem.");
+}
+$("btnHideCam").addEventListener("click", function(){ setCamHidden(!state.camHidden); });
+</script>
+
+<script>
+"use strict";
+/* ---------- frases / contextos (UI) ---------- */
 function renderPhrases(){
   var box = $("phraseList"); box.innerHTML = "";
   state.phrases.forEach(function(p, i){
@@ -346,97 +1039,80 @@ function renderPhrases(){
     var dots = "";
     for (var d = 0; d < 3; d++) dots += '<i class="' + (p.examples.length > d ? "on" : "") + '"></i>';
     b.innerHTML = "<span>" + esc(p.text) + '</span><span class="dots">' + dots + "</span>" +
-      '<span class="count">' + p.examples.length + (p.examples.length === 1 ? " exemplo" : " exemplos") + "</span>";
-    b.addEventListener("click", function(){ state.selected = i; renderPhrases(); updateButtons(); });
+      '<span class="count">' + p.examples.length + (p.examples.length === 1 ? " exemplo" : " exemplos") +
+      (p.freq ? " • usado " + p.freq + "x" : "") + "</span>";
+    b.addEventListener("click", function(){ state.selected = i; renderPhrases(); });
     box.appendChild(b);
   });
   updateButtons();
 }
-function trainedCount(){
-  return state.phrases.filter(function(p){ return p.examples.length > 0; }).length;
-}
 function updateButtons(){
   var camOn = !!state.stream && state.meshReady;
-  var busy = !!state.recording;
-  $("btnRecord").disabled = !camOn || busy || !state.phrases[state.selected];
-  $("btnTest").disabled = !camOn || busy || trainedCount() === 0;
-  if (camOn && trainedCount() === 0)
-    $("trainMsg").textContent = "Grave pelo menos 1 exemplo de uma frase para liberar o passo 2. Com 3 exemplos por frase, acerta bem mais.";
-  else if (camOn && trainedCount() > 0)
-    $("trainMsg").textContent = trainedCount() + " frase(s) treinada(s). Já pode testar no passo 2 — e treinar mais melhora a precisão.";
+  var busy = !!state.recording || !!state.sync;
+  $("btnSync").disabled = !camOn || !state.cg.cll || !!state.recording;
+  $("btnSync").innerHTML = state.sync ? "■&nbsp; Parar sincronização" : "●&nbsp; Gravar e sincronizar";
+  $("btnTest").disabled = !camOn || busy || !state.cg.cll || trainedCount() === 0;
+  if (!state.cg.cll)
+    $("syncMsg").textContent = "O CLL está desligado no CG. Ligue só o CLL (ou o CG total) para sincronizar e falar sem voz.";
+  else if (camOn && trainedCount() === 0)
+    $("syncMsg").textContent = "Toque no botão de gravar uma vez: a sincronização passa pelas frases sozinha e já libera o falar sem voz.";
+  else if (camOn)
+    $("syncMsg").textContent = trainedCount() + " frase(s) sincronizada(s). Sincronizar de novo só acrescenta exemplos e aumenta a precisão — nunca apaga o que já está salvo.";
 }
-
 $("btnAdd").addEventListener("click", addPhrase);
 $("newPhrase").addEventListener("keydown", function(e){ if (e.key === "Enter") addPhrase(); });
 function addPhrase(){
   var v = $("newPhrase").value.trim().replace(/\s+/g, " ");
-  if (!v) { toast("Escreva a frase primeiro."); return; }
-  var exists = state.phrases.some(function(p){ return p.text.toLowerCase() === v.toLowerCase(); });
-  if (exists) { toast("Essa frase já está na lista."); return; }
-  state.phrases.push({ text:v, examples:[] });
-  state.selected = state.phrases.length - 1;
+  if (!v) { toast("Escreva a palavra ou frase primeiro."); return; }
+  var p = ensurePhrase(v);
+  state.selected = state.phrases.indexOf(p);
   $("newPhrase").value = "";
+  addRecord("Palavra adicionada", p.text);
   renderPhrases();
-  toast("Frase adicionada. Agora grave 3 exemplos dela.");
+  toast("“" + p.text + "” entrou na lista. Ela grava na próxima sincronização.");
 }
-$("btnDelPhrase").addEventListener("click", function(){
-  if (!state.phrases.length) return;
-  var removed = state.phrases.splice(state.selected, 1)[0];
-  state.selected = Math.max(0, Math.min(state.selected, state.phrases.length - 1));
-  renderPhrases();
-  toast('Frase "' + removed.text + '" apagada.');
-});
-$("btnReset").addEventListener("click", function(){
-  state.phrases.forEach(function(p){ p.examples = []; });
-  $("result").style.display = "none";
-  renderPhrases();
-  toast("Treino apagado. Grave os exemplos de novo.");
-});
+function renderContexts(){
+  var box = $("contextChips"); box.innerHTML = "";
+  CONTEXTS.forEach(function(c){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip" + (state.context === c ? " sel" : "");
+    b.textContent = c;
+    b.addEventListener("click", function(){ state.context = c; renderContexts(); scheduleSave(); });
+    box.appendChild(b);
+  });
+}
 
-/* ---------------- câmera ----------------
-   Ao abrir a página, tenta ligar sozinha. Se a permissão já estiver
-   salva como concedida, liga direto sem pedir nada. Se o navegador
-   exigir um toque ou mostrar o pedido do sistema, o botão gigante
-   "Permitir câmera e começar" resolve com um toque — e o navegador
-   salva a escolha para as próximas vezes. A página não tem como
-   pular a permissão do sistema; ninguém tem. Só câmera, sem
-   microfone: leitura labial não precisa de áudio. */
+/* ---------- câmera + microfone ---------- */
 $("btnCam").addEventListener("click", function(){ startCamera(false); });
 $("btnRetry").addEventListener("click", function(){ startCamera(false); });
 $("btnCamOff").addEventListener("click", stopCamera);
+function showPermHelp(show){ $("permHelp").classList.toggle("show", !!show); }
 
-function showPermHelp(show){
-  $("permHelp").classList.toggle("show", !!show);
-}
-
-/* erro de câmera em português claro, um recado para cada causa */
 function cameraError(e, auto){
   var name = e && e.name;
   if (name === "NotAllowedError" || name === "SecurityError") {
     if (state.permState === "denied") {
-      setStatus("<b>Câmera bloqueada.</b> Siga o passo a passo amarelo aqui embaixo para desbloquear uma vez — depois ela liga sozinha.");
+      setStatus("<b>Câmera bloqueada.</b> Siga o passo a passo amarelo aqui embaixo para desbloquear uma vez — depois liga sozinha.");
       showPermHelp(true);
     } else if (auto) {
-      /* tentativa automática sem toque: o navegador pode ter segurado
-         o pedido. Um toque no botão gigante libera. */
-      setStatus("<b>Toque no botão grande</b> para permitir a câmera. É uma vez só: o navegador salva e depois liga sozinho.");
+      setStatus("<b>Toque no botão grande</b> para permitir câmera e microfone. É uma vez só: o navegador salva e depois liga sozinho.");
       showPermHelp(false);
     } else {
-      setStatus("<b>Permissão não concedida.</b> Toque de novo e escolha <b>Permitir</b> no pedido do celular. Se o pedido nem aparecer, a câmera está bloqueada — siga o passo a passo aqui embaixo.");
+      setStatus("<b>Permissão não concedida.</b> Toque de novo e escolha <b>Permitir</b>. Se o pedido nem aparecer, está bloqueado — siga o passo a passo aqui embaixo.");
       showPermHelp(true);
     }
   } else if (name === "NotFoundError" || name === "OverconstrainedError" || (e && e.message === "sem-camera")) {
-    setStatus("<b>Nenhuma câmera encontrada</b> neste aparelho (ou o navegador não tem acesso a ela). Abra a página no Chrome do celular.");
+    setStatus("<b>Nenhuma câmera encontrada</b> neste aparelho. Abra a página no Chrome do celular.");
     showPermHelp(false);
   } else if (name === "NotReadableError" || name === "TrackStartError" || name === "AbortError") {
-    setStatus("<b>A câmera está ocupada por outro app.</b> Feche o app que está usando a câmera (WhatsApp, Instagram, câmera do celular) e toque em tentar de novo.");
+    setStatus("<b>A câmera está ocupada por outro app.</b> Feche o app que está usando a câmera e toque em tentar de novo.");
     showPermHelp(true);
   } else {
-    setStatus("<b>Não consegui ligar a câmera.</b> Feche outros apps que estejam usando a câmera e toque no botão para tentar de novo.");
+    setStatus("<b>Não consegui ligar a câmera.</b> Feche outros apps que estejam usando a câmera e tente de novo.");
     showPermHelp(false);
   }
 }
-
 function loadScript(src){
   return new Promise(function(resolve, reject){
     var s = document.createElement("script");
@@ -447,21 +1123,32 @@ function loadScript(src){
     setTimeout(function(){ reject(new Error("timeout")); }, 30000);
   });
 }
-
 async function startCamera(auto){
   if (state.stream || state.starting) return;
   state.starting = true;
   state.userStopped = false;
   $("btnCam").disabled = true;
   $("btnRetry").disabled = true;
-  setStatus(auto ? "Ligando a câmera…" : "Pedindo permissão da câmera… se aparecer o pedido do celular, toque em <b>Permitir</b>.");
+  setStatus(auto ? "Ligando câmera e microfone…" : "Pedindo permissão… se aparecer o pedido do celular, toque em <b>Permitir</b>.");
+  var stream = null;
   try {
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia)
-      throw new Error("sem-camera");
-    state.stream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 960 } },
-      audio: false
-    });
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("sem-camera");
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 960 } },
+        audio: true
+      });
+      state.micOk = true;
+    } catch (e1) {
+      /* microfone negado não trava a câmera: leitura labial é sem voz */
+      if (e1 && (e1.name === "NotAllowedError" || e1.name === "NotFoundError")) {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 960 } },
+          audio: false
+        });
+        state.micOk = false;
+      } else throw e1;
+    }
   } catch (e) {
     state.starting = false;
     $("btnCam").disabled = false;
@@ -471,15 +1158,19 @@ async function startCamera(auto){
   }
   state.starting = false;
   $("btnRetry").disabled = false;
+  state.stream = stream;
   showPermHelp(false);
-  video.srcObject = state.stream;
+  video.srcObject = stream;
   try { await video.play(); } catch(e){}
   $("placeholder").style.display = "none";
   $("guide").hidden = false;
   $("btnCamOff").hidden = false;
-  setStatus("Câmera ligada. Carregando o rastreador dos lábios…");
+  $("btnHideCam").hidden = false;
+  setCamHidden(state.camHidden);
+  setStatus(state.micOk
+    ? "Câmera e microfone ligados. Carregando o reconhecimento facial…"
+    : "Câmera ligada (microfone não permitido: a sincronização vai só pela boca, sem confirmação de som). Carregando…");
   requestAnimationFrame(frameLoop);
-
   try {
     if (typeof FaceMesh === "undefined")
       await loadScript("https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4.1633559619/face_mesh.js");
@@ -490,39 +1181,35 @@ async function startCamera(auto){
       }
     });
     state.faceMesh.setOptions({
-      maxNumFaces: 1, refineLandmarks: false,
+      maxNumFaces: 2, refineLandmarks: false,
       minDetectionConfidence: 0.5, minTrackingConfidence: 0.5
     });
     state.faceMesh.onResults(onLandmarks);
     state.meshReady = true;
-    setStatus("<b>Câmera ligada.</b> Enquadre o rosto no oval e vá ao passo 1.");
+    setStatus("<b>Ligado.</b> Rosto inteiro rastreado — sincronize uma vez e fale sem voz, de vários ângulos.");
   } catch (e) {
-    setStatus("<b>O rastreador dos lábios não carregou</b> (precisa de internet na primeira vez). Confira a conexão e toque em Desligar e Ligar a câmera de novo.");
+    setStatus("<b>O reconhecimento facial não carregou</b> (precisa de internet na primeira vez). Confira a conexão e ligue a câmera de novo.");
   }
   updateButtons();
 }
-
 function stopCamera(){
-  state.userStopped = true; /* desligou na mão: não religar sozinho */
+  state.userStopped = true;
+  stopSpeech();
   if (state.stream) state.stream.getTracks().forEach(function(t){ t.stop(); });
-  state.stream = null; state.meshReady = false; state.lastLandmarks = null;
+  state.stream = null; state.meshReady = false; state.lastLandmarks = null; state.faceCount = 0;
   video.srcObject = null;
   $("placeholder").style.display = "flex";
   $("btnCam").disabled = false;
   $("guide").hidden = true;
   $("btnCamOff").hidden = true;
+  $("btnHideCam").hidden = true;
+  $("stage").classList.remove("hidden-cam");
   showPermHelp(false);
   octx.clearRect(0, 0, overlay.width, overlay.height);
   setLight(null);
   setStatus("Câmera desligada. Toque no botão grande para ligar de novo — sem pedir permissão outra vez.");
   updateButtons();
 }
-
-/* Ao abrir: se a permissão já estiver salva, liga direto. Se ainda
-   não foi pedida, tenta ligar mesmo assim (o celular mostra o pedido
-   uma vez e salva). Se estiver bloqueada, mostra o passo a passo sem
-   ficar batendo na trava. Se ele desbloquear nas configurações com a
-   página aberta, o onchange liga a câmera na hora. */
 async function autoStartCamera(){
   var perm = null;
   try {
@@ -534,46 +1221,55 @@ async function autoStartCamera(){
     perm.onchange = function(){
       state.permState = perm.state;
       if (perm.state === "granted" && !state.stream && !state.userStopped) {
-        showPermHelp(false);
-        startCamera(true);
+        showPermHelp(false); startCamera(true);
       } else if (perm.state === "denied" && !state.stream) {
         cameraError({ name: "NotAllowedError" }, false);
       }
     };
-    if (perm.state === "denied") {
-      cameraError({ name: "NotAllowedError" }, false);
-      return;
-    }
+    if (perm.state === "denied") { cameraError({ name: "NotAllowedError" }, false); return; }
   }
   startCamera(true);
 }
 
-/* ---------------- laço de quadros: luz + rastreio + desenho ---------------- */
+/* ---------- laço de quadros ---------- */
 var lightCanvas = document.createElement("canvas");
 lightCanvas.width = 64; lightCanvas.height = 48;
-var lastLightAt = 0, lastSendAt = 0, lastSampleAt = 0;
+var procCanvas = document.createElement("canvas");
+procCanvas.width = 640; procCanvas.height = 480;
+var lastLightAt = 0, lastSendAt = 0, lastSampleAt = 0, lastCaptionAt = 0;
 
 function frameLoop(now){
   if (!state.stream) return;
   requestAnimationFrame(frameLoop);
   if (video.readyState < 2) return;
-
   if (now - lastLightAt > 400) { lastLightAt = now; measureLight(); }
-
   if (state.meshReady && state.faceMesh && !state.sending && now - lastSendAt > 33) {
     lastSendAt = now; state.sending = true;
-    state.faceMesh.send({ image: video })
+    var input = video;
+    /* visão noturna interna: no escuro clareia a imagem só por dentro,
+       sem mostrar — o rastreador enxerga a boca mesmo com pouca luz */
+    if (state.light !== null && state.light < 85) {
+      var pc = procCanvas.getContext("2d");
+      var boost = state.light < 38 ? 2.6 : 1.8;
+      pc.filter = "brightness(" + boost + ") contrast(1.25)";
+      pc.drawImage(video, 0, 0, 640, 480);
+      pc.filter = "none";
+      input = procCanvas;
+    }
+    state.faceMesh.send({ image: input })
       .catch(function(){})
       .then(function(){ state.sending = false; });
   }
-
-  /* durante a gravação, amostra o movimento a cada ~60ms */
-  if (state.recording && now - lastSampleAt > 60) {
+  if ((state.recording || state.sync) && now - lastSampleAt > 60) {
     lastSampleAt = now;
     sampleFrame(now);
   }
+  /* legenda ao vivo durante o falar sem voz */
+  if (state.recording && now - lastCaptionAt > 700) {
+    lastCaptionAt = now;
+    liveCaption();
+  }
 }
-
 function measureLight(){
   try {
     var c = lightCanvas.getContext("2d", { willReadFrequently: true });
@@ -584,70 +1280,104 @@ function measureLight(){
       sum += 0.2126 * data[i] + 0.7152 * data[i+1] + 0.0722 * data[i+2];
       n++;
     }
-    setLight(sum / n); /* 0..255 */
+    setLight(sum / n);
   } catch(e){}
 }
-
 function setLight(v){
+  state.light = v;
   var fill = $("lightFill"), label = $("lightLabel"), hint = $("lightHint");
   if (v === null) {
     fill.style.width = "0"; label.textContent = "câmera desligada";
-    hint.textContent = "Sem infravermelho, este teste precisa de luz de verdade no rosto. No escuro a câmera comum não enxerga a boca.";
+    hint.textContent = "No escuro, o programa clareia só a boca por dentro (visão noturna interna, sem mostrar) para continuar lendo. Infravermelho ainda não tem — com luz nenhuma, a câmera comum não enxerga.";
     return;
   }
   fill.style.width = Math.min(100, Math.round(v / 2.55)) + "%";
   if (v < 38) {
     fill.style.background = "var(--red)";
-    label.textContent = "🌑 Muito escuro";
-    hint.textContent = "Escuro demais: sem infravermelho a câmera não enxerga sua boca assim. Acenda uma luz na frente do rosto (a tela do celular no brilho máximo, perto, já ajuda).";
-  } else if (v < 78) {
+    label.textContent = "🌑 Muito escuro — visão noturna interna no máximo";
+    hint.textContent = "Clareando a boca por dentro para continuar lendo. Se puder, um pouco de luz no rosto aumenta muito a precisão.";
+  } else if (v < 85) {
     fill.style.background = "var(--amber)";
-    label.textContent = "🌗 Pouca luz";
-    hint.textContent = "Dá para tentar, mas a precisão cai. Mais luz no rosto = leitura melhor.";
+    label.textContent = "🌗 Pouca luz — clareando por dentro";
+    hint.textContent = "Visão noturna interna ligada, sem mostrar nada na tela. Dá para ler; mais luz = mais precisão.";
   } else {
     fill.style.background = "var(--green)";
     label.textContent = "☀️ Luz boa";
-    hint.textContent = "Luz boa para a leitura. Rosto de frente, boca dentro do oval, celular parado.";
+    hint.textContent = "Luz boa para a leitura, de vários ângulos, falando natural.";
   }
 }
 
+/* ---------- rosto completo: ângulo, expressão, pessoas ---------- */
+function headPose(lm){
+  var eyeMidX = (lm[33].x + lm[263].x) / 2, eyeMidY = (lm[33].y + lm[263].y) / 2;
+  var eyeD = Math.hypot(lm[33].x - lm[263].x, lm[33].y - lm[263].y) || 0.001;
+  var yaw = (lm[1].x - eyeMidX) / eyeD;    /* nariz deslocado = rosto virado */
+  var pitch = (lm[1].y - eyeMidY) / eyeD;
+  var label = "de frente";
+  if (yaw > 0.16) label = "virado p/ esquerda";
+  else if (yaw < -0.16) label = "virado p/ direita";
+  else if (pitch < 0.32) label = "olhando p/ cima";
+  else if (pitch > 0.62) label = "olhando p/ baixo";
+  return { yaw: yaw, pitch: pitch, label: label };
+}
+function expression(lm){
+  var eyeD = Math.hypot(lm[33].x - lm[263].x, lm[33].y - lm[263].y) || 0.001;
+  var aperture = Math.hypot(lm[13].x - lm[14].x, lm[13].y - lm[14].y) / eyeD;
+  var width = Math.hypot(lm[61].x - lm[291].x, lm[61].y - lm[291].y) / eyeD;
+  var brow = (lm[159].y - lm[105].y) / eyeD;
+  if (aperture > 0.16) return "boca aberta";
+  if (width > 0.92) return "sorrindo";
+  if (brow > 0.34) return "sobrancelha levantada";
+  return "neutra";
+}
 function onLandmarks(results){
-  var lm = results && results.multiFaceLandmarks && results.multiFaceLandmarks[0];
-  state.lastLandmarks = lm || null;
+  var faces = (results && results.multiFaceLandmarks) || [];
+  state.faceCount = faces.length;
+  var lm = faces[0] || null;
+  state.lastLandmarks = lm;
   state.lastLandmarkAt = performance.now();
-  drawLips(lm);
-  if (!state.recording) {
-    if (lm) setStatus("<b>Rosto encontrado.</b> Boca rastreada — pode treinar ou testar.");
-    else setStatus("<b>Não achei seu rosto.</b> Chegue mais perto, de frente pra câmera, com luz no rosto.");
+  drawFace(lm);
+  $("fiFace").textContent = lm ? "rosto: reconhecido ✓" : "rosto: não achei";
+  $("fiAngle").textContent = "ângulo: " + (lm ? headPose(lm).label : "—");
+  $("fiExpr").textContent = "expressão: " + (lm ? expression(lm) : "—");
+  var people = $("fiPeople");
+  people.textContent = "pessoas: " + state.faceCount + (state.faceCount > 1 ? " — pausado" : "");
+  people.className = state.faceCount > 1 ? "warn" : "";
+  if (!state.recording && !state.sync) {
+    if (state.faceCount > 1) setStatus("<b>Outra pessoa apareceu.</b> A leitura pausa para não confundir com você.");
+    else if (lm) setStatus("<b>Rosto reconhecido.</b> Boca, expressão e ângulo rastreados — pode sincronizar ou falar sem voz.");
+    else setStatus("<b>Não achei seu rosto.</b> Chegue mais perto, com luz no rosto — não precisa ficar de frente o tempo todo.");
   }
 }
-
-function drawLips(lm){
+function drawFace(lm){
   var w = overlay.clientWidth, h = overlay.clientHeight;
+  if (!w || !h) return;
   if (overlay.width !== w || overlay.height !== h) { overlay.width = w; overlay.height = h; }
   octx.clearRect(0, 0, w, h);
   if (!lm || !video.videoWidth) return;
-  /* o vídeo usa object-fit:cover — reproduz o corte para os pontos casarem */
   var scale = Math.max(w / video.videoWidth, h / video.videoHeight);
   var dw = video.videoWidth * scale, dh = video.videoHeight * scale;
   var ox = (w - dw) / 2, oy = (h - dh) / 2;
   function pt(i){ return [ox + lm[i].x * dw, oy + lm[i].y * dh]; }
+  /* pontos do rosto inteiro, leves */
+  octx.fillStyle = "rgba(34,211,238,.35)";
+  for (var i = 0; i < lm.length; i += 2) {
+    var p = pt(i);
+    octx.beginPath(); octx.arc(p[0], p[1], 1.1, 0, 6.2832); octx.fill();
+  }
   function ring(idxs, color, width){
     octx.beginPath();
-    idxs.forEach(function(i, k){ var p = pt(i); if (k === 0) octx.moveTo(p[0], p[1]); else octx.lineTo(p[0], p[1]); });
+    idxs.forEach(function(idx, k){ var q = pt(idx); if (k === 0) octx.moveTo(q[0], q[1]); else octx.lineTo(q[0], q[1]); });
     octx.closePath();
     octx.strokeStyle = color; octx.lineWidth = width; octx.stroke();
   }
   ring(LIP_OUTER, "rgba(34,211,238,.95)", 2.5);
   ring(LIP_INNER, "rgba(52,211,153,.95)", 2);
   octx.fillStyle = "#fff";
-  FEATURE_PTS.forEach(function(i){ var p = pt(i); octx.beginPath(); octx.arc(p[0], p[1], 2, 0, 6.2832); octx.fill(); });
+  FEATURE_PTS.forEach(function(idx){ var q = pt(idx); octx.beginPath(); octx.arc(q[0], q[1], 2, 0, 6.2832); octx.fill(); });
 }
 
-/* ---------------- vetor de movimento da boca ----------------
-   Posições dos lábios relativas ao centro da boca, divididas pela
-   distância entre os olhos (não muda quando a boca abre/fecha).
-   Assim, chegar perto ou longe da câmera não muda a leitura. */
+/* ---------- vetor de movimento da boca (vale de vários ângulos) ---------- */
 function mouthVector(lm){
   var cx = (lm[61].x + lm[291].x) / 2, cy = (lm[13].y + lm[14].y) / 2;
   var eyeD = Math.hypot(lm[33].x - lm[263].x, lm[33].y - lm[263].y);
@@ -657,13 +1387,11 @@ function mouthVector(lm){
     var p = lm[FEATURE_PTS[i]];
     v.push((p.x - cx) / eyeD, (p.y - cy) / eyeD);
   }
-  /* abertura e largura ganham peso extra: são o sinal mais forte */
   var aperture = Math.hypot(lm[13].x - lm[14].x, lm[13].y - lm[14].y) / eyeD;
   var width = Math.hypot(lm[61].x - lm[291].x, lm[61].y - lm[291].y) / eyeD;
   v.push(aperture * 2, width * 2);
   return v;
 }
-
 function smoothSeq(seq){
   if (seq.length < 3) return seq;
   return seq.map(function(v, i){
@@ -671,95 +1399,263 @@ function smoothSeq(seq){
     return v.map(function(_, k){ return (a[k] + 2 * b[k] + c[k]) / 4; });
   });
 }
-
-/* ---------------- gravação (treino e teste) ---------------- */
 function phraseDuration(text){
   var words = text.trim().split(/\s+/).length;
-  return Math.min(4200, Math.max(1600, 900 + words * 650));
+  return Math.min(4600, Math.max(1800, 1000 + words * 650));
+}
+</script>
+
+<script>
+"use strict";
+/* ---------- som: transcrição ao vivo (confirma a palavra) ---------- */
+function startSpeech(onText){
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return false;
+  stopSpeech();
+  try {
+    var sr = new SR();
+    sr.lang = "pt-BR";
+    sr.continuous = true;
+    sr.interimResults = true;
+    state.srText = ""; state.srFinal = "";
+    sr.onresult = function(ev){
+      var interim = "";
+      for (var i = ev.resultIndex; i < ev.results.length; i++) {
+        var r = ev.results[i];
+        if (r.isFinal) state.srFinal += " " + r[0].transcript;
+        else interim += r[0].transcript;
+      }
+      state.srText = (state.srFinal + " " + interim).trim();
+      if (onText) onText(state.srText);
+    };
+    sr.onerror = function(){};
+    sr.onend = function(){
+      /* mantém ouvindo enquanto sincroniza/testa */
+      if (state.sr === sr && (state.sync || state.recording)) {
+        try { sr.start(); } catch(e){}
+      }
+    };
+    state.sr = sr;
+    sr.start();
+    return true;
+  } catch(e) { return false; }
+}
+function stopSpeech(){
+  if (state.sr) {
+    var sr = state.sr; state.sr = null;
+    try { sr.onend = null; sr.stop(); } catch(e){}
+  }
+}
+/* o som confirma? compara o ouvido com a frase esperada, pelos nomes certos */
+function voiceConfirms(heard, expected){
+  if (!heard) return false;
+  var h = norm(canonicalize(heard)), e = norm(expected);
+  if (!h) return false;
+  if (h.indexOf(e) >= 0 || e.indexOf(h) >= 0) return true;
+  var hw = h.split(" "), ew = e.split(" ");
+  var hit = ew.filter(function(w){ return w.length > 2 && hw.indexOf(w) >= 0; }).length;
+  return hit >= Math.max(1, Math.ceil(ew.length / 2));
 }
 
-function startRecording(mode){
-  if (state.recording) return;
-  if (!state.lastLandmarks || performance.now() - state.lastLandmarkAt > 800) {
-    toast("Não estou vendo seu rosto. Enquadre a boca no oval, com luz, e tente de novo.");
+/* ---------- sincronização única: um botão, tudo ao mesmo tempo ---------- */
+$("btnSync").addEventListener("click", function(){
+  if (state.sync) { endSync(true); return; }
+  startSync();
+});
+function startSync(){
+  if (!state.cg.cll) { toast("Ligue o CLL no CG primeiro."); return; }
+  if (!state.lastLandmarks || performance.now() - state.lastLandmarkAt > 1000) {
+    toast("Não estou vendo seu rosto. Enquadre o rosto, com luz, e toque de novo.");
     return;
   }
-  var text = mode === "train" ? state.phrases[state.selected].text : "";
-  var duration = mode === "train" ? phraseDuration(text) : 3200;
-  state.recording = { mode: mode, frames: [], faceLost: 0, startedAt: performance.now(), duration: duration };
-  $("reclabel").textContent = mode === "train"
-    ? 'Mexa a boca: "' + text + '" — sem voz'
-    : "Mexa a boca agora — sem voz";
+  /* fila: todas as frases da lista (calibração + IAs + as que ele adicionou) */
+  var queue = state.phrases.map(function(p){ return p.text; });
+  state.sync = { queue: queue, idx: -1, frames: [], startedAt: 0, duration: 0, lastTick: 0, done: 0, failed: 0, gapUntil: 0 };
+  $("syncCard").classList.add("show");
+  var heard = startSpeech(function(text){
+    $("syncHeard").textContent = text ? "ouvindo: “" + canonicalize(text) + "”" : "ouvindo…";
+  });
+  if (!heard) $("syncHeard").textContent = "sem transcrição de som neste navegador — sincronizando só pela boca";
+  addRecord("Sincronização", "começou (" + queue.length + " frases, vários ângulos, com som)");
+  vibrate(60);
+  nextSyncItem();
+  updateButtons();
+}
+function nextSyncItem(){
+  var s = state.sync;
+  if (!s) return;
+  s.idx++;
+  if (s.idx >= s.queue.length) { endSync(false); return; }
+  var text = s.queue[s.idx];
+  s.frames = [];
+  s.duration = phraseDuration(text) + 700;
+  s.startedAt = performance.now();
+  s.lastTick = s.startedAt;
+  state.srFinal = ""; state.srText = "";
+  $("syncAngle").textContent = "↪ " + ANGLES[s.idx % ANGLES.length];
+  $("syncSay").textContent = "“" + text + "”";
+  $("syncHeard").textContent = "fale com som, natural…";
+  $("syncStep").textContent = "Frase " + (s.idx + 1) + " de " + s.queue.length +
+    " • gravadas: " + s.done + (s.failed ? " • puladas: " + s.failed : "");
+  $("reclabel").textContent = "Sincronizando: fale com som";
   $("reclabel").style.display = "block";
   $("recbar").style.display = "block";
-  vibrate(60);
-  updateButtons();
-  tickRecording();
+  requestAnimationFrame(tickSync);
 }
-
-function tickRecording(){
-  var r = state.recording;
-  if (!r) return;
-  var p = (performance.now() - r.startedAt) / r.duration;
+function tickSync(){
+  var s = state.sync;
+  if (!s) return;
+  var now = performance.now();
+  if (state.faceCount > 1) {
+    /* outra pessoa: pausa o relógio para não confundir */
+    s.startedAt += now - s.lastTick;
+    $("syncHeard").textContent = "⏸ pausado: outra pessoa apareceu";
+  }
+  s.lastTick = now;
+  var p = (now - s.startedAt) / s.duration;
+  $("syncProg").style.width = Math.min(100, p * 100) + "%";
   $("recfill").style.width = Math.min(100, p * 100) + "%";
-  if (p >= 1) { finishRecording(); return; }
-  requestAnimationFrame(tickRecording);
+  if (p >= 1) { finishSyncItem(); return; }
+  requestAnimationFrame(tickSync);
 }
-
-function sampleFrame(now){
-  var r = state.recording;
-  if (!r) return;
-  if (!state.lastLandmarks || now - state.lastLandmarkAt > 500) { r.faceLost++; return; }
-  var v = mouthVector(state.lastLandmarks);
-  if (v) r.frames.push(v);
+function finishSyncItem(){
+  var s = state.sync;
+  if (!s) return;
+  var text = s.queue[s.idx];
+  var seq = smoothSeq(s.frames.slice(1, -1));
+  var move = 0;
+  for (var i = 1; i < seq.length; i++) move += frameDist(seq[i], seq[i-1]);
+  var heard = state.srText;
+  if (seq.length >= 8 && move / seq.length >= 0.004) {
+    var p = ensurePhrase(text);
+    /* só acrescenta: exemplo novo entra, os antigos ficam */
+    p.examples.push({ seq: seq, angle: ANGLES[s.idx % ANGLES.length], voice: voiceConfirms(heard, text), at: new Date().toISOString() });
+    s.done++;
+    addRecord("Exemplo sincronizado", "“" + text + "” (" + ANGLES[s.idx % ANGLES.length].split(",")[0].toLowerCase() +
+      (voiceConfirms(heard, text) ? ", som confirmou" : ", só boca") + ")");
+  } else {
+    s.failed++;
+    addRecord("Frase pulada", "“" + text + "” — boca não lida (luz/rosto). Sincronizar de novo acrescenta.");
+  }
+  renderPhrases();
+  /* respiro curto e já vai para a próxima, sem apertar nada */
+  s.gapUntil = performance.now() + 650;
+  $("syncSay").textContent = "✓";
+  setTimeout(function(){ if (state.sync === s) nextSyncItem(); }, 650);
 }
-
-function finishRecording(){
-  var r = state.recording;
-  state.recording = null;
+function endSync(stopped){
+  var s = state.sync;
+  state.sync = null;
+  stopSpeech();
+  $("syncCard").classList.remove("show");
   $("reclabel").style.display = "none";
   $("recbar").style.display = "none";
   $("recfill").style.width = "0";
   vibrate([40, 60, 40]);
-
-  var seq = smoothSeq(r.frames.slice(1, -1));
-  if (seq.length < 8) {
-    toast("Não consegui ler a boca nessa gravação. Mais luz, rosto de frente, e tente de novo.");
-    updateButtons();
-    return;
+  if (s) {
+    addRecord("Sincronização", (stopped ? "parada por você" : "terminou") + ": " + s.done + " frase(s) gravada(s)" +
+      (s.failed ? ", " + s.failed + " pulada(s)" : ""));
+    toast(s.done
+      ? "Sincronização " + (stopped ? "parada" : "pronta") + ": " + s.done + " frase(s) gravada(s). Já pode falar sem voz."
+      : "Nenhuma frase gravada. Mais luz no rosto e tente de novo.");
+    if (s.done) $("teste").scrollIntoView({ behavior: "smooth" });
   }
-  /* boca praticamente parada = não falou */
-  var move = 0;
-  for (var i = 1; i < seq.length; i++) move += frameDist(seq[i], seq[i-1]);
-  if (move / seq.length < 0.004) {
-    toast("Sua boca quase não mexeu. Fale a frase mexendo bem a boca, só sem voz.");
-    updateButtons();
-    return;
-  }
-
-  if (r.mode === "train") {
-    var p = state.phrases[state.selected];
-    p.examples.push(seq);
-    if (p.examples.length > 6) p.examples.shift();
-    renderPhrases();
-    toast('Exemplo ' + p.examples.length + ' de "' + p.text + '" gravado.' +
-      (p.examples.length < 3 ? " Grave " + (3 - p.examples.length) + " vez(es) mais." : " Essa frase está bem treinada."));
-  } else {
-    recognize(seq);
-  }
+  renderPhrases();
   updateButtons();
 }
 
-$("btnRecord").addEventListener("click", function(){ startRecording("train"); });
-$("btnTest").addEventListener("click", function(){ startRecording("test"); });
+/* ---------- amostragem (sincronização e teste) ---------- */
+function sampleFrame(now){
+  if (state.faceCount > 1) return; /* outra pessoa: pausa */
+  if (!state.lastLandmarks || now - state.lastLandmarkAt > 500) return;
+  var v = mouthVector(state.lastLandmarks);
+  if (!v) return;
+  if (state.sync) state.sync.frames.push(v);
+  else if (state.recording) state.recording.frames.push(v);
+}
 
-/* ---------------- reconhecimento: DTW ---------------- */
+/* ---------- falar sem voz ---------- */
+$("btnTest").addEventListener("click", startTest);
+function startTest(){
+  if (state.recording || state.sync) return;
+  if (!state.cg.cll) { toast("Ligue o CLL no CG primeiro."); return; }
+  if (!state.lastLandmarks || performance.now() - state.lastLandmarkAt > 1000) {
+    toast("Não estou vendo seu rosto. Enquadre o rosto, com luz, e tente de novo.");
+    return;
+  }
+  state.recording = { frames: [], startedAt: performance.now(), duration: 3400, lastTick: performance.now() };
+  $("reclabel").textContent = "Mexa a boca agora — sem voz, natural";
+  $("reclabel").style.display = "block";
+  $("recbar").style.display = "block";
+  showCaption("ouvindo sua boca…", "legenda ao vivo");
+  /* se sair algum som, ele confirma a palavra e aumenta a precisão */
+  startSpeech(function(){});
+  vibrate(60);
+  updateButtons();
+  requestAnimationFrame(tickTest);
+}
+function tickTest(){
+  var r = state.recording;
+  if (!r) return;
+  var now = performance.now();
+  if (state.faceCount > 1) {
+    r.startedAt += now - r.lastTick;
+    showCaption("⏸ pausado", "outra pessoa apareceu — esperando só você");
+  }
+  r.lastTick = now;
+  var p = (now - r.startedAt) / r.duration;
+  $("recfill").style.width = Math.min(100, p * 100) + "%";
+  if (p >= 1) { finishTest(); return; }
+  requestAnimationFrame(tickTest);
+}
+function showCaption(main, sub){
+  var c = $("caption");
+  c.innerHTML = esc(main) + (sub ? "<small>" + esc(sub) + "</small>" : "");
+  c.classList.add("show");
+}
+function hideCaption(){ $("caption").classList.remove("show"); }
+function liveCaption(){
+  var r = state.recording;
+  if (!r || r.frames.length < 10 || trainedCount() === 0) return;
+  var ranked = classify(smoothSeq(r.frames.slice()));
+  if (ranked.length)
+    showCaption(ranked[0].text, "legenda ao vivo • " + ranked[0].conf + "% de confiança");
+}
+function finishTest(){
+  var r = state.recording;
+  state.recording = null;
+  var heardVoice = state.srText;
+  stopSpeech();
+  $("reclabel").style.display = "none";
+  $("recbar").style.display = "none";
+  $("recfill").style.width = "0";
+  vibrate([40, 60, 40]);
+  var seq = smoothSeq(r.frames.slice(1, -1));
+  if (seq.length < 8) {
+    hideCaption();
+    toast("Não consegui ler a boca. Mais luz, rosto visível, e tente de novo.");
+    updateButtons();
+    return;
+  }
+  var move = 0;
+  for (var i = 1; i < seq.length; i++) move += frameDist(seq[i], seq[i-1]);
+  if (move / seq.length < 0.004) {
+    hideCaption();
+    toast("Sua boca quase não mexeu. Fale mexendo bem a boca, só sem voz.");
+    updateButtons();
+    return;
+  }
+  state.lastSeq = seq;
+  recognize(seq, heardVoice);
+  updateButtons();
+}
+
+/* ---------- reconhecimento: DTW + contexto + frequência + som ---------- */
 function frameDist(a, b){
   var s = 0;
   for (var i = 0; i < a.length; i++) { var d = a[i] - b[i]; s += d * d; }
-  return Math.sqrt(s / a.length); /* RMS por coordenada */
+  return Math.sqrt(s / a.length);
 }
-
 function dtw(a, b){
   var n = a.length, m = b.length;
   var prev = new Array(m + 1).fill(Infinity), cur = new Array(m + 1).fill(Infinity);
@@ -772,90 +1668,207 @@ function dtw(a, b){
     }
     var tmp = prev; prev = cur; cur = tmp;
   }
-  return prev[m] / (n + m); /* distância média por passo */
+  return prev[m] / (n + m);
 }
-
-function classify(seq){
+function exampleSeq(ex){ return ex.seq || ex; } /* aceita perfil antigo */
+function contextBoost(text){
+  var t = norm(text), c = state.context;
+  if (c === "Chat do Kai" && /(kai|conversa|bom dia|obrigado|sim|nao)/.test(t)) return 0.85;
+  if (c === "Aplicativos" && /(korvil app|abrir|fechar|evoluco)/.test(t)) return 0.85;
+  if (c === "Tela de evoluções" && /evoluco/.test(t)) return 0.8;
+  if (c === "Casa" && /(luz|fechar tudo)/.test(t)) return 0.85;
+  if (c === "IAs do KORVIL" && IAS.some(function(ia){ return t.indexOf(norm(ia.name)) >= 0; })) return 0.85;
+  return 1;
+}
+function classify(seq, heardVoice){
   var scored = [];
   state.phrases.forEach(function(p){
     if (!p.examples.length) return;
-    var ds = p.examples.map(function(ex){ return dtw(seq, ex); }).sort(function(x, y){ return x - y; });
-    /* média dos 2 melhores exemplos (ou do único) */
+    var ds = p.examples.map(function(ex){ return dtw(seq, exampleSeq(ex)); })
+      .sort(function(x, y){ return x - y; });
     var d = ds.length > 1 ? (ds[0] + ds[1]) / 2 : ds[0];
-    scored.push({ text: p.text, dist: d });
+    /* frequência de uso e assunto da página aumentam a precisão */
+    d *= 1 - Math.min(0.25, (p.freq || 0) * 0.04);
+    d *= contextBoost(p.text);
+    /* som, quando houver, confirma a palavra */
+    if (heardVoice && voiceConfirms(heardVoice, p.text)) d *= 0.55;
+    scored.push({ text: p.text, dist: d, phrase: p });
   });
   scored.sort(function(x, y){ return x.dist - y.dist; });
-  /* confiança relativa entre as opções treinadas: proporcional à
-     distância do melhor exemplo (margem grande = confiança alta) */
+  if (!scored.length) return scored;
   var T = 0.35 * scored[0].dist + 0.002;
   var weights = scored.map(function(s){ return Math.exp(-(s.dist - scored[0].dist) / T); });
   var total = weights.reduce(function(a, b){ return a + b; }, 0);
   scored.forEach(function(s, i){ s.conf = Math.round(100 * weights[i] / total); });
   return scored;
 }
+</script>
 
-function recognize(seq){
-  var ranked = classify(seq);
-  if (!ranked.length) { toast("Treine pelo menos uma frase primeiro."); return; }
+<script>
+"use strict";
+/* ---------- ações nesta página de teste ---------- */
+function matchAction(text){
+  var t = norm(canonicalize(text));
+  if (/evoluco/.test(t)) return { key:"evolucoes", desc:"abrir a tela de evoluções" };
+  if (/(korvil app|abra o korvil|abrir o korvil|abre o korvil)/.test(t))
+    return { key:"korvil-app", desc:"abrir o KORVIL app" };
+  if (/(ligar|liga|acender|acende).*luz|luz.*(ligar|liga)/.test(t)) return { key:"luz-on", desc:"ligar a luz" };
+  if (/(desligar|desliga|apagar|apaga).*luz|luz.*(desligar|desliga)/.test(t)) return { key:"luz-off", desc:"desligar a luz" };
+  if (/fechar tudo|fecha tudo/.test(t)) return { key:"fechar", desc:"fechar tudo e voltar ao início" };
+  if (/(abrir|abre|liga|ligar).*camera|camera/.test(t) && /(abrir|abre|liga|ligar)/.test(t))
+    return { key:"camera", desc:"abrir a câmera" };
+  /* clique mágico salvo: falar o título abre o local */
+  for (var i = 0; i < state.bindings.length; i++) {
+    if (norm(state.bindings[i].title) === t)
+      return { key:"magic:" + norm(state.bindings[i].title), desc:"abrir “" + state.bindings[i].target + "” (clique mágico)", binding: state.bindings[i] };
+  }
+  return null;
+}
+function setScreen(title, desc, grid, lit){
+  $("screenTitle").textContent = title;
+  $("screenDesc").textContent = desc;
+  $("phoneScreen").classList.toggle("lit", !!lit);
+  $("screenGrid").innerHTML = (grid || []).map(function(g){
+    return "<span>" + esc(g) + "</span>";
+  }).join("");
+}
+function runAction(action, spokenText){
+  if (!action) return;
+  if (action.key === "evolucoes")
+    setScreen("Tela de Evoluções", "Aberta pelo seu comando sem voz: “" + spokenText + "”.",
+      ["Semana atual", "Fases", "Progresso", "Vídeo de poses"]);
+  else if (action.key === "korvil-app")
+    setScreen("KORVIL app", "Aplicativo aberto pelo seu comando sem voz. No celular, com o APK nativo, abre o instalado de verdade.",
+      IAS.slice(0, 8).map(function(ia){ return ia.name; }));
+  else if (action.key === "luz-on")
+    setScreen("💡 Luz ligada", "A luz acendeu pelo comando sem voz.", [], true);
+  else if (action.key === "luz-off")
+    setScreen("Luz desligada", "A luz apagou pelo comando sem voz.");
+  else if (action.key === "fechar") {
+    setScreen("Tela inicial", "Tudo fechado. Esperando seu comando sem voz.");
+    toggleSheet(null);
+  } else if (action.key === "camera") {
+    startCamera(false);
+    $("stage").scrollIntoView({ behavior:"smooth" });
+  } else if (action.binding) {
+    setScreen(action.binding.title, "Local do clique mágico aberto: " + action.binding.target + ".");
+    var el = document.querySelector('[data-magic="' + action.binding.target.replace(/"/g, "") + '"]');
+    if (el) el.scrollIntoView({ behavior:"smooth", block:"center" });
+  }
+  $("telaSec").scrollIntoView({ behavior:"smooth", block:"nearest" });
+}
+
+/* ---------- reconhecer, confirmar (pop-up) e registrar ---------- */
+function recognize(seq, heardVoice){
+  var ranked = classify(seq, heardVoice);
+  if (!ranked.length) { toast("Sincronize pelo menos uma frase primeiro."); hideCaption(); return; }
   var best = ranked[0];
-  var unsure = best.dist > 0.055; /* longe de todos os exemplos */
-  state.lastResult = { ranked: ranked, chosen: best.text };
-
+  var unsure = best.dist > 0.055;
+  state.lastResult = { ranked: ranked, chosen: best.text, conf: best.conf, unsure: unsure };
+  showCaption(best.text, "confiança de " + best.conf + "%" + (heardVoice ? " • som confirmou" : " • só leitura labial"));
   $("result").style.display = "block";
-  $("resultLabel").textContent = unsure
-    ? "Não reconheci com segurança. O mais parecido foi:"
-    : "Entendi:";
+  $("resultLabel").textContent = unsure ? "Não reconheci com segurança. O mais parecido foi:" : "Entendi:";
   $("heardText").textContent = best.text;
   $("confFill").style.width = best.conf + "%";
   $("confFill").style.background = unsure ? "var(--amber)" : "var(--green)";
-  $("confText").textContent = "Confiança de " + best.conf + "% entre as frases treinadas" +
-    (unsure ? " — mas o movimento ficou longe dos exemplos. Fale de novo, do mesmo jeito do treino, ou grave mais exemplos." : ".");
-
+  $("confText").textContent = "Confiança de " + best.conf + "% entre as frases sincronizadas" +
+    (unsure ? " — movimento longe dos exemplos. Fale de novo do jeito da sincronização, ou sincronize mais uma vez (só acrescenta)." : ".");
   var alts = $("alts");
   alts.innerHTML = "";
   if (ranked.length > 1) {
     var p = document.createElement("p");
-    p.textContent = "Não era isso? Toque na frase certa e o chat corrige:";
+    p.textContent = "Não era isso? Toque na frase certa — corrigir com 1 toque já vira treino:";
     alts.appendChild(p);
     ranked.slice(1, 3).forEach(function(s){
       var b = document.createElement("button");
       b.type = "button"; b.className = "alt";
       b.innerHTML = "<b>" + esc(s.text) + "</b><span>" + s.conf + "%</span>";
-      b.addEventListener("click", function(){ correctLast(s.text); });
+      b.addEventListener("click", function(){ correctTo(s.text, "correção com 1 toque"); });
       alts.appendChild(b);
     });
   }
-  pushChat(best.text, best.conf);
-  $("result").scrollIntoView({ behavior: "smooth", block: "nearest" });
-}
-
-function correctLast(text){
-  if (!state.lastResult) return;
-  state.lastResult.chosen = text;
-  $("heardText").textContent = text;
-  $("resultLabel").textContent = "Corrigido por você:";
-  var bubbles = $("chat").querySelectorAll(".bubble");
-  if (bubbles.length) {
-    var last = bubbles[bubbles.length - 1];
-    last.innerHTML = esc(text) + "<small>corrigido por você</small>";
+  var action = matchAction(best.text);
+  var confirmedBefore = action ? (state.actionConfirms[action.key] || 0) : 0;
+  /* pop-up na primeira vez e quando houver dúvida; acertando com
+     frequência, para de perguntar */
+  var needAsk = unsure || best.conf < 70 || (action && confirmedBefore < 2);
+  if (needAsk) {
+    state.pending = { text: best.text, conf: best.conf, action: action };
+    $("confirmSay").textContent = "“" + best.text + "”";
+    $("confirmDesc").textContent = action
+      ? "Vou " + action.desc + ". Confiança de " + best.conf + "%."
+      : "Foi isso que você falou sem voz? Confiança de " + best.conf + "%.";
+    $("confirmFix").hidden = true;
+    $("confirmBtns").style.display = "flex";
+    $("confirmInput").value = "";
+    $("confirmModal").classList.add("show");
+  } else {
+    acceptResult(best.text, best.conf, action, false);
   }
-  if (state.chatLines.length) state.chatLines[state.chatLines.length - 1] = text;
-  toast("Chat corrigido para: " + text);
 }
+function acceptResult(text, conf, action, corrected){
+  var p = ensurePhrase(text);
+  p.freq = (p.freq || 0) + 1; /* frequência de uso melhora a precisão */
+  if (action) state.actionConfirms[action.key] = (state.actionConfirms[action.key] || 0) + 1;
+  addRecord(corrected ? "Corrigido e registrado" : "Confirmado",
+    "“" + text + "”" + (action ? " → " + action.desc : "") + " (" + conf + "%)");
+  pushChat(text, conf, corrected);
+  runAction(action, text);
+  renderPhrases();
+}
+function correctTo(text, how){
+  var clean = canonicalize(text);
+  /* a correção vira treino: a boca que você acabou de mexer entra
+     como exemplo novo da frase certa — só acrescenta */
+  if (state.lastSeq) {
+    var p = ensurePhrase(clean);
+    p.examples.push({ seq: state.lastSeq, angle: "correção", voice: false, at: new Date().toISOString() });
+  }
+  if (state.lastResult) state.lastResult.chosen = clean;
+  $("heardText").textContent = clean;
+  $("resultLabel").textContent = "Corrigido por você:";
+  showCaption(clean, how + " — já virou treino");
+  acceptResult(clean, 100, matchAction(clean), true);
+  toast("Registrado: “" + clean + "”. Da próxima vez reconhece melhor.");
+}
+$("btnConfirmYes").addEventListener("click", function(){
+  var pend = state.pending; state.pending = null;
+  $("confirmModal").classList.remove("show");
+  if (pend) acceptResult(pend.text, pend.conf, pend.action, false);
+});
+$("btnConfirmNo").addEventListener("click", function(){
+  $("confirmBtns").style.display = "none";
+  $("confirmFix").hidden = false;
+  $("confirmInput").focus();
+});
+$("btnConfirmFix").addEventListener("click", function(){
+  var v = $("confirmInput").value.trim();
+  if (!v) { toast("Escreva o que você queria fazer."); return; }
+  state.pending = null;
+  $("confirmModal").classList.remove("show");
+  correctTo(v, "você escreveu o certo");
+});
+$("btnConfirmCancel").addEventListener("click", function(){
+  state.pending = null;
+  $("confirmModal").classList.remove("show");
+  hideCaption();
+  addRecord("Cancelado", "comando não confirmado, nada executado");
+});
 
-/* ---------------- chat ---------------- */
-function pushChat(text, conf){
+/* ---------- chat do Kai ---------- */
+function pushChat(text, conf, corrected){
   var empty = $("chatEmpty");
   if (empty) empty.remove();
   var b = document.createElement("div");
   b.className = "bubble";
-  b.innerHTML = esc(text) + "<small>leitura labial • " + conf + "% de confiança</small>";
+  b.innerHTML = esc(text) + "<small>" +
+    (corrected ? "corrigido por você • virou treino" : "leitura labial • " + conf + "% de confiança") + "</small>";
   $("chat").appendChild(b);
   state.chatLines.push(text);
 }
 $("btnClearChat").addEventListener("click", function(){
   state.chatLines = [];
-  $("chat").innerHTML = '<p class="empty" id="chatEmpty">Chat limpo. Fale sem voz no passo 2.</p>';
+  $("chat").innerHTML = '<p class="empty" id="chatEmpty">Chat limpo. Fale sem voz.</p>';
 });
 $("btnCopy").addEventListener("click", function(){
   if (!state.chatLines.length) { toast("O chat está vazio."); return; }
@@ -867,11 +1880,140 @@ $("btnCopy").addEventListener("click", function(){
   } else toast("Não consegui copiar neste aparelho.");
 });
 
+/* ---------- clique mágico flutuante ---------- */
+$("btnMagic").addEventListener("click", function(){
+  state.magicArmed = !state.magicArmed;
+  $("btnMagic").classList.toggle("armed", state.magicArmed);
+  toast(state.magicArmed
+    ? "Clique mágico ligado: segure 2 segundos no local que quer salvar."
+    : "Clique mágico desligado.");
+});
+(function(){
+  var timer = null, ring = $("holdRing");
+  function cancel(){
+    clearTimeout(timer); timer = null;
+    ring.style.display = "none";
+  }
+  document.addEventListener("pointerdown", function(ev){
+    if (!state.magicArmed) return;
+    if (ev.target.closest(".modal, .floatbtn, button, input, a")) return;
+    var x = ev.clientX, y = ev.clientY;
+    var el = ev.target.closest("[data-magic]") || ev.target;
+    var label = el.getAttribute && el.getAttribute("data-magic");
+    if (!label) {
+      var sec = ev.target.closest("section, .cambox, .sheet");
+      var h = sec && sec.querySelector("h2, h3");
+      label = h ? h.textContent.trim() : "Local da página";
+    }
+    ring.style.left = x + "px"; ring.style.top = y + "px";
+    ring.style.display = "block";
+    ring.style.animation = "none"; void ring.offsetWidth; ring.style.animation = "";
+    cancel._keep = true;
+    timer = setTimeout(function(){
+      ring.style.display = "none";
+      state.magicTarget = label;
+      $("magicDesc").textContent = "Salvar “" + label + "” ligado à sua leitura labial? Escolha o título — é o que você vai falar sem voz para abrir aqui.";
+      $("magicTitle").value = state.lastResult ? state.lastResult.chosen : "";
+      $("magicModal").classList.add("show");
+      vibrate(60);
+    }, 2000);
+  });
+  ["pointerup", "pointercancel"].forEach(function(ev){
+    document.addEventListener(ev, function(){ if (timer) cancel(); });
+  });
+  document.addEventListener("pointermove", function(ev){
+    if (timer && ring.style.display === "block") {
+      var dx = ev.clientX - parseFloat(ring.style.left), dy = ev.clientY - parseFloat(ring.style.top);
+      if (dx * dx + dy * dy > 1600) cancel();
+    }
+  });
+})();
+$("btnMagicConfirm").addEventListener("click", function(){
+  var title = $("magicTitle").value.trim();
+  if (!title) { toast("Escreva o título do clique mágico."); return; }
+  var clean = canonicalize(title);
+  state.bindings.push({ title: clean, target: state.magicTarget || "Local da página", at: new Date().toISOString() });
+  /* a última leitura labial fica ligada a esse título, como treino */
+  var p = ensurePhrase(clean);
+  if (state.lastSeq)
+    p.examples.push({ seq: state.lastSeq, angle: "clique mágico", voice: false, at: new Date().toISOString() });
+  addRecord("Clique mágico", "“" + clean + "” → " + (state.magicTarget || "local"));
+  renderBindings(); renderPhrases();
+  $("magicModal").classList.remove("show");
+  toast("Salvo: fale sem voz “" + clean + "” para abrir aqui.");
+});
+$("btnMagicRedo").addEventListener("click", function(){
+  $("magicModal").classList.remove("show");
+  toast("Refazer: continue navegando e segure 2 segundos no local certo.");
+});
+
+/* ---------- perfil: baixar cópia / carregar (só acrescenta) ---------- */
+$("btnDownloadProfile").addEventListener("click", function(){
+  var profile = {
+    app: "CLL — leitura labial KORVIL",
+    savedAt: new Date().toISOString(),
+    cg: state.cg,
+    phrases: state.phrases.map(function(p){
+      return { text: p.text, freq: p.freq || 0, examples: p.examples };
+    }),
+    records: state.records,
+    bindings: state.bindings,
+    actionConfirms: state.actionConfirms
+  };
+  var blob = new Blob([JSON.stringify(profile)], { type: "application/json" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "perfil-cll-leitura-labial.json";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+  addRecord("Perfil", "cópia baixada para guardar no aparelho");
+  toast("Cópia do perfil baixada. Guarde no aparelho.");
+});
+$("btnImportProfile").addEventListener("click", function(){ $("profileFile").click(); });
+$("profileFile").addEventListener("change", function(ev){
+  var file = ev.target.files && ev.target.files[0];
+  ev.target.value = "";
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    try {
+      var profile = JSON.parse(String(reader.result));
+      var added = 0;
+      (profile.phrases || []).forEach(function(pp){
+        var p = ensurePhrase(pp.text);
+        (pp.examples || []).forEach(function(ex){ p.examples.push(ex); added++; });
+        p.freq = (p.freq || 0) + (pp.freq || 0);
+      });
+      (profile.bindings || []).forEach(function(b){ state.bindings.push(b); });
+      Object.keys(profile.actionConfirms || {}).forEach(function(k){
+        state.actionConfirms[k] = (state.actionConfirms[k] || 0) + profile.actionConfirms[k];
+      });
+      addRecord("Perfil", "cópia carregada: " + added + " exemplo(s) acrescentado(s), nada apagado");
+      renderPhrases(); renderBindings();
+      toast("Perfil carregado: " + added + " exemplo(s) somado(s) ao que já tinha.");
+    } catch(e) {
+      toast("Esse arquivo não é uma cópia do perfil CLL.");
+    }
+  };
+  reader.readAsText(file);
+});
+
+/* ---------- início ---------- */
+renderCG();
+renderContexts();
 renderPhrases();
+renderRecords();
+renderBindings();
 autoStartCamera();
 
-/* gancho de verificação (não é dado de exemplo: só expõe as funções) */
-window.LipTest = { dtw: dtw, frameDist: frameDist, classify: classify, state: state };
+/* gancho de verificação (só expõe funções; nenhum dado de exemplo) */
+window.LipTest = {
+  dtw: dtw, classify: classify, canonicalize: canonicalize,
+  matchAction: matchAction, voiceConfirms: voiceConfirms, state: state,
+  saveProfileNow: saveProfileNow, storageKey: STORAGE_KEY
+};
 </script>
 </body>
 </html>
