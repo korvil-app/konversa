@@ -47,7 +47,9 @@
      Escolha a voz de cada IA: masculina ou feminina. São 26 IAs,
      metade/metade — <strong>13 masculinas e 13 femininas</strong>.
      Quem ainda não foi escolhido fica “a escolher”. Tudo que mexer
-     salva automaticamente neste aparelho.</p>
+     salva automaticamente neste aparelho e volta reconhecido ao abrir de novo.
+     No painel de cada IA: voz exata do aparelho, idioma/sotaque, estilo,
+     pausas, ênfase, bip, saudação, frase de teste, timbre, sotaque, idade e tipo da voz, naturalidade/respiração, emoção, clareza, energia, suavidade, entonação, ritmo, presença, expressões humanas e dicionário de pronúncia — sempre voz natural, parecendo humano.</p>
   <div class="placar" aria-live="polite">
     <div class="caixa"><b id="n-masc">0</b><span>masculinas / 13</span></div>
     <div class="caixa"><b id="n-fem">0</b><span>femininas / 13</span></div>
@@ -162,6 +164,43 @@
     return wrap;
   }
 
+  var timerPrevia = null;
+  function previaAoMudar(ia, config) {
+    if (!config.previaAutomatica || !config.genero) return;
+    clearTimeout(timerPrevia);
+    timerPrevia = setTimeout(function () {
+      api.ouvirPrevia(ia, config, function (msg) { mostrarAviso(msg, false); });
+    }, 800);
+  }
+
+  function campoSelecao(rotulo, valor, opcoes, aoMexer) {
+    var wrap = document.createElement('div');
+    var lab = document.createElement('label'); lab.textContent = rotulo;
+    var sel = document.createElement('select');
+    opcoes.forEach(function (op) {
+      var o = document.createElement('option');
+      o.value = op[0]; o.textContent = op[1];
+      if (String(valor) === String(op[0])) o.selected = true;
+      sel.appendChild(o);
+    });
+    sel.addEventListener('change', function () { aoMexer(sel.value); salvarEAtualizar(); });
+    wrap.appendChild(lab); wrap.appendChild(sel);
+    return wrap;
+  }
+
+  function campoLiga(rotulo, valor, aoMexer) {
+    var wrap = document.createElement('div');
+    var lab = document.createElement('label');
+    var caixa = document.createElement('input');
+    caixa.type = 'checkbox'; caixa.checked = !!valor;
+    caixa.style.width = '22px'; caixa.style.height = '22px'; caixa.style.verticalAlign = 'middle';
+    caixa.addEventListener('change', function () { aoMexer(caixa.checked); salvarEAtualizar(); });
+    lab.appendChild(caixa);
+    lab.appendChild(document.createTextNode(' ' + rotulo));
+    wrap.appendChild(lab);
+    return wrap;
+  }
+
   function desenhar() {
     lista.innerHTML = '';
     botoesGenero = {};
@@ -192,11 +231,13 @@
         b.setAttribute('aria-pressed', config.genero === op[0] ? 'true' : 'false');
         b.addEventListener('click', function () {
           config.genero = op[0];
+          config.tipoVoz = op[0] || 'neutra';
           Object.keys(botoesGenero[ia.id]).forEach(function (k) {
             botoesGenero[ia.id][k].setAttribute('aria-pressed', 'false');
           });
           b.setAttribute('aria-pressed', 'true');
           salvarEAtualizar();
+          previaAoMudar(ia, config);
         });
         botoesGenero[ia.id][String(op[0])] = b;
         botoes.appendChild(b);
@@ -237,17 +278,107 @@
       selTimbre.addEventListener('change', function () {
         config.timbre = selTimbre.value;
         salvarEAtualizar();
+        previaAoMudar(ia, config);
       });
       wrapTimbre.appendChild(labTimbre);
       wrapTimbre.appendChild(selTimbre);
       painel.appendChild(wrapTimbre);
 
-      painel.appendChild(campoFaixa('Grave/agudo (pitch)', config.pitch, 0.5, 1.5, 0.01,
+      function faixaPrevia(rotulo, valor, min, max, passo, aplicar) {
+        return campoFaixa(rotulo, valor, min, max, passo, function (v) { aplicar(v); previaAoMudar(ia, config); });
+      }
+      painel.appendChild(faixaPrevia('Grave/agudo fino (pitch)', config.pitch, 0.1, 2, 0.01,
         function (v) { config.pitch = v; }));
-      painel.appendChild(campoFaixa('Velocidade (lento/rápido)', config.rate, 0.5, 1.5, 0.01,
+      painel.appendChild(faixaPrevia('Velocidade (lento/rápido)', config.rate, 0.3, 2.5, 0.01,
         function (v) { config.rate = v; }));
-      painel.appendChild(campoFaixa('Volume (baixo/alto)', config.volume, 0, 1, 0.01,
+      painel.appendChild(faixaPrevia('Volume (baixo/alto)', config.volume, 0, 1, 0.01,
         function (v) { config.volume = v; }));
+
+      // Mais personalizacao de verdade, sem API: voz exata do aparelho,
+      // idioma/sotaque, estilo, pausas, enfase, bip e frases proprias.
+      var vozesAparelho = [['', 'Automática pelo gênero/idioma']];
+      if (window.speechSynthesis) {
+        (speechSynthesis.getVoices() || []).forEach(function (v) {
+          vozesAparelho.push([v.name, v.name + ' (' + v.lang + ')']);
+        });
+      }
+      if (config.vozAparelho && !vozesAparelho.some(function (o) { return o[0] === config.vozAparelho; })) {
+        vozesAparelho.push([config.vozAparelho, config.vozAparelho + ' (salva; não apareceu agora)']);
+      }
+      painel.appendChild(campoSelecao('Voz exata do aparelho', config.vozAparelho, vozesAparelho,
+        function (v) { config.vozAparelho = v; config.modelo = v; previaAoMudar(ia, config); }));
+      painel.appendChild(campoSelecao('Idioma / sotaque', config.idioma,
+        api.IDIOMAS.map(function (i) { return [i, i]; }),
+        function (v) { config.idioma = v; previaAoMudar(ia, config); }));
+      painel.appendChild(campoSelecao('Estilo de fala', config.estilo,
+        api.ESTILOS.map(function (e) { return [e, e]; }),
+        function (v) { config.estilo = v; previaAoMudar(ia, config); }));
+      painel.appendChild(campoSelecao('Responder em', config.modo,
+        [['voz-e-texto', 'Voz e texto'], ['so-voz', 'Só voz'], ['so-texto', 'Só texto (não fala)']],
+        function (v) { config.modo = v; }));
+      painel.appendChild(faixaPrevia('Pausa antes de falar (ms)', config.pausaInicialMs, 0, 3000, 50,
+        function (v) { config.pausaInicialMs = v; }));
+      painel.appendChild(faixaPrevia('Pausa entre frases (ms)', config.pausaFrasesMs, 0, 3000, 50,
+        function (v) { config.pausaFrasesMs = v; }));
+      painel.appendChild(faixaPrevia('Pausa nas vírgulas (ms)', config.pausaVirgulasMs, 0, 1500, 25,
+        function (v) { config.pausaVirgulasMs = v; }));
+      painel.appendChild(faixaPrevia('Ênfase nas exclamações', config.enfase, 0, 1, 0.05,
+        function (v) { config.enfase = v; }));
+      painel.appendChild(campoTexto('Como pronunciar o nome', config.pronunciaNome,
+        function (v) { config.pronunciaNome = v; }));
+      painel.appendChild(campoTexto('Saudação ao ser chamada', config.saudacao,
+        function (v) { config.saudacao = v; }));
+      painel.appendChild(campoArea('Frase de teste própria (vazia = saudação + nome + personalidade)', config.fraseTeste,
+        function (v) { config.fraseTeste = v; }));
+      painel.appendChild(campoLiga('Bip ao chamar / antes de falar', config.bipLigado,
+        function (v) { config.bipLigado = v; previaAoMudar(ia, config); }));
+      painel.appendChild(faixaPrevia('Volume do bip', config.bipVolume, 0, 1, 0.01,
+        function (v) { config.bipVolume = v; }));
+      painel.appendChild(faixaPrevia('Tom do bip (Hz, grave/agudo)', config.bipFrequencia, 200, 2400, 10,
+        function (v) { config.bipFrequencia = v; }));
+      painel.appendChild(faixaPrevia('Duração do bip (ms)', config.bipDuracaoMs, 40, 800, 10,
+        function (v) { config.bipDuracaoMs = v; }));
+      painel.appendChild(campoSelecao('Som do bip', config.bipOnda,
+        [['sine', 'Suave'], ['triangle', 'Redondo'], ['square', 'Quadrado'], ['sawtooth', 'Áspero']],
+        function (v) { config.bipOnda = v; previaAoMudar(ia, config); }));
+      painel.appendChild(campoLiga('Prévia automática ao mudar os ajustes', config.previaAutomatica,
+        function (v) { config.previaAutomatica = v; }));
+
+
+      // Novas: timbre/sotaque e o resto das 24, nas caixinhas, salvando sozinho.
+      painel.appendChild(campoSelecao('Sotaque', config.sotaque,
+        [['neutro','Neutro'],['brasil','Brasil'],['sao-paulo','São Paulo'],['rio','Rio'],['nordeste','Nordeste'],['sul','Sul'],['minas','Minas'],['portugal','Portugal']],
+        function (v) { config.sotaque = v; if (v === 'portugal') config.idioma = 'pt-PT'; previaAoMudar(ia, config); }));
+      painel.appendChild(campoSelecao('Idade da voz', config.idadeVoz,
+        [['crianca','Criança'],['jovem','Jovem'],['adulto','Adulto'],['maduro','Maduro'],['idoso','Idoso']],
+        function (v) { config.idadeVoz = v; previaAoMudar(ia, config); }));
+      painel.appendChild(campoSelecao('Tipo de voz', config.tipoVoz,
+        [['feminina','Feminina'],['masculina','Masculina'],['neutra','Neutra']],
+        function (v) { config.tipoVoz = v; if (v !== 'neutra') config.genero = v; previaAoMudar(ia, config); }));
+      painel.appendChild(faixaPrevia('Naturalidade e respiração', config.naturalidade, 0, 1, 0.01,
+        function (v) { config.naturalidade = v; }));
+      painel.appendChild(campoSelecao('Emoção', config.emocao,
+        [['neutra','Neutra'],['alegre','Alegre'],['calma','Calma'],['seria','Séria'],['carinhosa','Carinhosa'],['animada','Animada'],['preocupada','Preocupada']],
+        function (v) { config.emocao = v; previaAoMudar(ia, config); }));
+      painel.appendChild(faixaPrevia('Clareza', config.clareza, 0, 1, 0.01,
+        function (v) { config.clareza = v; }));
+      painel.appendChild(faixaPrevia('Energia', config.energia, 0, 1, 0.01,
+        function (v) { config.energia = v; }));
+      painel.appendChild(faixaPrevia('Suavidade', config.suavidade, 0, 1, 0.01,
+        function (v) { config.suavidade = v; }));
+      painel.appendChild(faixaPrevia('Entonação', config.entonacao, 0, 1, 0.01,
+        function (v) { config.entonacao = v; }));
+      painel.appendChild(campoSelecao('Ritmo', config.ritmo,
+        [['conversando','Conversando'],['constante','Constante'],['pausado','Pausado'],['rapido','Rápido'],['contando-historia','Contando história']],
+        function (v) { config.ritmo = v; previaAoMudar(ia, config); }));
+      painel.appendChild(campoSelecao('Presença', config.presenca,
+        [['normal','Normal'],['perto','Perto'],['longe','Longe'],['sussurro','Sussurro'],['palco','Palco']],
+        function (v) { config.presenca = v; previaAoMudar(ia, config); }));
+      painel.appendChild(campoSelecao('Expressões humanas', config.expressoes,
+        [['nenhuma','Nenhuma'],['leve','Leve'],['pensando','Pensando'],['expressiva','Expressiva']],
+        function (v) { config.expressoes = v; previaAoMudar(ia, config); }));
+      painel.appendChild(campoArea('Dicionário de pronúncia (um por linha: palavra=como falar)', config.dicionarioPronuncia,
+        function (v) { config.dicionarioPronuncia = v; }));
 
       caixa.appendChild(painel);
       lista.appendChild(caixa);
@@ -269,7 +400,7 @@
   }
   listarModelos();
   if (window.speechSynthesis && speechSynthesis.addEventListener) {
-    speechSynthesis.addEventListener('voiceschanged', listarModelos);
+    speechSynthesis.addEventListener('voiceschanged', function () { listarModelos(); desenhar(); });
   }
 
   document.getElementById('exportar').addEventListener('click', function () {

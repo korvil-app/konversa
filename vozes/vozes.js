@@ -54,9 +54,37 @@
         if(typeof cfg.modelo==='string') perfil.modelo=cfg.modelo;
         if(typeof cfg.personalidade==='string') perfil.personalidade=cfg.personalidade;
         if(typeof cfg.timbre==='string') perfil.timbre=cfg.timbre;
-        perfil.tom=limitar(cfg.pitch,0.5,1.5,perfil.tom);
-        perfil.velocidade=limitar(cfg.rate,0.5,1.5,perfil.velocidade);
+        perfil.tom=limitar(cfg.pitch,0.1,2,perfil.tom);
+        perfil.velocidade=limitar(cfg.rate,0.3,2.5,perfil.velocidade);
         perfil.volume=limitar(cfg.volume,0,1,1);
+        if(typeof cfg.vozAparelho==='string'&&cfg.vozAparelho) perfil.modelo=cfg.vozAparelho;
+        if(typeof cfg.idioma==='string') perfil.idioma=cfg.idioma;
+        if(typeof cfg.estilo==='string') perfil.estilo=cfg.estilo;
+        if(typeof cfg.modo==='string') perfil.modo=cfg.modo;
+        perfil.pausaInicialMs=limitar(cfg.pausaInicialMs,0,3000,0);
+        perfil.pausaFrasesMs=limitar(cfg.pausaFrasesMs,0,3000,250);
+        perfil.pausaVirgulasMs=limitar(cfg.pausaVirgulasMs,0,1500,120);
+        perfil.enfase=limitar(cfg.enfase,0,1,0.3);
+        if(typeof cfg.pronunciaNome==='string') perfil.pronunciaNome=cfg.pronunciaNome;
+        if(typeof cfg.saudacao==='string') perfil.saudacao=cfg.saudacao;
+        perfil.bipLigado=cfg.bipLigado!==false;
+        perfil.bipVolume=limitar(cfg.bipVolume,0,1,0.25);
+        perfil.bipFrequencia=limitar(cfg.bipFrequencia,200,2400,880);
+        perfil.bipDuracaoMs=limitar(cfg.bipDuracaoMs,40,800,140);
+        if(typeof cfg.bipOnda==='string') perfil.bipOnda=cfg.bipOnda;
+        if(typeof cfg.sotaque==='string') perfil.sotaque=cfg.sotaque;
+        if(typeof cfg.idadeVoz==='string') perfil.idadeVoz=cfg.idadeVoz;
+        if(typeof cfg.tipoVoz==='string') perfil.tipoVoz=cfg.tipoVoz;
+        perfil.naturalidade=limitar(cfg.naturalidade,0,1,0.7);
+        if(typeof cfg.emocao==='string') perfil.emocao=cfg.emocao;
+        perfil.clareza=limitar(cfg.clareza,0,1,0.55);
+        perfil.energia=limitar(cfg.energia,0,1,0.55);
+        perfil.suavidade=limitar(cfg.suavidade,0,1,0.45);
+        perfil.entonacao=limitar(cfg.entonacao,0,1,0.6);
+        if(typeof cfg.ritmo==='string') perfil.ritmo=cfg.ritmo;
+        if(typeof cfg.presenca==='string') perfil.presenca=cfg.presenca;
+        if(typeof cfg.expressoes==='string') perfil.expressoes=cfg.expressoes;
+        if(typeof cfg.dicionarioPronuncia==='string') perfil.dicionarioPronuncia=cfg.dicionarioPronuncia;
       });
     }catch(e){/* configuracao ilegivel: segue com os perfis da Central */}
   })();
@@ -68,29 +96,103 @@
         return (v.name||'').toLowerCase().indexOf(String(p.modelo).toLowerCase())>=0;});
       if(doModelo.length) return doModelo[0];
     }
-    var vs=speechSynthesis.getVoices().filter(function(v){return /^pt/i.test(v.lang)});
+    var idioma=(p.sotaque==='portugal'?'pt-PT':(p.idioma||'pt-BR')).toLowerCase();
+    var vs=speechSynthesis.getVoices().filter(function(v){return (v.lang||'').toLowerCase()===idioma});
+    if(!vs.length) vs=speechSynthesis.getVoices().filter(function(v){return (v.lang||'').toLowerCase().indexOf(idioma.slice(0,2))===0});
     if(!vs.length) vs=speechSynthesis.getVoices();
     if(!vs.length) return null;
     var fem=/maria|luciana|francisca|fernanda|camila|vitoria|vitória|joana|ines|inês|catarina|female|mulher|zira/i;
     var masc=/daniel|ricardo|felipe|antonio|antônio|joao|joão|pedro|male|homem|david/i;
-    var doGenero=vs.filter(function(v){return (p.genero==='feminina'?fem:masc).test(v.name)});
+    var tipo=p.tipoVoz||p.genero;
+    var doGenero=tipo==='neutra'?vs:vs.filter(function(v){return (tipo==='feminina'?fem:masc).test(v.name)});
     var lista=doGenero.length?doGenero:vs;
+    var naturais=lista.filter(function(v){return /natural|neural|enhanced|premium|online|wavenet|journey/i.test(v.name||'')});
+    if(naturais.length) lista=naturais;
+    var idade={crianca:/child|kid|crian/i,jovem:/young|jovem|junior/i,maduro:/mature|madur/i,idoso:/senior|elder|idos/i}[p.idadeVoz];
+    if(idade){var daIdade=lista.filter(function(v){return idade.test(v.name||'')}); if(daIdade.length) lista=daIdade;}
     // Posicao propria dentro do genero dela: 8 femininas e 8 masculinas,
     // nenhuma cai na mesma voz da outra quando o aparelho tem vozes variadas.
     var doMesmoGenero=ORDEM.filter(function(k){return PERFIS[k].genero===p.genero});
     return lista[doMesmoGenero.indexOf(ia)%lista.length];
   }
+  function ajustesDe(p){
+    var pitch=p.tom,rate=p.velocidade,volume=(typeof p.volume==='number'?p.volume:1);
+    var timbre={suave:[-0.05,-0.05,-0.1],firme:[-0.08,0,0.05],grave:[-0.25,-0.05,0],agudo:[0.25,0.05,0],
+      claro:[0.05,0.01,0.02],leve:[0.07,0.03,-0.02],quente:[-0.1,-0.08,0],jovem:[0.18,0.08,0],maduro:[-0.15,-0.08,0]}[p.timbre];
+    if(timbre){pitch+=timbre[0];rate+=timbre[1];volume+=timbre[2];}
+    var estilo={calmo:[-0.05,-0.15,-0.1],animado:[0.12,0.15,0.05],firme:[-0.08,0.02,0.05],
+      sussurro:[-0.15,-0.2,-0.55],robotico:[0,-0.12,0],narrador:[-0.05,-0.1,0]}[p.estilo];
+    if(estilo){pitch+=estilo[0];rate+=estilo[1];volume+=estilo[2];}
+    var sotaque={brasil:[0,0,0],'sao-paulo':[0.01,0.03,0],rio:[0.03,0.02,0],nordeste:[0.04,0.05,0.02],sul:[-0.02,-0.02,0],minas:[-0.01,-0.04,-0.02],portugal:[-0.03,0.04,0]}[p.sotaque];
+    if(sotaque){pitch+=sotaque[0];rate+=sotaque[1];volume+=sotaque[2];}
+    var idade={crianca:[0.28,0.08,-0.05],jovem:[0.12,0.05,0],adulto:[0,0,0],maduro:[-0.1,-0.05,0],idoso:[-0.16,-0.14,-0.05]}[p.idadeVoz];
+    if(idade){pitch+=idade[0];rate+=idade[1];volume+=idade[2];}
+    var emocao={alegre:[0.08,0.06,0.05],calma:[-0.04,-0.1,-0.08],seria:[-0.07,-0.03,0.02],carinhosa:[0.03,-0.08,-0.12],animada:[0.12,0.14,0.08],preocupada:[0.05,0.08,-0.03]}[p.emocao];
+    if(emocao){pitch+=emocao[0];rate+=emocao[1];volume+=emocao[2];}
+    var ritmo={conversando:[0,0],constante:[0,0],pausado:[-0.02,-0.14],rapido:[0.03,0.16],'contando-historia':[-0.03,-0.08]}[p.ritmo];
+    if(ritmo){pitch+=ritmo[0];rate+=ritmo[1];}
+    var presenca={perto:[-0.03,-0.03,-0.18],longe:[0.02,0.02,-0.35],sussurro:[-0.12,-0.16,-0.6],palco:[0.03,-0.02,0.12]}[p.presenca];
+    if(presenca){pitch+=presenca[0];rate+=presenca[1];volume+=presenca[2];}
+    function num(v,padrao){return typeof v==='number'&&isFinite(v)?v:padrao;}
+    rate+=(num(p.clareza,0.55)-0.55)*-0.18;
+    pitch+=(num(p.energia,0.55)-0.55)*0.16; rate+=(num(p.energia,0.55)-0.55)*0.22; volume+=(num(p.energia,0.55)-0.55)*0.18;
+    pitch+=(num(p.suavidade,0.45)-0.45)*-0.1; rate+=(num(p.suavidade,0.45)-0.45)*-0.12; volume+=(num(p.suavidade,0.45)-0.45)*-0.16;
+    function lim(v,a,b){return Math.min(b,Math.max(a,v));}
+    return {pitch:lim(pitch,0.1,2),rate:lim(rate,0.3,2.5),volume:lim(volume,0,1)};
+  }
+  function bipDe(p,depois){
+    if(p.bipLigado===false){depois();return;}
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext; if(!AC){depois();return;}
+      var ctx=bipDe.ctx||(bipDe.ctx=new AC()); if(ctx.state==='suspended')ctx.resume();
+      var osc=ctx.createOscillator(),g=ctx.createGain();
+      osc.type=['sine','square','triangle','sawtooth'].indexOf(p.bipOnda)>=0?p.bipOnda:'sine';
+      osc.frequency.value=p.bipFrequencia||880; g.gain.value=(typeof p.bipVolume==='number'?p.bipVolume:0.25);
+      osc.connect(g); g.connect(ctx.destination);
+      var dur=p.bipDuracaoMs||140; osc.start(); osc.stop(ctx.currentTime+dur/1000);
+      setTimeout(depois,dur+60);
+    }catch(e){depois();}
+  }
   function falar(ia,texto){
     var p=PERFIS[ia]; if(!p||!window.speechSynthesis) return false;
+    if(p.modo==='so-texto') return false; // configurado pelo dono: nao fala
     function dizer(){
       speechSynthesis.cancel();
-      var u=new SpeechSynthesisUtterance(texto||p.frase);
-      u.lang='pt-BR'; u.pitch=p.tom; u.rate=p.velocidade; u.volume=(typeof p.volume==='number'?p.volume:1);
-      var v=escolherVoz(ia); if(v) u.voice=v;
-      speechSynthesis.speak(u);
+      var fala=texto||((p.saudacao?p.saudacao+' ':'')+(p.pronunciaNome?'Eu sou '+p.pronunciaNome+'.':p.frase));
+      String(p.dicionarioPronuncia||'').split(/\n|;/).forEach(function(linha){
+        var partes=linha.split('='); if(partes.length<2) return;
+        var de=partes.shift().trim(),para=partes.join('=').trim(); if(!de||!para) return;
+        fala=String(fala).replace(new RegExp(de.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),para);
+      });
+      if((p.expressoes==='pensando'||p.expressoes==='expressiva')&&String(fala).length>40){
+        fala=String(fala).replace(/\.\s+/,p.expressoes==='expressiva'?'. É... ':'. Hmm, ');
+      }
+      var base=ajustesDe(p), voz=escolherVoz(ia), trechos=[];
+      (String(fala).match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[fala]).forEach(function(frase){
+        frase.split(/,\s*/).forEach(function(parte,i,arr){
+          if(parte.trim()) trechos.push({texto:parte.trim(),
+            pausa:i<arr.length-1?(p.pausaVirgulasMs||0):(p.pausaFrasesMs||0),excl:/!/.test(frase),perg:/\?/.test(frase)});
+        });
+      });
+      var indice=0;
+      function proximo(){
+        if(indice>=trechos.length) return;
+        var t=trechos[indice++], u=new SpeechSynthesisUtterance(t.texto);
+        var enf=t.excl?(p.enfase||0):0;
+        var ent=typeof p.entonacao==='number'?p.entonacao:0.6;
+        var nat=typeof p.naturalidade==='number'?p.naturalidade:0.7;
+        var variacao=p.ritmo==='constante'?0:nat;
+        u.lang=p.sotaque==='portugal'?'pt-PT':(p.idioma||'pt-BR');
+        u.pitch=Math.min(2,Math.max(0.1,base.pitch+enf*0.3*ent+(t.perg?0.14*ent:0)+Math.cos(indice*1.3)*variacao*0.018));
+        u.rate=Math.min(2.5,Math.max(0.3,(base.rate+enf*0.1)*(1+Math.sin(indice*1.7+0.6)*variacao*0.035)));
+        u.volume=Math.min(1,Math.max(0,base.volume+enf*0.15));
+        if(voz) u.voice=voz;
+        u.onend=function(){var respiro=(typeof p.naturalidade==='number'?p.naturalidade:0.7)*(p.ritmo==='pausado'?260:p.ritmo==='contando-historia'?180:90);setTimeout(proximo,(t.pausa||0)+respiro);};
+        u.onerror=u.onend;
+        speechSynthesis.speak(u);
+      }
+      setTimeout(function(){bipDe(p,proximo);},p.pausaInicialMs||0);
     }
-    // Se as vozes do aparelho ainda nao carregaram, espera carregar para
-    // nao sair na voz padrao errada.
     if(!speechSynthesis.getVoices().length&&speechSynthesis.addEventListener){
       var feito=false;
       speechSynthesis.addEventListener('voiceschanged',function(){if(!feito){feito=true;dizer();}});
@@ -472,7 +574,9 @@
       try{
         if(u&&(!u.lang||/^pt/i.test(u.lang))){
           var p=PERFIS[ia];
-          u.lang='pt-BR'; u.pitch=p.tom; u.rate=p.velocidade; u.volume=(typeof p.volume==='number'?p.volume:1);
+          if(p.modo==='so-texto') return; // dono configurou: so texto, nao fala
+          var aj=ajustesDe(p);
+          u.lang=p.idioma||'pt-BR'; u.pitch=aj.pitch; u.rate=aj.rate; u.volume=aj.volume;
           var v=escolherVoz(ia); if(v) u.voice=v;
         }
       }catch(e){}
