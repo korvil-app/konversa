@@ -7,7 +7,7 @@
 <style>
   *{box-sizing:border-box}
   body{margin:0;background:#050b14;color:#eef4ff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-  header{position:sticky;top:0;background:#050b14ee;border-bottom:2px solid #00e5ff;padding:16px}
+  header{position:sticky;top:0;background:#050b14ee;border-bottom:2px solid #00e5ff;padding:16px;z-index:2}
   h1{margin:0 0 4px;font-size:26px}
   .sub{color:#9fd8ff;margin:0;line-height:1.45}
   .placar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
@@ -25,19 +25,29 @@
          padding:10px 14px;font-size:15px;font-weight:700;cursor:pointer;min-height:44px}
   button[aria-pressed="true"]{background:linear-gradient(90deg,#762ed0,#00a8c8);border-color:#00f5d4;color:#fff}
   button.ouvir{border-color:#00f5d4}
+  details{margin-top:10px}
+  summary{cursor:pointer;color:#00f5d4;font-weight:700;padding:8px 0}
+  label{display:block;color:#9fd8ff;font-size:14px;margin:12px 0 4px}
+  input[type="text"],select,textarea{width:100%;background:#050b14;color:#eef4ff;
+    border:1px solid #00e5ff;border-radius:12px;padding:10px;font-size:16px}
+  textarea{min-height:64px}
+  input[type="range"]{width:100%;min-height:36px}
+  .valor{color:#eef4ff;font-weight:700}
   section.ponte{background:#0b101c;border:1px solid #173a55;border-radius:16px;padding:14px;margin:18px 0}
   section.ponte h2{margin:0 0 8px;font-size:19px}
   section.ponte p{color:#c8dcf2;line-height:1.5}
-  textarea{width:100%;min-height:110px;background:#050b14;color:#eef4ff;border:1px solid #00e5ff;border-radius:12px;padding:10px}
+  #json{min-height:110px}
   .limite{color:#9fd8ff;font-size:14px;line-height:1.55;padding:0 14px 28px;max-width:760px;margin:0 auto}
 </style>
 </head>
 <body>
 <header>
   <h1>Vozes das IAs</h1>
-  <p class="sub">K-ONVERSA · escolha a voz de cada IA: masculina ou feminina.
-     São 26 IAs, metade/metade — <strong>13 masculinas e 13 femininas</strong>.
-     Quem ainda não foi escolhido fica “a escolher”.</p>
+  <p class="sub">Configurações especiais &gt; Vozes das IAs · K-ONVERSA.
+     Escolha a voz de cada IA: masculina ou feminina. São 26 IAs,
+     metade/metade — <strong>13 masculinas e 13 femininas</strong>.
+     Quem ainda não foi escolhido fica “a escolher”. Tudo que mexer
+     salva automaticamente neste aparelho.</p>
   <div class="placar" aria-live="polite">
     <div class="caixa"><b id="n-masc">0</b><span>masculinas / 13</span></div>
     <div class="caixa"><b id="n-fem">0</b><span>femininas / 13</span></div>
@@ -48,13 +58,15 @@
 
 <main>
   <div id="lista"></div>
+  <datalist id="modelos-aparelho"></datalist>
 
   <section class="ponte">
     <h2>Salvar para o aplicativo</h2>
-    <p>A escolha fica salva neste aparelho automaticamente. Para o app
-       nativo/configurações lerem a mesma escolha, exporte o JSON abaixo
-       (baixar ou copiar) e importe na ponte do aplicativo; para trazer
-       de volta, cole o JSON e toque em Importar.</p>
+    <p>A escolha fica salva neste aparelho automaticamente e é a fonte que
+       o motor de vozes da K-ONVERSA (<code>vozes/vozes.js</code>) lê ao
+       falar. Para o app nativo ler a mesma configuração, exporte o JSON
+       abaixo (baixar ou copiar) e importe na ponte do aplicativo; para
+       trazer de volta, cole o JSON e toque em Importar.</p>
     <div class="botoes">
       <button type="button" id="exportar">Exportar JSON</button>
       <button type="button" id="copiar">Copiar JSON</button>
@@ -64,10 +76,11 @@
   </section>
 </main>
 
-<p class="limite">Limite real: esta página mora no repositório da K-ONVERSA e não
-  muda sozinha as configurações nativas do Android. Quem abre esta tela é o
-  aplicativo KORVIL/K-ONVERSA, pelo botão “Vozes das IAs” nas configurações
-  dele; a prévia usa a voz pt-BR do próprio aparelho quando ela existe.</p>
+<p class="limite">Esta tela só abre dentro de <strong>Configurações especiais
+  &gt; Vozes das IAs</strong> do aplicativo — ela mora no repositório da
+  K-ONVERSA e não muda sozinha as configurações nativas do Android. Quem
+  abre a tela e aplica a escolha no aparelho é o aplicativo, pela ponte.
+  A prévia usa a voz pt-BR do próprio aparelho quando ela existe.</p>
 
 <script src="vozes-das-ias.js"></script>
 <script>
@@ -79,6 +92,7 @@
   var aviso = document.getElementById('aviso');
   var campoJson = document.getElementById('json');
   var perfisCentral = {}; // genero atual em vozes/vozes.json, so para mostrar
+  var botoesGenero = {};  // id -> {masculina:btn, feminina:btn, null:btn}
 
   function mostrarAviso(texto, alerta) {
     aviso.textContent = texto;
@@ -90,14 +104,69 @@
     document.getElementById('n-masc').textContent = c.masculinas;
     document.getElementById('n-fem').textContent = c.femininas;
     document.getElementById('n-falta').textContent = c.aEscolher;
-    var msgs = api.avisos(estado);
-    mostrarAviso(msgs.join(' '), c.passouMasculinas > 0 || c.passouFemininas > 0);
+    mostrarAviso(api.avisos(estado).join(' '), c.passouMasculinas > 0 || c.passouFemininas > 0);
     campoJson.value = JSON.stringify(api.paraJSON(estado), null, 2);
+  }
+
+  function salvarEAtualizar() {
+    api.salvar(estado);
+    atualizarPlacar();
+  }
+
+  function campoTexto(rotulo, valor, aoMexer, listaSugestoes) {
+    var wrap = document.createElement('div');
+    var lab = document.createElement('label');
+    lab.textContent = rotulo;
+    var input = document.createElement('input');
+    input.type = 'text';
+    input.value = valor || '';
+    if (listaSugestoes) input.setAttribute('list', listaSugestoes);
+    input.addEventListener('input', function () { aoMexer(input.value); salvarEAtualizar(); });
+    wrap.appendChild(lab);
+    wrap.appendChild(input);
+    return wrap;
+  }
+
+  function campoArea(rotulo, valor, aoMexer) {
+    var wrap = document.createElement('div');
+    var lab = document.createElement('label');
+    lab.textContent = rotulo;
+    var area = document.createElement('textarea');
+    area.value = valor || '';
+    area.addEventListener('input', function () { aoMexer(area.value); salvarEAtualizar(); });
+    wrap.appendChild(lab);
+    wrap.appendChild(area);
+    return wrap;
+  }
+
+  function campoFaixa(rotulo, valor, min, max, passo, aoMexer) {
+    var wrap = document.createElement('div');
+    var lab = document.createElement('label');
+    var texto = document.createElement('span');
+    texto.textContent = rotulo + ': ';
+    var numero = document.createElement('span');
+    numero.className = 'valor';
+    numero.textContent = Number(valor).toFixed(2);
+    lab.appendChild(texto);
+    lab.appendChild(numero);
+    var faixa = document.createElement('input');
+    faixa.type = 'range';
+    faixa.min = min; faixa.max = max; faixa.step = passo; faixa.value = valor;
+    faixa.addEventListener('input', function () {
+      numero.textContent = Number(faixa.value).toFixed(2);
+      aoMexer(parseFloat(faixa.value));
+      salvarEAtualizar();
+    });
+    wrap.appendChild(lab);
+    wrap.appendChild(faixa);
+    return wrap;
   }
 
   function desenhar() {
     lista.innerHTML = '';
+    botoesGenero = {};
     api.IAS.forEach(function (ia, i) {
+      var config = estado[ia.id];
       var caixa = document.createElement('div');
       caixa.className = 'ia';
 
@@ -115,16 +184,21 @@
 
       var botoes = document.createElement('div');
       botoes.className = 'botoes';
+      botoesGenero[ia.id] = {};
       [['masculina', 'Masculina'], ['feminina', 'Feminina'], [null, 'A escolher']].forEach(function (op) {
         var b = document.createElement('button');
         b.type = 'button';
         b.textContent = op[1];
-        b.setAttribute('aria-pressed', estado[ia.id] === op[0] ? 'true' : 'false');
+        b.setAttribute('aria-pressed', config.genero === op[0] ? 'true' : 'false');
         b.addEventListener('click', function () {
-          estado[ia.id] = op[0];
-          api.salvar(estado);
-          desenhar();
+          config.genero = op[0];
+          Object.keys(botoesGenero[ia.id]).forEach(function (k) {
+            botoesGenero[ia.id][k].setAttribute('aria-pressed', 'false');
+          });
+          b.setAttribute('aria-pressed', 'true');
+          salvarEAtualizar();
         });
+        botoesGenero[ia.id][String(op[0])] = b;
         botoes.appendChild(b);
       });
 
@@ -133,14 +207,69 @@
       ouvir.className = 'ouvir';
       ouvir.textContent = 'Ouvir prévia';
       ouvir.addEventListener('click', function () {
-        api.ouvirPrevia(ia, estado[ia.id], function (msg) { mostrarAviso(msg, false); });
+        api.ouvirPrevia(ia, config, function (msg) { mostrarAviso(msg, false); });
       });
       botoes.appendChild(ouvir);
-
       caixa.appendChild(botoes);
+
+      // Painelzinho de voz: tudo editavel, salvo automaticamente.
+      var painel = document.createElement('details');
+      var resumo = document.createElement('summary');
+      resumo.textContent = 'Painel de voz de ' + ia.nome;
+      painel.appendChild(resumo);
+
+      painel.appendChild(campoTexto('Nome', config.nome, function (v) { config.nome = v; }));
+      painel.appendChild(campoTexto('Nome do modelo de voz', config.modelo,
+        function (v) { config.modelo = v; }, 'modelos-aparelho'));
+      painel.appendChild(campoArea('Personalidade', config.personalidade,
+        function (v) { config.personalidade = v; }));
+
+      var wrapTimbre = document.createElement('div');
+      var labTimbre = document.createElement('label');
+      labTimbre.textContent = 'Timbre';
+      var selTimbre = document.createElement('select');
+      api.TIMBRES.forEach(function (t) {
+        var op = document.createElement('option');
+        op.value = t; op.textContent = t;
+        if (config.timbre === t) op.selected = true;
+        selTimbre.appendChild(op);
+      });
+      selTimbre.addEventListener('change', function () {
+        config.timbre = selTimbre.value;
+        salvarEAtualizar();
+      });
+      wrapTimbre.appendChild(labTimbre);
+      wrapTimbre.appendChild(selTimbre);
+      painel.appendChild(wrapTimbre);
+
+      painel.appendChild(campoFaixa('Grave/agudo (pitch)', config.pitch, 0.5, 1.5, 0.01,
+        function (v) { config.pitch = v; }));
+      painel.appendChild(campoFaixa('Velocidade (lento/rápido)', config.rate, 0.5, 1.5, 0.01,
+        function (v) { config.rate = v; }));
+      painel.appendChild(campoFaixa('Volume (baixo/alto)', config.volume, 0, 1, 0.01,
+        function (v) { config.volume = v; }));
+
+      caixa.appendChild(painel);
       lista.appendChild(caixa);
     });
     atualizarPlacar();
+  }
+
+  // Modelos de voz que o aparelho realmente tem, como sugestao no campo.
+  function listarModelos() {
+    if (!window.speechSynthesis) return;
+    var dl = document.getElementById('modelos-aparelho');
+    dl.innerHTML = '';
+    (speechSynthesis.getVoices() || []).forEach(function (v) {
+      var op = document.createElement('option');
+      op.value = v.name;
+      op.label = v.lang;
+      dl.appendChild(op);
+    });
+  }
+  listarModelos();
+  if (window.speechSynthesis && speechSynthesis.addEventListener) {
+    speechSynthesis.addEventListener('voiceschanged', listarModelos);
   }
 
   document.getElementById('exportar').addEventListener('click', function () {
@@ -158,14 +287,11 @@
 
   document.getElementById('copiar').addEventListener('click', function () {
     campoJson.select();
-    var feito = false;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(campoJson.value).then(function () {
         mostrarAviso('JSON copiado.', false);
       }, function () { mostrarAviso('Não consegui copiar sozinho: o texto está selecionado, copie na mão.', true); });
-      feito = true;
-    }
-    if (!feito) {
+    } else {
       try { document.execCommand('copy'); mostrarAviso('JSON copiado.', false); }
       catch (e) { mostrarAviso('Não consegui copiar sozinho: o texto está selecionado, copie na mão.', true); }
     }

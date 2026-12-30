@@ -28,9 +28,46 @@
     klone:      {nome:'K-LONE',      genero:'masculina',tom:0.84, velocidade:1.06, frase:'Eu sou o K-LONE, recrio sites e apps sem plágio.'}
   };
   var ORDEM=Object.keys(PERFIS);
+  // Ponte Vozes das IAs (Configuracoes especiais > Vozes das IAs, tela em
+  // vozes/vozes-das-ias/): a configuracao salva pelo dono no aparelho
+  // (localStorage, mesma chave da tela) e a fonte que este motor le ao
+  // falar. So dentro do repo konversa; as outras IAs so usam a voz
+  // configurada aqui. Sem configuracao salva, vale o perfil acima.
+  (function(){
+    try{
+      var salvo=window.localStorage&&localStorage.getItem('korvil.vozesDasIas.v1');
+      if(!salvo) return;
+      var dados=JSON.parse(salvo);
+      var vozes=(dados&&dados.vozes)||dados||{};
+      var mapa={kalma:'k-alma',kafortunado:'k-afortunado',ktp:'k-tp',sistemak:'sistema-k',
+        omega:'omega',kloja:'k-l',komfome:'k-omfome',kai:'k-a-i',sok:'s-o-k',kbd:'k-b-d',
+        kor:'k-o-r',alfa:'alfa',forja:'forja',konversa:'k-onversa',keditor:'k-editor',klone:'k-lone'};
+      function limitar(v,min,max,padrao){var n=parseFloat(v);return isFinite(n)?Math.min(max,Math.max(min,n)):padrao;}
+      Object.keys(mapa).forEach(function(chave){
+        var cfg=vozes[mapa[chave]], perfil=PERFIS[chave];
+        if(!cfg||!perfil) return;
+        if(typeof cfg==='string'){ if(cfg==='masculina'||cfg==='feminina') perfil.genero=cfg; return; }
+        if(cfg.genero==='masculina'||cfg.genero==='feminina') perfil.genero=cfg.genero;
+        if(typeof cfg.nome==='string'&&cfg.nome.trim()&&cfg.nome!==perfil.nome){
+          perfil.nome=cfg.nome; perfil.frase='Eu sou '+cfg.nome+'.';
+        }
+        if(typeof cfg.modelo==='string') perfil.modelo=cfg.modelo;
+        if(typeof cfg.personalidade==='string') perfil.personalidade=cfg.personalidade;
+        if(typeof cfg.timbre==='string') perfil.timbre=cfg.timbre;
+        perfil.tom=limitar(cfg.pitch,0.5,1.5,perfil.tom);
+        perfil.velocidade=limitar(cfg.rate,0.5,1.5,perfil.velocidade);
+        perfil.volume=limitar(cfg.volume,0,1,1);
+      });
+    }catch(e){/* configuracao ilegivel: segue com os perfis da Central */}
+  })();
   function escolherVoz(ia){
     if(!window.speechSynthesis) return null;
     var p=PERFIS[ia]; if(!p) return null;
+    if(p.modelo){
+      var doModelo=speechSynthesis.getVoices().filter(function(v){
+        return (v.name||'').toLowerCase().indexOf(String(p.modelo).toLowerCase())>=0;});
+      if(doModelo.length) return doModelo[0];
+    }
     var vs=speechSynthesis.getVoices().filter(function(v){return /^pt/i.test(v.lang)});
     if(!vs.length) vs=speechSynthesis.getVoices();
     if(!vs.length) return null;
@@ -48,7 +85,7 @@
     function dizer(){
       speechSynthesis.cancel();
       var u=new SpeechSynthesisUtterance(texto||p.frase);
-      u.lang='pt-BR'; u.pitch=p.tom; u.rate=p.velocidade;
+      u.lang='pt-BR'; u.pitch=p.tom; u.rate=p.velocidade; u.volume=(typeof p.volume==='number'?p.volume:1);
       var v=escolherVoz(ia); if(v) u.voice=v;
       speechSynthesis.speak(u);
     }
@@ -435,7 +472,7 @@
       try{
         if(u&&(!u.lang||/^pt/i.test(u.lang))){
           var p=PERFIS[ia];
-          u.lang='pt-BR'; u.pitch=p.tom; u.rate=p.velocidade;
+          u.lang='pt-BR'; u.pitch=p.tom; u.rate=p.velocidade; u.volume=(typeof p.volume==='number'?p.volume:1);
           var v=escolherVoz(ia); if(v) u.voice=v;
         }
       }catch(e){}
