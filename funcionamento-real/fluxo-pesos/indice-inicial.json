@@ -1,0 +1,1537 @@
+{
+  "versao": "2026-12-30.1",
+  "geradoEm": "2026-12-30T18:17:04.030792+00:00",
+  "sequencia": [
+    "alfa guarda e lembra",
+    "kai entende, decide e comanda",
+    "kbd monta logica e codigo",
+    "kor ve camera, tela e imagem",
+    "konversa fala, ouve e traduz",
+    "forja constroi e instala",
+    "omega executa e conclui",
+    "ktp treina todas",
+    "alfa aprende e atualiza os pesos"
+  ],
+  "mentalidade": [
+    "um dono por funcao, sem duplicar funcao, todas funcionando ao mesmo tempo combinadas",
+    "nunca apagar nem substituir versoes antigas; versao nova entra como arquivo novo",
+    "baixar arquivo completo e copiar codigo completo sempre visiveis, nunca travado",
+    "auto-save de tudo, sem botao de salvar",
+    "chaves e tokens so no cofre do aparelho, nunca em codigo, repo, download ou copia",
+    "nao mudar nada que KORVIL nao mandou mudar",
+    "so chamar de real o que foi testado; teste no aparelho dele e a prova",
+    "aprender com cada uso, ideia nova e correcao, atualizando indice, treino e pesos",
+    "nomes falados sem ponto nem traco: Kai, KBD, KOR, Sok, Kod"
+  ],
+  "repos": {
+    "alfa": {
+      "ia": "ALFA",
+      "funcao": "cerebro, memoria, fonte, backup e laboratorio",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "laboratorio/renderizador.html",
+        "prompt-master/",
+        "cerebro/",
+        "funcionamento-real/"
+      ]
+    },
+    "kai": {
+      "ia": "K-A.I",
+      "funcao": "pensamento, ideias e prompts, zero voz",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "prompt-master/index.html",
+        "funcionamento-real/"
+      ]
+    },
+    "kbd": {
+      "ia": "K-B.D",
+      "funcao": "logica, dados e codigo em todas as linguagens, incluindo K-O.D",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "versoes/interna/logica/",
+        "funcionamento-real/"
+      ]
+    },
+    "kor": {
+      "ia": "K-O.R",
+      "funcao": "cameras, imagens, visual e construcao",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "konversa": {
+      "ia": "K-ONVERSA",
+      "funcao": "toda voz, conversa, mensagens e pronuncia",
+      "arquivos": 103,
+      "bytes": 98428,
+      "pastas": {
+        "funcionamento-real": 103
+      },
+      "criacoes": [
+        "index.html (dicionario de pronuncia)",
+        "funcionamento-real/"
+      ]
+    },
+    "keditor": {
+      "ia": "K-EDITOR",
+      "funcao": "imagem e video",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "sok": {
+      "ia": "S.O.K",
+      "funcao": "sistema operacional, controla tudo",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "forja": {
+      "ia": "FORJA",
+      "funcao": "gera, cria, constroi e instala",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "k-onvertor/",
+        "funcionamento-real/"
+      ]
+    },
+    "omega": {
+      "ia": "OMEGA",
+      "funcao": "executa e conclui",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "sistemak": {
+      "ia": "SISTEMA K",
+      "funcao": "documentos e servicos",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "ktp": {
+      "ia": "K-TP",
+      "funcao": "treinamento personalizado e treina as IAs",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "versoes/interna/treinamento/",
+        "funcionamento-real/"
+      ]
+    },
+    "kafortunado": {
+      "ia": "K-AFORTUNADO",
+      "funcao": "financas e empreendedorismo",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "kalma": {
+      "ia": "K-ALMA",
+      "funcao": "saude e beleza",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "kloja": {
+      "ia": "K.L",
+      "funcao": "so vende, a loja",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "komfome": {
+      "ia": "K-OMFOME",
+      "funcao": "so comida",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "klone": {
+      "ia": "K-LONE",
+      "funcao": "clona e recria personalizado, sem plagio",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "kod": {
+      "ia": "K-O.D",
+      "funcao": "linguagem propria KORVIL",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "linguagem/",
+        "funcionamento-real/"
+      ]
+    }
+  },
+  "arquivos": [
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/README.md",
+      "tamanho": 308,
+      "sha": "aca1da819b0cdebbe30b8ef07b5d6472098add67",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/buscador-importador.js",
+      "tamanho": 264,
+      "sha": "83f196c83b012183e7d2240f83abe0f38124d41d",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/buscador-importador.py",
+      "tamanho": 805,
+      "sha": "68b6815f9864f4d84fd02c58f8c656702f48960f",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/compactacao.js",
+      "tamanho": 237,
+      "sha": "26e9c058fb61a097287f6cc7376ad23758b883bd",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/corretor-identificador.js",
+      "tamanho": 309,
+      "sha": "3455f69b1eda437fc5993fc07e3b5ea066878988",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/index.html",
+      "tamanho": 4037,
+      "sha": "c118f509691897c7bac645be8b5057efda68ebcf",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "pagina",
+      "extensao": "html",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/konector.js",
+      "tamanho": 205,
+      "sha": "a85d9946747a763a47bdc7aa5ce7963cd35ff4c0",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/manifesto.json",
+      "tamanho": 1909,
+      "sha": "e653b48fced7b83629f6a4a780e15c5994fccd7d",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/nucleo.js",
+      "tamanho": 2493,
+      "sha": "062922e2975e8f71d764b2da73f7327e1cab81f6",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/voz/falar-resposta.js",
+      "tamanho": 637,
+      "sha": "108e4872f0046ac4018a014d1e1e4f704d1f7131",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/voz/falar-resposta.py",
+      "tamanho": 397,
+      "sha": "ff28269f2b4834c2b42d18948672c95384fc332b",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/voz/falar-resposta.schema.json",
+      "tamanho": 183,
+      "sha": "16c3a181cd3b161e3245bf9ce93902d7985c2a09",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/voz/ouvir-fala.js",
+      "tamanho": 617,
+      "sha": "cf2b678d274d3f4d0c129393a4fe2818ee535391",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/voz/ouvir-fala.py",
+      "tamanho": 385,
+      "sha": "bfe8ec52a17a23e83b145984de81f36a7b0c4c59",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/voz/ouvir-fala.schema.json",
+      "tamanho": 179,
+      "sha": "c618ecf56d16a24e630cbdb944c45e005dbae779",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/voz/palavra-ativacao.js",
+      "tamanho": 647,
+      "sha": "4ff4b3ba3f76049c86c73690b3f591d95ef38440",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/voz/palavra-ativacao.py",
+      "tamanho": 403,
+      "sha": "abc627309051626d4baafd430d398b6a8b66835d",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/voz/palavra-ativacao.schema.json",
+      "tamanho": 185,
+      "sha": "9bba7e1ba091c8c69291a1d1ab47721b72825a3c",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/voz/parar-voz.js",
+      "tamanho": 612,
+      "sha": "fcc3433f125fdb1d307a83ee3a8e23ff75f6845f",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/voz/parar-voz.py",
+      "tamanho": 382,
+      "sha": "7161c5365cf5caf933253451581337897d0629cb",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/voz/parar-voz.schema.json",
+      "tamanho": 178,
+      "sha": "27bb11e6265909e81cff238ab7d43aad467dd1f8",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/voz/repetir-resposta.js",
+      "tamanho": 647,
+      "sha": "8ef5d30c76c6532083556643b9fa0b381e01ac05",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/voz/repetir-resposta.py",
+      "tamanho": 403,
+      "sha": "69bee0728744bd9356b4688447a4cd18caabf15c",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/voz/repetir-resposta.schema.json",
+      "tamanho": 185,
+      "sha": "6d224f967ce6e02e57c2b727ae4bdf910b82b76c",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/correcao/conferir-sentido.js",
+      "tamanho": 667,
+      "sha": "8c1d3fe10ff6ca1f869f15d7ad6e70debe4ba110",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/correcao/conferir-sentido.py",
+      "tamanho": 413,
+      "sha": "27e8dc7f855625300774a1155cde8613254acd25",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/correcao/conferir-sentido.schema.json",
+      "tamanho": 190,
+      "sha": "472d2e80a5a47ba100e687e4bc7a466b952c6d83",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/correcao/corrigir-gramatica.js",
+      "tamanho": 677,
+      "sha": "e87be6b78dc11a3829b43cbaf79337ccd5b36ae1",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/correcao/corrigir-gramatica.py",
+      "tamanho": 419,
+      "sha": "ecb34ecbf47d7987ee86418854d96aa3d462a3ac",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/correcao/corrigir-gramatica.schema.json",
+      "tamanho": 192,
+      "sha": "2e8cd093c24973897f22123b712ac9cc0dd1d0f7",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/correcao/corrigir-ortografia.js",
+      "tamanho": 682,
+      "sha": "971fab821812559f0c45d3763298059d31f9f05d",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/correcao/corrigir-ortografia.py",
+      "tamanho": 422,
+      "sha": "817f2887ad8003fe3e41eb878997e0aaa15ec564",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/correcao/corrigir-ortografia.schema.json",
+      "tamanho": 193,
+      "sha": "3e000f99016023d90799a41f09451d1b6f4eda39",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/correcao/corrigir-transcricao.js",
+      "tamanho": 687,
+      "sha": "7636657378922835e3ac0d278eeea77f0acc0db1",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/correcao/corrigir-transcricao.py",
+      "tamanho": 425,
+      "sha": "7e2c838c6b747d9bcbc3b7fc6bde9e5819b84614",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/correcao/corrigir-transcricao.schema.json",
+      "tamanho": 194,
+      "sha": "d1afc100812e7861667fe3c317da67e4dc6606d0",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/correcao/proteger-nomes-korvil.js",
+      "tamanho": 692,
+      "sha": "9d6adefb53e3b63865ccc2b6a3aca40744f60227",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/correcao/proteger-nomes-korvil.py",
+      "tamanho": 428,
+      "sha": "f93725624417a8db79e81bb39573445b9776050a",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/correcao/proteger-nomes-korvil.schema.json",
+      "tamanho": 195,
+      "sha": "704b7ad791f836807b37b0c3bef0171b011bcb98",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/conversa/conversar-texto.js",
+      "tamanho": 662,
+      "sha": "c88c10de36a198afe6d4c4eff4228a86494c36c7",
+      "dona": "konversa",
+      "combinadas": [
+        "kor"
+      ],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/conversa/conversar-texto.py",
+      "tamanho": 410,
+      "sha": "e71c84422e1705869b3001cb7e7ebbcbc331cf20",
+      "dona": "konversa",
+      "combinadas": [
+        "kor"
+      ],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/conversa/conversar-texto.schema.json",
+      "tamanho": 189,
+      "sha": "68c1b71661fc87cc822e3398fe85cfa0f13265ec",
+      "dona": "konversa",
+      "combinadas": [
+        "kor"
+      ],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/conversa/lembrar-contexto.js",
+      "tamanho": 667,
+      "sha": "4423cf1bcab543b4176a651eb63dbc03bdfd0235",
+      "dona": "konversa",
+      "combinadas": [
+        "alfa",
+        "kor"
+      ],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/conversa/lembrar-contexto.py",
+      "tamanho": 413,
+      "sha": "c417688ebc26bf29e6c9e234d8cfc2dc750535ed",
+      "dona": "konversa",
+      "combinadas": [
+        "alfa",
+        "kor"
+      ],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/conversa/lembrar-contexto.schema.json",
+      "tamanho": 190,
+      "sha": "7b6625e8d3b7a3054288add4eea807eb7c50e5cb",
+      "dona": "konversa",
+      "combinadas": [
+        "alfa",
+        "kor"
+      ],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/conversa/pronunciar-nomes.js",
+      "tamanho": 667,
+      "sha": "b9ab97e43d2ce19aca1cedcf73de604070294bf0",
+      "dona": "konversa",
+      "combinadas": [
+        "kor"
+      ],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/conversa/pronunciar-nomes.py",
+      "tamanho": 413,
+      "sha": "33c2296dae3d8b8e453ff6aea1b3402a362dd9b6",
+      "dona": "konversa",
+      "combinadas": [
+        "kor"
+      ],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/conversa/pronunciar-nomes.schema.json",
+      "tamanho": 190,
+      "sha": "46bc9389b9385d10eddccc1ad42472295ab55108",
+      "dona": "konversa",
+      "combinadas": [
+        "kor"
+      ],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/conversa/resumir-conversa.js",
+      "tamanho": 667,
+      "sha": "c91629873e698e4dc86a0d432e9a7cd31536abfe",
+      "dona": "konversa",
+      "combinadas": [
+        "kor"
+      ],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/conversa/resumir-conversa.py",
+      "tamanho": 413,
+      "sha": "4f49763c44ba9b541da6840d908217b192f1fd59",
+      "dona": "konversa",
+      "combinadas": [
+        "kor"
+      ],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/conversa/resumir-conversa.schema.json",
+      "tamanho": 190,
+      "sha": "b65ac56a71ffbbb2e0f4b1ba7cd2fee0109eefaf",
+      "dona": "konversa",
+      "combinadas": [
+        "kor"
+      ],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/conversa/traduzir.js",
+      "tamanho": 627,
+      "sha": "380a96e3452e79ec9dcf6b50804f587ff28efd2e",
+      "dona": "konversa",
+      "combinadas": [
+        "kor"
+      ],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/conversa/traduzir.py",
+      "tamanho": 389,
+      "sha": "1b007317e0ebea7b38fcd939ebc832ae2458c8bc",
+      "dona": "konversa",
+      "combinadas": [
+        "kor"
+      ],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/conversa/traduzir.schema.json",
+      "tamanho": 182,
+      "sha": "e272ae2d371877f988ce28b62ca5b9ea9f393fac",
+      "dona": "konversa",
+      "combinadas": [
+        "kor"
+      ],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/comunicacao/agenda-contato.js",
+      "tamanho": 669,
+      "sha": "a4828ee5fc5cb2810aff273a2d83bb7811f607ee",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/comunicacao/agenda-contato.py",
+      "tamanho": 413,
+      "sha": "523b4ccefe957e1113429ee6d7f3ad56e02a139a",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/comunicacao/agenda-contato.schema.json",
+      "tamanho": 191,
+      "sha": "00ad4dd70fd54ea796ef351b1840ee989b066a9d",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/comunicacao/aviso-prioritario.js",
+      "tamanho": 684,
+      "sha": "0ca6001cf2427b3d22cf173bf2a677543df8c6fc",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/comunicacao/aviso-prioritario.py",
+      "tamanho": 422,
+      "sha": "342cb050c925811e024937ea5192ffbafaae72e3",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/comunicacao/aviso-prioritario.schema.json",
+      "tamanho": 194,
+      "sha": "291038dc62ace4f4ef71b94bcf05aee941222e43",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/comunicacao/fila-mensagens.js",
+      "tamanho": 669,
+      "sha": "069c0ca333656dfca1ebf370978d5167143d236c",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/comunicacao/fila-mensagens.py",
+      "tamanho": 413,
+      "sha": "6c7d7b9beed3b07b21046979a368cc5eb3551297",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/comunicacao/fila-mensagens.schema.json",
+      "tamanho": 191,
+      "sha": "8213bda5936aa78e0583bd669e8c2d0428a2cd71",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/comunicacao/montar-mensagem.js",
+      "tamanho": 674,
+      "sha": "c2dc1ce16630be6a654f67837a6a224cc342b7e7",
+      "dona": "konversa",
+      "combinadas": [
+        "forja"
+      ],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/comunicacao/montar-mensagem.py",
+      "tamanho": 416,
+      "sha": "f38383e66cdf808313d5eaecd1f6e859257f322c",
+      "dona": "konversa",
+      "combinadas": [
+        "forja"
+      ],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/comunicacao/montar-mensagem.schema.json",
+      "tamanho": 192,
+      "sha": "6e65e4f6e62ae1554b098b82d53aa6a8d094e010",
+      "dona": "konversa",
+      "combinadas": [
+        "forja"
+      ],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/comunicacao/preparar-ligacao.js",
+      "tamanho": 679,
+      "sha": "f339ba4f6b369ac7f3c3f58211aadb7b484bcd84",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/comunicacao/preparar-ligacao.py",
+      "tamanho": 419,
+      "sha": "e8d4ebcdbc05c8715d43ab59553f30e75f750edc",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/modulos/comunicacao/preparar-ligacao.schema.json",
+      "tamanho": 193,
+      "sha": "36198ad4097efce39d2e30f1e13491abf3e69f81",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/testes/comunicacao-agenda-contato.md",
+      "tamanho": 163,
+      "sha": "46c4afb0b898539aecd5218430eb9f928a93924c",
+      "dona": "sistemak",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/testes/comunicacao-aviso-prioritario.md",
+      "tamanho": 169,
+      "sha": "c918d89c603b794e600a1fb62e2a2f0c37c2ec7c",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/testes/comunicacao-fila-mensagens.md",
+      "tamanho": 163,
+      "sha": "70d29e8fde73047269822f602abf12c1aaaf52a1",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/testes/comunicacao-montar-mensagem.md",
+      "tamanho": 165,
+      "sha": "d99f45ce0c2ea3acfa6e641910cf41eb3dab9579",
+      "dona": "konversa",
+      "combinadas": [
+        "forja"
+      ],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/testes/comunicacao-preparar-ligacao.md",
+      "tamanho": 167,
+      "sha": "81554f0cace92049fddaff9bd036cc22849d1171",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/testes/conversa-conversar-texto.md",
+      "tamanho": 165,
+      "sha": "13f859ae96898e42352421c39cc91b05b50a107b",
+      "dona": "konversa",
+      "combinadas": [
+        "kor"
+      ],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/testes/conversa-lembrar-contexto.md",
+      "tamanho": 167,
+      "sha": "43cb97227d97921c610f4e6575f04ef09f09085d",
+      "dona": "konversa",
+      "combinadas": [
+        "alfa",
+        "kor"
+      ],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/testes/conversa-pronunciar-nomes.md",
+      "tamanho": 167,
+      "sha": "ae9614ad7de437ccac738b812ea6a85858e842a0",
+      "dona": "konversa",
+      "combinadas": [
+        "kor"
+      ],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/testes/conversa-resumir-conversa.md",
+      "tamanho": 167,
+      "sha": "5f6284928125ed7253e26b93ceef4c6d66458f07",
+      "dona": "konversa",
+      "combinadas": [
+        "kor"
+      ],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/testes/conversa-traduzir.md",
+      "tamanho": 151,
+      "sha": "e27ff30e6448c25ff6ac0287fd7e45dfde468a24",
+      "dona": "konversa",
+      "combinadas": [
+        "kor"
+      ],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/testes/correcao-conferir-sentido.md",
+      "tamanho": 167,
+      "sha": "0fc95953ed4dfc31c92131ea92c7dd5ef1de3a86",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/testes/correcao-corrigir-gramatica.md",
+      "tamanho": 171,
+      "sha": "98d21efc3a8131d97d4876f1bb58c29342e7533b",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/testes/correcao-corrigir-ortografia.md",
+      "tamanho": 173,
+      "sha": "9154fa58075524752016a24f6c509689882deaa8",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/testes/correcao-corrigir-transcricao.md",
+      "tamanho": 175,
+      "sha": "569caf46a50d06565055385504086a841b8cee26",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/testes/correcao-proteger-nomes-korvil.md",
+      "tamanho": 177,
+      "sha": "015729f206ca0fc77c1e3647844d516984edc018",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/testes/voz-falar-resposta.md",
+      "tamanho": 163,
+      "sha": "e8f56db8a1f539870d080209446c57b1358925b2",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/testes/voz-ouvir-fala.md",
+      "tamanho": 155,
+      "sha": "7ed1aed8208327b2ed6263d1eacae5135a1bcadf",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/testes/voz-palavra-ativacao.md",
+      "tamanho": 167,
+      "sha": "14d30ec238598cb5791e89aaf0723a167d51c2c0",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/testes/voz-parar-voz.md",
+      "tamanho": 153,
+      "sha": "7fa9f06ae8f156d5faff77ecaa1127e6bd406937",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/testes/voz-repetir-resposta.md",
+      "tamanho": 167,
+      "sha": "366c75fee12b19c2a31df8cc57003420a2a18e73",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/reconhecimento-geral/README.md",
+      "tamanho": 837,
+      "sha": "193622e352301b7c583f01d20d1e20aa42859f52",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/reconhecimento-geral/cerebro-aprendizado.js",
+      "tamanho": 1503,
+      "sha": "d8872329be8f417d48420ac08ae3e45d090de627",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/reconhecimento-geral/cerebro-aprendizado.py",
+      "tamanho": 934,
+      "sha": "f4020ad7a6a91c4adf7f46bde01719dbae5350ee",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/reconhecimento-geral/identificador-intencao.js",
+      "tamanho": 1212,
+      "sha": "51bb1e1e50281fc4ef37bde36dc9f1ce2ebd0386",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/reconhecimento-geral/identificador-intencao.py",
+      "tamanho": 1078,
+      "sha": "eab2cae7d43f0273fc9a8974208535e4c3b7a6d5",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/reconhecimento-geral/index.html",
+      "tamanho": 12930,
+      "sha": "3d9ec2631cb61a56074abeb8cbdf5ef428038ec7",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "pagina",
+      "extensao": "html",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/reconhecimento-geral/indice-criacoes.json",
+      "tamanho": 3618,
+      "sha": "a74e6c3bc06791ff8a68b6487985b00339db4db0",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/reconhecimento-geral/kod-konector-tempo-real.js",
+      "tamanho": 1843,
+      "sha": "8f178bf4f87b2cb549715c3bbb5a67d0396cf1ec",
+      "dona": "kod",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/reconhecimento-geral/manifesto-aprendizado.json",
+      "tamanho": 4815,
+      "sha": "e5895821387d16b7cdd0fe558a0ff1855d0f5624",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/reconhecimento-geral/manifesto-reconhecimento.json",
+      "tamanho": 2427,
+      "sha": "19e7ec6b7639f68e0116d5afdcd79c9ad0340991",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/reconhecimento-geral/mapa-geral.js",
+      "tamanho": 12647,
+      "sha": "042192dc6ee4e343cf6eaa66efee886776a723df",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/reconhecimento-geral/mapa-geral.json",
+      "tamanho": 12627,
+      "sha": "0554b110dc7e015fbcef27788fb985d3b6d34a66",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/reconhecimento-geral/teste-reconhecimento.mjs",
+      "tamanho": 570,
+      "sha": "2d146d226b6619bd897ab5c36cddc15fe2fc9cc8",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "mjs",
+      "conteudoLido": false
+    },
+    {
+      "repo": "konversa",
+      "caminho": "funcionamento-real/reconhecimento-geral/treinamento-da-ia.json",
+      "tamanho": 2304,
+      "sha": "71a9661297597cec13f9f4416a55bd14f7a7bf61",
+      "dona": "konversa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    }
+  ],
+  "funcoes": [],
+  "criacoes": [
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "laboratorio/renderizador.html"
+    },
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "prompt-master/"
+    },
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "cerebro/"
+    },
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kai",
+      "dona": "kai",
+      "caminho": "prompt-master/index.html"
+    },
+    {
+      "repo": "kai",
+      "dona": "kai",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kbd",
+      "dona": "kbd",
+      "caminho": "versoes/interna/logica/"
+    },
+    {
+      "repo": "kbd",
+      "dona": "kbd",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kor",
+      "dona": "kor",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "konversa",
+      "dona": "konversa",
+      "caminho": "index.html (dicionario de pronuncia)"
+    },
+    {
+      "repo": "konversa",
+      "dona": "konversa",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "keditor",
+      "dona": "keditor",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "sok",
+      "dona": "sok",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "forja",
+      "dona": "forja",
+      "caminho": "k-onvertor/"
+    },
+    {
+      "repo": "forja",
+      "dona": "forja",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "omega",
+      "dona": "omega",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "sistemak",
+      "dona": "sistemak",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "ktp",
+      "dona": "ktp",
+      "caminho": "versoes/interna/treinamento/"
+    },
+    {
+      "repo": "ktp",
+      "dona": "ktp",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kafortunado",
+      "dona": "kafortunado",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kalma",
+      "dona": "kalma",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kloja",
+      "dona": "kloja",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "komfome",
+      "dona": "komfome",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "klone",
+      "dona": "klone",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kod",
+      "dona": "kod",
+      "caminho": "linguagem/"
+    },
+    {
+      "repo": "kod",
+      "dona": "kod",
+      "caminho": "funcionamento-real/"
+    }
+  ],
+  "resumo": {
+    "repositorios": 17,
+    "arquivos": 103,
+    "funcoes": 0,
+    "criacoes": 26,
+    "conteudosLidos": 0
+  },
+  "nota": "Indice inicial gerado do que ja e conhecido deste repositorio e das criacoes das 17 IAs. Ao abrir a pagina, o indexador le a arvore real dos 17 repositorios e atualiza este entendimento automaticamente."
+}
