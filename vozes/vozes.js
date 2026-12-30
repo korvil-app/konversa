@@ -67,11 +67,6 @@
         perfil.enfase=limitar(cfg.enfase,0,1,0.3);
         if(typeof cfg.pronunciaNome==='string') perfil.pronunciaNome=cfg.pronunciaNome;
         if(typeof cfg.saudacao==='string') perfil.saudacao=cfg.saudacao;
-        perfil.bipLigado=cfg.bipLigado!==false;
-        perfil.bipVolume=limitar(cfg.bipVolume,0,1,0.25);
-        perfil.bipFrequencia=limitar(cfg.bipFrequencia,200,2400,880);
-        perfil.bipDuracaoMs=limitar(cfg.bipDuracaoMs,40,800,140);
-        if(typeof cfg.bipOnda==='string') perfil.bipOnda=cfg.bipOnda;
         if(typeof cfg.sotaque==='string') perfil.sotaque=cfg.sotaque;
         if(typeof cfg.idadeVoz==='string') perfil.idadeVoz=cfg.idadeVoz;
         if(typeof cfg.tipoVoz==='string') perfil.tipoVoz=cfg.tipoVoz;
@@ -117,41 +112,28 @@
   }
   function ajustesDe(p){
     var pitch=p.tom,rate=p.velocidade,volume=(typeof p.volume==='number'?p.volume:1);
-    var timbre={suave:[-0.05,-0.05,-0.1],firme:[-0.08,0,0.05],grave:[-0.25,-0.05,0],agudo:[0.25,0.05,0],
-      claro:[0.05,0.01,0.02],leve:[0.07,0.03,-0.02],quente:[-0.1,-0.08,0],jovem:[0.18,0.08,0],maduro:[-0.15,-0.08,0]}[p.timbre];
+    var timbre={suave:[-0.16,-0.16,-0.32],firme:[-0.26,0,0.16],grave:[-0.8,-0.16,0],agudo:[0.8,0.16,0],
+      claro:[0.16,0.03,0.06],leve:[0.22,0.1,-0.06],quente:[-0.32,-0.26,0],jovem:[0.58,0.26,0],maduro:[-0.48,-0.26,0]}[p.timbre];
     if(timbre){pitch+=timbre[0];rate+=timbre[1];volume+=timbre[2];}
-    var estilo={calmo:[-0.05,-0.15,-0.1],animado:[0.12,0.15,0.05],firme:[-0.08,0.02,0.05],
-      sussurro:[-0.15,-0.2,-0.55],robotico:[0,-0.12,0],narrador:[-0.05,-0.1,0]}[p.estilo];
+    var estilo={calmo:[-0.16,-0.48,-0.32],animado:[0.38,0.48,0.16],firme:[-0.26,0.06,0.16],
+      sussurro:[-0.48,-0.64,-1.76],robotico:[0,-0.38,0],narrador:[-0.16,-0.32,0]}[p.estilo];
     if(estilo){pitch+=estilo[0];rate+=estilo[1];volume+=estilo[2];}
-    var sotaque={brasil:[0,0,0],'sao-paulo':[0.01,0.03,0],rio:[0.03,0.02,0],nordeste:[0.04,0.05,0.02],sul:[-0.02,-0.02,0],minas:[-0.01,-0.04,-0.02],portugal:[-0.03,0.04,0]}[p.sotaque];
+    var sotaque={brasil:[0,0,0],'sao-paulo':[0.03,0.1,0],rio:[0.1,0.06,0],nordeste:[0.13,0.16,0.06],sul:[-0.06,-0.06,0],minas:[-0.03,-0.13,-0.06],portugal:[-0.1,0.13,0]}[p.sotaque];
     if(sotaque){pitch+=sotaque[0];rate+=sotaque[1];volume+=sotaque[2];}
-    var idade={crianca:[0.28,0.08,-0.05],jovem:[0.12,0.05,0],adulto:[0,0,0],maduro:[-0.1,-0.05,0],idoso:[-0.16,-0.14,-0.05]}[p.idadeVoz];
+    var idade={crianca:[0.9,0.26,-0.16],jovem:[0.38,0.16,0],adulto:[0,0,0],maduro:[-0.32,-0.16,0],idoso:[-0.51,-0.45,-0.16]}[p.idadeVoz];
     if(idade){pitch+=idade[0];rate+=idade[1];volume+=idade[2];}
-    var emocao={alegre:[0.08,0.06,0.05],calma:[-0.04,-0.1,-0.08],seria:[-0.07,-0.03,0.02],carinhosa:[0.03,-0.08,-0.12],animada:[0.12,0.14,0.08],preocupada:[0.05,0.08,-0.03]}[p.emocao];
+    var emocao={alegre:[0.26,0.19,0.16],calma:[-0.13,-0.32,-0.26],seria:[-0.22,-0.1,0.06],carinhosa:[0.1,-0.26,-0.38],animada:[0.38,0.45,0.26],preocupada:[0.16,0.26,-0.1]}[p.emocao];
     if(emocao){pitch+=emocao[0];rate+=emocao[1];volume+=emocao[2];}
-    var ritmo={conversando:[0,0],constante:[0,0],pausado:[-0.02,-0.14],rapido:[0.03,0.16],'contando-historia':[-0.03,-0.08]}[p.ritmo];
+    var ritmo={conversando:[0,0],constante:[0,0],pausado:[-0.06,-0.45],rapido:[0.1,0.51],'contando-historia':[-0.1,-0.26]}[p.ritmo];
     if(ritmo){pitch+=ritmo[0];rate+=ritmo[1];}
-    var presenca={perto:[-0.03,-0.03,-0.18],longe:[0.02,0.02,-0.35],sussurro:[-0.12,-0.16,-0.6],palco:[0.03,-0.02,0.12]}[p.presenca];
+    var presenca={perto:[-0.1,-0.1,-0.58],longe:[0.06,0.06,-1.12],sussurro:[-0.38,-0.51,-1.92],palco:[0.1,-0.06,0.38]}[p.presenca];
     if(presenca){pitch+=presenca[0];rate+=presenca[1];volume+=presenca[2];}
     function num(v,padrao){return typeof v==='number'&&isFinite(v)?v:padrao;}
-    rate+=(num(p.clareza,0.55)-0.55)*-0.18;
-    pitch+=(num(p.energia,0.55)-0.55)*0.16; rate+=(num(p.energia,0.55)-0.55)*0.22; volume+=(num(p.energia,0.55)-0.55)*0.18;
-    pitch+=(num(p.suavidade,0.45)-0.45)*-0.1; rate+=(num(p.suavidade,0.45)-0.45)*-0.12; volume+=(num(p.suavidade,0.45)-0.45)*-0.16;
+    rate+=(num(p.clareza,0.55)-0.55)*-0.55;
+    pitch+=(num(p.energia,0.55)-0.55)*0.55; rate+=(num(p.energia,0.55)-0.55)*0.75; volume+=(num(p.energia,0.55)-0.55)*0.55;
+    pitch+=(num(p.suavidade,0.45)-0.45)*-0.4; rate+=(num(p.suavidade,0.45)-0.45)*-0.45; volume+=(num(p.suavidade,0.45)-0.45)*-0.55;
     function lim(v,a,b){return Math.min(b,Math.max(a,v));}
-    return {pitch:lim(pitch,0.1,2),rate:lim(rate,0.3,2.5),volume:lim(volume,0,1)};
-  }
-  function bipDe(p,depois){
-    if(p.bipLigado===false){depois();return;}
-    try{
-      var AC=window.AudioContext||window.webkitAudioContext; if(!AC){depois();return;}
-      var ctx=bipDe.ctx||(bipDe.ctx=new AC()); if(ctx.state==='suspended')ctx.resume();
-      var osc=ctx.createOscillator(),g=ctx.createGain();
-      osc.type=['sine','square','triangle','sawtooth'].indexOf(p.bipOnda)>=0?p.bipOnda:'sine';
-      osc.frequency.value=p.bipFrequencia||880; g.gain.value=(typeof p.bipVolume==='number'?p.bipVolume:0.25);
-      osc.connect(g); g.connect(ctx.destination);
-      var dur=p.bipDuracaoMs||140; osc.start(); osc.stop(ctx.currentTime+dur/1000);
-      setTimeout(depois,dur+60);
-    }catch(e){depois();}
+    return {pitch:lim(pitch,0.35,1.85),rate:lim(rate,0.3,2.5),volume:lim(volume,0,1)};
   }
   function falar(ia,texto){
     var p=PERFIS[ia]; if(!p||!window.speechSynthesis) return false;
@@ -183,15 +165,15 @@
         var nat=typeof p.naturalidade==='number'?p.naturalidade:0.7;
         var variacao=p.ritmo==='constante'?0:nat;
         u.lang=p.sotaque==='portugal'?'pt-PT':(p.idioma||'pt-BR');
-        u.pitch=Math.min(2,Math.max(0.1,base.pitch+enf*0.3*ent+(t.perg?0.14*ent:0)+Math.cos(indice*1.3)*variacao*0.018));
-        u.rate=Math.min(2.5,Math.max(0.3,(base.rate+enf*0.1)*(1+Math.sin(indice*1.7+0.6)*variacao*0.035)));
-        u.volume=Math.min(1,Math.max(0,base.volume+enf*0.15));
+        u.pitch=Math.min(2,Math.max(0.1,base.pitch+enf*0.85*ent+(t.perg?0.45*ent:0)+Math.cos(indice*1.3)*variacao*0.09));
+        u.rate=Math.min(2.5,Math.max(0.3,(base.rate+enf*0.35)*(1+Math.sin(indice*1.7+0.6)*variacao*0.14)));
+        u.volume=Math.min(1,Math.max(0,base.volume+enf*0.355));
         if(voz) u.voice=voz;
         u.onend=function(){var respiro=(typeof p.naturalidade==='number'?p.naturalidade:0.7)*(p.ritmo==='pausado'?260:p.ritmo==='contando-historia'?180:90);setTimeout(proximo,(t.pausa||0)+respiro);};
         u.onerror=u.onend;
         speechSynthesis.speak(u);
       }
-      setTimeout(function(){bipDe(p,proximo);},p.pausaInicialMs||0);
+      setTimeout(proximo,p.pausaInicialMs||0);
     }
     if(!speechSynthesis.getVoices().length&&speechSynthesis.addEventListener){
       var feito=false;

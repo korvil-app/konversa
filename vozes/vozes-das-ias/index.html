@@ -49,7 +49,7 @@
      Quem ainda não foi escolhido fica “a escolher”. Tudo que mexer
      salva automaticamente neste aparelho e volta reconhecido ao abrir de novo.
      No painel de cada IA: voz exata do aparelho, idioma/sotaque, estilo,
-     pausas, ênfase, bip, saudação, frase de teste, timbre, sotaque, idade e tipo da voz, naturalidade/respiração, emoção, clareza, energia, suavidade, entonação, ritmo, presença, expressões humanas e dicionário de pronúncia — sempre voz natural, parecendo humano.</p>
+     pausas, ênfase, saudação, frase de teste, timbre, sotaque, idade e tipo da voz, naturalidade/respiração, emoção, clareza, energia, suavidade, entonação, ritmo, presença, expressões humanas e dicionário de pronúncia — sempre voz natural, parecendo humano.</p>
   <div class="placar" aria-live="polite">
     <div class="caixa"><b id="n-masc">0</b><span>masculinas / 13</span></div>
     <div class="caixa"><b id="n-fem">0</b><span>femininas / 13</span></div>
@@ -170,7 +170,7 @@
     clearTimeout(timerPrevia);
     timerPrevia = setTimeout(function () {
       api.ouvirPrevia(ia, config, function (msg) { mostrarAviso(msg, false); });
-    }, 800);
+    }, 250);
   }
 
   function campoSelecao(rotulo, valor, opcoes, aoMexer) {
@@ -287,7 +287,7 @@
       function faixaPrevia(rotulo, valor, min, max, passo, aplicar) {
         return campoFaixa(rotulo, valor, min, max, passo, function (v) { aplicar(v); previaAoMudar(ia, config); });
       }
-      painel.appendChild(faixaPrevia('Grave/agudo fino (pitch)', config.pitch, 0.1, 2, 0.01,
+      painel.appendChild(faixaPrevia('Grave/agudo fino (pitch)', config.pitch, 0.35, 1.85, 0.01,
         function (v) { config.pitch = v; }));
       painel.appendChild(faixaPrevia('Velocidade (lento/rápido)', config.rate, 0.3, 2.5, 0.01,
         function (v) { config.rate = v; }));
@@ -295,7 +295,7 @@
         function (v) { config.volume = v; }));
 
       // Mais personalizacao de verdade, sem API: voz exata do aparelho,
-      // idioma/sotaque, estilo, pausas, enfase, bip e frases proprias.
+      // idioma/sotaque, estilo, pausas, enfase e frases proprias.
       var vozesAparelho = [['', 'Automática pelo gênero/idioma']];
       if (window.speechSynthesis) {
         (speechSynthesis.getVoices() || []).forEach(function (v) {
@@ -330,17 +330,6 @@
         function (v) { config.saudacao = v; }));
       painel.appendChild(campoArea('Frase de teste própria (vazia = saudação + nome + personalidade)', config.fraseTeste,
         function (v) { config.fraseTeste = v; }));
-      painel.appendChild(campoLiga('Bip ao chamar / antes de falar', config.bipLigado,
-        function (v) { config.bipLigado = v; previaAoMudar(ia, config); }));
-      painel.appendChild(faixaPrevia('Volume do bip', config.bipVolume, 0, 1, 0.01,
-        function (v) { config.bipVolume = v; }));
-      painel.appendChild(faixaPrevia('Tom do bip (Hz, grave/agudo)', config.bipFrequencia, 200, 2400, 10,
-        function (v) { config.bipFrequencia = v; }));
-      painel.appendChild(faixaPrevia('Duração do bip (ms)', config.bipDuracaoMs, 40, 800, 10,
-        function (v) { config.bipDuracaoMs = v; }));
-      painel.appendChild(campoSelecao('Som do bip', config.bipOnda,
-        [['sine', 'Suave'], ['triangle', 'Redondo'], ['square', 'Quadrado'], ['sawtooth', 'Áspero']],
-        function (v) { config.bipOnda = v; previaAoMudar(ia, config); }));
       painel.appendChild(campoLiga('Prévia automática ao mudar os ajustes', config.previaAutomatica,
         function (v) { config.previaAutomatica = v; }));
 

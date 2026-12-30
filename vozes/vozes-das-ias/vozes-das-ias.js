@@ -74,7 +74,6 @@
   var ESTILOS = ['normal', 'calmo', 'animado', 'firme', 'sussurro', 'robotico', 'narrador'];
   var MODOS = ['voz-e-texto', 'so-voz', 'so-texto'];
   var IDIOMAS = ['pt-BR', 'pt-PT', 'en-US', 'en-GB', 'es-ES', 'es-MX', 'fr-FR', 'it-IT', 'de-DE', 'ja-JP'];
-  var ONDAS_BIP = ['sine', 'square', 'triangle', 'sawtooth'];
 
   function limitar(v, min, max, padrao) {
     var n = typeof v === 'number' ? v : parseFloat(v);
@@ -104,11 +103,6 @@
       fraseTeste: '',
       pronunciaNome: '',
       saudacao: 'Estou ouvindo, Criador.',
-      bipLigado: true,
-      bipVolume: 0.25,
-      bipFrequencia: 880,
-      bipDuracaoMs: 140,
-      bipOnda: 'sine',
       previaAutomatica: true,
       sotaque: 'neutro',
       idadeVoz: ia.id === 'sistema-k' ? 'jovem' : 'adulto',
@@ -164,11 +158,6 @@
           if (typeof v.fraseTeste === 'string') c.fraseTeste = v.fraseTeste;
           if (typeof v.pronunciaNome === 'string') c.pronunciaNome = v.pronunciaNome;
           if (typeof v.saudacao === 'string') c.saudacao = v.saudacao;
-          if (typeof v.bipLigado === 'boolean') c.bipLigado = v.bipLigado;
-          c.bipVolume = limitar(v.bipVolume, 0, 1, c.bipVolume);
-          c.bipFrequencia = limitar(v.bipFrequencia, 200, 2400, c.bipFrequencia);
-          c.bipDuracaoMs = limitar(v.bipDuracaoMs, 40, 800, c.bipDuracaoMs);
-          if (ONDAS_BIP.indexOf(v.bipOnda) >= 0) c.bipOnda = v.bipOnda;
           if (typeof v.previaAutomatica === 'boolean') c.previaAutomatica = v.previaAutomatica;
           if (SOTAQUES.indexOf(v.sotaque) >= 0) c.sotaque = v.sotaque;
           if (IDADES_VOZ.indexOf(v.idadeVoz) >= 0) c.idadeVoz = v.idadeVoz;
@@ -241,11 +230,6 @@
         fraseTeste: c.fraseTeste,
         pronunciaNome: c.pronunciaNome,
         saudacao: c.saudacao,
-        bipLigado: c.bipLigado,
-        bipVolume: c.bipVolume,
-        bipFrequencia: c.bipFrequencia,
-        bipDuracaoMs: c.bipDuracaoMs,
-        bipOnda: c.bipOnda,
         previaAutomatica: c.previaAutomatica,
         sotaque: c.sotaque,
         idadeVoz: c.idadeVoz,
@@ -344,42 +328,25 @@
       if (aoAvisar) aoAvisar(ia.nome + ' ainda está a escolher: toque em Masculina ou Feminina antes de ouvir.');
       return false;
     }
-    function bip(depois) {
-      if (!config.bipLigado) { depois(); return; }
-      try {
-        var AC = global.AudioContext || global.webkitAudioContext;
-        if (!AC) { depois(); return; }
-        var ctx = bip.ctx || (bip.ctx = new AC());
-        if (ctx.state === 'suspended') ctx.resume();
-        var osc = ctx.createOscillator(), ganho = ctx.createGain();
-        osc.type = ONDAS_BIP.indexOf(config.bipOnda) >= 0 ? config.bipOnda : 'sine';
-        osc.frequency.value = limitar(config.bipFrequencia, 200, 2400, 880);
-        ganho.gain.value = limitar(config.bipVolume, 0, 1, 0.25);
-        osc.connect(ganho); ganho.connect(ctx.destination);
-        var dur = limitar(config.bipDuracaoMs, 40, 800, 140);
-        osc.start(); osc.stop(ctx.currentTime + dur / 1000);
-        setTimeout(depois, dur + 60);
-      } catch (e) { depois(); }
-    }
     function ajustes() {
       var pitch = limitar(config.pitch, 0.1, 2, 1), rate = limitar(config.rate, 0.3, 2.5, 1),
           volume = limitar(config.volume, 0, 1, 1);
-      var timbre = { suave: [-0.05, -0.05, -0.1], firme: [-0.08, 0, 0.05], grave: [-0.25, -0.05, 0],
-        agudo: [0.25, 0.05, 0], claro: [0.05, 0.01, 0.02], leve: [0.07, 0.03, -0.02], quente: [-0.1, -0.08, 0],
-        jovem: [0.18, 0.08, 0], maduro: [-0.15, -0.08, 0] }[config.timbre];
+      var timbre = { suave: [-0.16, -0.16, -0.32], firme: [-0.26, 0, 0.16], grave: [-0.8, -0.16, 0],
+        agudo: [0.8, 0.16, 0], claro: [0.16, 0.03, 0.06], leve: [0.22, 0.1, -0.06], quente: [-0.32, -0.26, 0],
+        jovem: [0.58, 0.26, 0], maduro: [-0.48, -0.26, 0] }[config.timbre];
       if (timbre) { pitch += timbre[0]; rate += timbre[1]; volume += timbre[2]; }
-      var estilo = { calmo: [-0.05, -0.15, -0.1], animado: [0.12, 0.15, 0.05], firme: [-0.08, 0.02, 0.05],
-        sussurro: [-0.15, -0.2, -0.55], robotico: [0, -0.12, 0], narrador: [-0.05, -0.1, 0] }[config.estilo];
+      var estilo = { calmo: [-0.16, -0.48, -0.32], animado: [0.38, 0.48, 0.16], firme: [-0.26, 0.06, 0.16],
+        sussurro: [-0.48, -0.64, -1.76], robotico: [0, -0.38, 0], narrador: [-0.16, -0.32, 0] }[config.estilo];
       if (estilo) { pitch += estilo[0]; rate += estilo[1]; volume += estilo[2]; }
-      var sotaque = { brasil: [0, 0, 0], 'sao-paulo': [0.01, 0.03, 0], rio: [0.03, 0.02, 0], nordeste: [0.04, 0.05, 0.02], sul: [-0.02, -0.02, 0], minas: [-0.01, -0.04, -0.02], portugal: [-0.03, 0.04, 0] }[config.sotaque];
+      var sotaque = { brasil: [0, 0, 0], 'sao-paulo': [0.03, 0.1, 0], rio: [0.1, 0.06, 0], nordeste: [0.13, 0.16, 0.06], sul: [-0.06, -0.06, 0], minas: [-0.03, -0.13, -0.06], portugal: [-0.1, 0.13, 0] }[config.sotaque];
       if (sotaque) { pitch += sotaque[0]; rate += sotaque[1]; volume += sotaque[2]; }
-      var idade = { crianca: [0.28, 0.08, -0.05], jovem: [0.12, 0.05, 0], adulto: [0, 0, 0], maduro: [-0.1, -0.05, 0], idoso: [-0.16, -0.14, -0.05] }[config.idadeVoz];
+      var idade = { crianca: [0.9, 0.26, -0.16], jovem: [0.38, 0.16, 0], adulto: [0, 0, 0], maduro: [-0.32, -0.16, 0], idoso: [-0.51, -0.45, -0.16] }[config.idadeVoz];
       if (idade) { pitch += idade[0]; rate += idade[1]; volume += idade[2]; }
-      var emocao = { alegre: [0.08, 0.06, 0.05], calma: [-0.04, -0.1, -0.08], seria: [-0.07, -0.03, 0.02], carinhosa: [0.03, -0.08, -0.12], animada: [0.12, 0.14, 0.08], preocupada: [0.05, 0.08, -0.03] }[config.emocao];
+      var emocao = { alegre: [0.26, 0.19, 0.16], calma: [-0.13, -0.32, -0.26], seria: [-0.22, -0.1, 0.06], carinhosa: [0.1, -0.26, -0.38], animada: [0.38, 0.45, 0.26], preocupada: [0.16, 0.26, -0.1] }[config.emocao];
       if (emocao) { pitch += emocao[0]; rate += emocao[1]; volume += emocao[2]; }
-      var ritmo = { conversando: [0, 0], constante: [0, 0], pausado: [-0.02, -0.14], rapido: [0.03, 0.16], 'contando-historia': [-0.03, -0.08] }[config.ritmo];
+      var ritmo = { conversando: [0, 0], constante: [0, 0], pausado: [-0.06, -0.45], rapido: [0.1, 0.51], 'contando-historia': [-0.1, -0.26] }[config.ritmo];
       if (ritmo) { pitch += ritmo[0]; rate += ritmo[1]; }
-      var presenca = { perto: [-0.03, -0.03, -0.18], longe: [0.02, 0.02, -0.35], sussurro: [-0.12, -0.16, -0.6], palco: [0.03, -0.02, 0.12] }[config.presenca];
+      var presenca = { perto: [-0.1, -0.1, -0.58], longe: [0.06, 0.06, -1.12], sussurro: [-0.38, -0.51, -1.92], palco: [0.1, -0.06, 0.38] }[config.presenca];
       if (presenca) { pitch += presenca[0]; rate += presenca[1]; volume += presenca[2]; }
       rate += (limitar(config.clareza, 0, 1, 0.55) - 0.55) * -0.18;
       pitch += (limitar(config.energia, 0, 1, 0.55) - 0.55) * 0.16;
@@ -388,7 +355,7 @@
       pitch += (limitar(config.suavidade, 0, 1, 0.45) - 0.45) * -0.1;
       rate += (limitar(config.suavidade, 0, 1, 0.45) - 0.45) * -0.12;
       volume += (limitar(config.suavidade, 0, 1, 0.45) - 0.45) * -0.16;
-      return { pitch: limitar(pitch, 0.1, 2, 1), rate: limitar(rate, 0.3, 2.5, 1), volume: limitar(volume, 0, 1, 1) };
+      return { pitch: limitar(pitch, 0.35, 1.85, 1), rate: limitar(rate, 0.3, 2.5, 1), volume: limitar(volume, 0, 1, 1) };
     }
     function dizer() {
       var vozes = global.speechSynthesis.getVoices() || [];
@@ -421,15 +388,15 @@
         var ent = limitar(config.entonacao, 0, 1, 0.6);
         var nat = limitar(config.naturalidade, 0, 1, 0.7);
         var variacao = config.ritmo === 'constante' ? 0 : nat;
-        u.pitch = limitar(base.pitch + enf * 0.3 * ent + (t.pergunta ? 0.14 * ent : 0) + Math.cos(indice * 1.3) * variacao * 0.018, 0.1, 2, 1);
-        u.rate = limitar((base.rate + enf * 0.1) * (1 + Math.sin(indice * 1.7 + 0.6) * variacao * 0.035), 0.3, 2.5, 1);
-        u.volume = limitar(base.volume + enf * 0.15, 0, 1, 1);
+        u.pitch = limitar(base.pitch + enf * 0.85 * ent + (t.pergunta ? 0.45 * ent : 0) + Math.cos(indice * 1.3) * variacao * 0.09, 0.1, 2, 1);
+        u.rate = limitar((base.rate + enf * 0.35) * (1 + Math.sin(indice * 1.7 + 0.6) * variacao * 0.14), 0.3, 2.5, 1);
+        u.volume = limitar(base.volume + enf * 0.355, 0, 1, 1);
         if (voz) u.voice = voz;
         u.onend = function () { var respiro = limitar(config.naturalidade, 0, 1, 0.7) * (config.ritmo === 'pausado' ? 260 : config.ritmo === 'contando-historia' ? 180 : 90); setTimeout(proximo, limitar(t.pausa, 0, 3000, 0) + respiro); };
         u.onerror = u.onend;
         global.speechSynthesis.speak(u);
       }
-      setTimeout(function () { bip(proximo); }, limitar(config.pausaInicialMs, 0, 3000, 0));
+      setTimeout(proximo, limitar(config.pausaInicialMs, 0, 3000, 0));
       if (aoAvisar) {
         var achouModelo = (config.vozAparelho || config.modelo) && voz &&
           (voz.name || '').toLowerCase().indexOf(String(config.vozAparelho || config.modelo).toLowerCase()) >= 0;
@@ -458,7 +425,6 @@
     ESTILOS: ESTILOS,
     MODOS: MODOS,
     IDIOMAS: IDIOMAS,
-    ONDAS_BIP: ONDAS_BIP,
     SOTAQUES: SOTAQUES,
     IDADES_VOZ: IDADES_VOZ,
     TIPOS_VOZ: TIPOS_VOZ,
