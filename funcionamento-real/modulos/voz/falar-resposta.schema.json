@@ -1,0 +1,12 @@
+{
+  "funcao": "falar-resposta",
+  "categoria": "voz",
+  "dona": "K-ONVERSA",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

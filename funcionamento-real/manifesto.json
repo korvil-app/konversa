@@ -1,0 +1,83 @@
+{
+  "ia": "K-ONVERSA",
+  "repo": "korvil-app/konversa",
+  "funcao": "voz, conversa, correcao e comunicacao",
+  "versao": "2026-12-30.1",
+  "ativacao": "automatica ao abrir",
+  "pecas": [
+    {
+      "nome": "whisper.cpp",
+      "url": "https://github.com/ggml-org/whisper.cpp",
+      "licenca": "MIT",
+      "uso": "STT pt-BR"
+    },
+    {
+      "nome": "sherpa-onnx",
+      "url": "https://github.com/k2-fsa/sherpa-onnx",
+      "licenca": "Apache-2.0",
+      "uso": "TTS/VAD"
+    },
+    {
+      "nome": "Kokoro",
+      "url": "https://github.com/hexgrad/kokoro",
+      "licenca": "Apache-2.0",
+      "uso": "TTS pt-BR"
+    },
+    {
+      "nome": "Hunspell",
+      "url": "https://github.com/hunspell/hunspell",
+      "licenca": "GPL/LGPL/MPL",
+      "uso": "ortografia"
+    },
+    {
+      "nome": "SymSpell",
+      "url": "https://github.com/wolfgarbe/SymSpell",
+      "licenca": "MIT",
+      "uso": "correcao rapida"
+    },
+    {
+      "nome": "LanguageTool",
+      "url": "https://github.com/languagetool-org/languagetool",
+      "licenca": "LGPL-2.1+",
+      "uso": "gramatica PC"
+    }
+  ],
+  "categorias": {
+    "voz": [
+      "ouvir-fala",
+      "falar-resposta",
+      "palavra-ativacao",
+      "parar-voz",
+      "repetir-resposta"
+    ],
+    "correcao": [
+      "corrigir-transcricao",
+      "corrigir-ortografia",
+      "proteger-nomes-korvil",
+      "corrigir-gramatica",
+      "conferir-sentido"
+    ],
+    "conversa": [
+      "conversar-texto",
+      "traduzir",
+      "resumir-conversa",
+      "lembrar-contexto",
+      "pronunciar-nomes"
+    ],
+    "comunicacao": [
+      "montar-mensagem",
+      "preparar-ligacao",
+      "agenda-contato",
+      "aviso-prioritario",
+      "fila-mensagens"
+    ]
+  },
+  "regras": [
+    "um dono por funcao",
+    "sem apagar antigo",
+    "sem segredos",
+    "licenca respeitada",
+    "compactacao sem perda com hash",
+    "buscador confere licenca antes"
+  ]
+}

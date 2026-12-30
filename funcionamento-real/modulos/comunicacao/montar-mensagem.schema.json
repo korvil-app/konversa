@@ -1,0 +1,12 @@
+{
+  "funcao": "montar-mensagem",
+  "categoria": "comunicacao",
+  "dona": "K-ONVERSA",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

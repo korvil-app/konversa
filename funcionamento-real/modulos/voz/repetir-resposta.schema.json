@@ -1,0 +1,12 @@
+{
+  "funcao": "repetir-resposta",
+  "categoria": "voz",
+  "dona": "K-ONVERSA",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

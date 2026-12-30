@@ -1,0 +1,12 @@
+{
+  "funcao": "fila-mensagens",
+  "categoria": "comunicacao",
+  "dona": "K-ONVERSA",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

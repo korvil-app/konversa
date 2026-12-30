@@ -1,0 +1,12 @@
+{
+  "funcao": "aviso-prioritario",
+  "categoria": "comunicacao",
+  "dona": "K-ONVERSA",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

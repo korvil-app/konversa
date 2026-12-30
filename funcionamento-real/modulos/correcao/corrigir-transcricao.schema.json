@@ -1,0 +1,12 @@
+{
+  "funcao": "corrigir-transcricao",
+  "categoria": "correcao",
+  "dona": "K-ONVERSA",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}
