@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KORVIL Chat Ao Vivo — K-ONVERSA</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#05070d;color:#e8f6ff;display:flex;flex-direction:column;height:100dvh}
+header{padding:10px 14px;border-bottom:1px solid #123}
+#conectores{display:flex;gap:6px;flex-wrap:wrap;padding:8px 14px}
+#conectores button{background:#0b1626;color:#9fdcff;border:1px solid #1d4b66;border-radius:999px;padding:5px 10px}
+#conectores button.off{opacity:.35}
+#msgs{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:85%;padding:9px 12px;border-radius:14px;background:#10233a;align-self:flex-start;white-space:pre-wrap}
+.m.eu{align-self:flex-end;background:#0d3b4d}
+video{width:100%;max-height:38dvh;background:#000;display:none}
+#barra{display:flex;gap:6px;align-items:center;padding:10px;border-top:1px solid #123}
+#barra button{font-size:20px;background:#0b1626;color:#fff;border:1px solid #1d4b66;border-radius:50%;width:44px;height:44px;flex:none}
+#txt{flex:1;min-width:0;padding:12px;border-radius:999px;border:1px solid #1d4b66;background:#0b1626;color:#fff;font-size:16px}
+#onda{display:none;flex:1;text-align:center;color:#5ee7ff;letter-spacing:3px}
+small{color:#8fb8cc}
+</style></head><body>
+<header><b>KORVIL Chat Ao Vivo</b> <small>K-ONVERSA · sem API por enquanto</small></header>
+<div id="conectores"></div>
+<video id="video" autoplay playsinline muted></video>
+<div id="msgs"></div>
+<div id="barra">
+<button id="mais" title="Anexar">+</button>
+<input id="txt" placeholder="Fale ou escreva…">
+<div id="onda">〰〰〰 ouvindo 〰〰〰</div>
+<button id="olho" title="Kor: câmera/tela">👁</button>
+<button id="som" title="K-ONVERSA falar">🔊</button>
+<button id="mic" title="Microfone">🎙</button>
+<button id="fone" title="Ao vivo">📞</button>
+<button id="parar" title="Parar e editar" style="display:none">■</button>
+<button id="enviar" title="Enviar">↑</button>
+</div>
+<input type="file" id="arq" hidden>
+<script src="https://korvil-app.github.io/kod/chat/konector.js"></script>
+<script src="https://korvil-app.github.io/genesis/chat/genesis.js"></script>
+<script src="https://korvil-app.github.io/alfa/chat/alfa.js"></script>
+<script src="https://korvil-app.github.io/alfa/chat/escrituario.js"></script>
+<script src="https://korvil-app.github.io/alfa/chat/estrutuario.js"></script>
+<script src="https://korvil-app.github.io/armageddon/chat/armagedom.js"></script>
+<script src="https://korvil-app.github.io/sok/chat/sok.js"></script>
+<script src="https://korvil-app.github.io/kor/chat/kor.js"></script>
+<script src="https://korvil-app.github.io/klone/chat/klone.js"></script>
+<script src="https://korvil-app.github.io/kbd/chat/kbd.js"></script>
+<script src="https://korvil-app.github.io/kai/chat/kai.js"></script>
+<script src="https://korvil-app.github.io/keditor/chat/keditor.js"></script>
+<script src="https://korvil-app.github.io/apocalipse/chat/apocalipse.js"></script>
+<script src="https://korvil-app.github.io/forja/chat/forja.js"></script>
+<script src="https://korvil-app.github.io/omega/chat/omega.js"></script>
+<script src="konversa.js"></script>
+<script>
+const P=()=>window.KORVIL_CHAT_PARTS||{}, $=id=>document.getElementById(id);
+const msgs=$('msgs'),txt=$('txt'),video=$('video');let ouvindo=false,aoVivo=false,falar=true,modoCam=null;
+function bolha(t,eu){const d=document.createElement('div');d.className='m'+(eu?' eu':'');d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;const g=P()['Gênesis'];g&&g.guardar(eu?'eu':'korvil',t);return d}
+function ativo(n){const k=P()['K-ONECTOR'];return !k||k.ativo(n)}
+function montarConectores(){const c=$('conectores');c.innerHTML='';Object.keys(P()).forEach(n=>{const b=document.createElement('button');b.textContent=n;b.title=(P()[n].funcao||'');if(!ativo(n))b.className='off';b.onclick=()=>{const k=P()['K-ONECTOR'];if(k){ativo(n)?k.desligar(n):k.ligar(n)}montarConectores()};c.appendChild(b)})}
+setTimeout(montarConectores,600);
+function responder(t){
+ const seg=ativo('Armagedom')&&P()['Armagedom']?P()['Armagedom'].conferir(t):null;if(seg)return seg;
+ const quem=ativo('Kai')&&P()['Kai']?P()['Kai'].decidir(t):'ALFA';
+ const sok=P()['S.O.K'];sok&&ativo('S.O.K')&&sok.registrar('Kai→'+quem);
+ if(quem==='Kor'&&ativo('Kor')&&P()['Kor'])return P()['Kor'].analisar(video);
+ if(/sinais|online|offline/.test(t.toLowerCase())&&P()['Apocalipse'])return P()['Apocalipse'].sinais();
+ if(/estrutura|partes do chat/.test(t.toLowerCase())&&P()['Estrutuário'])return P()['Estrutuário'].estrutura().join(' · ');
+ if(/contar|ferramenta/.test(t.toLowerCase())&&P()['Forja'])return P()['Forja'].ferramenta(t);
+ let r=ativo('ALFA')&&P()['ALFA']?P()['ALFA'].responder(t):null;
+ if(!r)r='Entendi: “'+t+'”. Sem API eu ainda não respondo qualquer assunto pensando de verdade; quando ativarmos as APIs do KORVIL APP, respondo completo.';
+ const om=P()['Ômega'];return ativo('Ômega')&&om?om.refinar(r):r;
+}
+function enviar(){const t=txt.value.trim();if(!t)return;txt.value='';bolha(t,true);
+ if(/foto|captur/i.test(t)&&P()['K-EDITOR']){const f=P()['K-EDITOR'].foto(video);if(f){const a=document.createElement('a');a.href=f;a.download='kor-foto.png';a.textContent='Baixar foto do Kor';const d=bolha('',false);d.appendChild(a);return}}
+ const r=responder(t);bolha(r,false);if(falar&&ativo('K-ONVERSA')&&P()['K-ONVERSA'])P()['K-ONVERSA'].falar(r)}
+$('enviar').onclick=()=>{if(ouvindo){pararGravacao(true)}else enviar()};
+txt.onkeydown=e=>{if(e.key==='Enter')enviar()};
+$('som').onclick=()=>{falar=!falar;$('som').textContent=falar?'🔊':'🔇';if(!falar&&P()['K-ONVERSA'])P()['K-ONVERSA'].parar()};
+function uiGravando(on){ouvindo=on;$('parar').style.display=on?'':'none';$('onda').style.display=on?'block':'none';txt.style.display=on?'none':'block';$('mic').style.display=on?'none':''}
+async function gravar(vivo){aoVivo=vivo;uiGravando(true);
+ const esc=P()['Escrituário'],lon=P()['K-LONE'];
+ if(!esc){bolha('Escrituário ainda não carregou pelo conector. Recarrega a página.',false);uiGravando(false);return}
+ esc.transcrever((trechos,interino)=>{const kbd=P()['K-B.D'];const t=kbd&&ativo('K-B.D')?kbd.corrigir(trechos,interino):(trechos||[]).map(a=>a[0]).join(' ');
+  uiGravando(false);txt.value=t;
+  if(aoVivo||enviarDireto){enviarDireto=false;enviar();if(aoVivo)setTimeout(()=>gravar(true),400)}});
+ try{if(lon&&ativo('K-LONE'))await lon.ouvir(()=>{if(aoVivo)pararGravacao(false)})}catch(e){bolha('Microfone bloqueado. Permite o microfone para o K-LONE ouvir.',false)}
+}
+let enviarDireto=false;
+function pararGravacao(direto){enviarDireto=direto;const lon=P()['K-LONE'];lon&&lon.parar();const esc=P()['Escrituário'];if(esc)esc.parar();else uiGravando(false)}
+$('mic').onclick=()=>gravar(false);
+$('fone').onclick=()=>{if(ouvindo&&aoVivo){aoVivo=false;pararGravacao(false)}else gravar(true)};
+$('parar').onclick=()=>{aoVivo=false;pararGravacao(false)};
+$('olho').onclick=async()=>{const kor=P()['Kor'];if(!kor){bolha('Kor ainda não carregou pelo conector.',false);return}
+ const modos=['frontal','traseira','tela',null];modoCam=modos[(modos.indexOf(modoCam)+1)%modos.length];
+ if(!modoCam){kor.parar();video.style.display='none';bolha('Kor desligou a câmera/tela.',false);return}
+ try{video.srcObject=await kor.abrir(modoCam);video.style.display='block';bolha('Kor vendo pela '+(modoCam==='tela'?'tela':'câmera '+modoCam)+'. Pergunta “o que o Kor está vendo?”',false)}
+ catch(e){bolha('Câmera/tela bloqueada. Permite para o Kor ver.',false)}};
+$('mais').onclick=()=>$('arq').click();
+$('arq').onchange=()=>{const f=$('arq').files[0];if(f)bolha('Anexo: '+f.name,false)};
+bolha('Chat Ao Vivo pronto sem API. 🎙 grava e só transcreve depois de parar (■ edita, ↑ envia direto). 📞 ao vivo responde falando. 👁 Kor: frontal → traseira → tela. Conectores no topo ligam/desligam cada IA.',false);
+</script></body></html>
