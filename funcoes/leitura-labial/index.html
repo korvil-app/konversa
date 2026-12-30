@@ -305,6 +305,49 @@
     opacity:0; pointer-events:none; transition:.25s; z-index:90; max-width:92vw; text-align:center;
   }
   .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+  /* ---------- barra KORVIL + IAs / comando por voz / evoluções ---------- */
+  .korvilbar{display:flex; flex-wrap:wrap; gap:8px; align-items:stretch; margin-bottom:12px}
+  #btnKorvil{
+    min-height:58px; padding:10px 18px; border-radius:14px; font-weight:900; font-size:17px;
+    border:2px solid var(--cyan); background:linear-gradient(180deg,#123f6e,#082a4a); color:#fff; line-height:1.15;
+  }
+  #btnKorvil small{display:block; font-size:11.5px; font-weight:700; color:var(--muted)}
+  #btnKorvil.allon{border-color:var(--green)}
+  #btnKorvil.allon small{color:var(--green)}
+  .iachip{
+    min-height:58px; padding:8px 12px; border-radius:14px; border:1px solid var(--line);
+    background:var(--panel); color:var(--muted); font-weight:800; font-size:14px; line-height:1.15;
+  }
+  .iachip small{display:block; font-size:11px; font-weight:700}
+  .iachip.on{border-color:var(--green); color:#a7f3d0; background:#0a2418}
+  .iachip.on small{color:var(--green)}
+  .cmdbox{
+    margin-bottom:12px; background:var(--panel); border:1px solid var(--line);
+    border-radius:var(--radius); padding:14px;
+  }
+  .cmdbox h3{margin:0 0 4px; font-size:18px}
+  .cmdbox p{margin:0 0 12px; color:var(--muted); line-height:1.5; font-size:14.5px}
+  .cmdresult{display:none; margin-top:12px; background:#02060f; border:1px solid var(--green);
+    border-radius:12px; padding:12px 14px; font-size:16px; font-weight:800; line-height:1.4}
+  .cmdresult.show{display:block}
+  .cmdresult small{display:block; font-size:13.5px; color:var(--muted); font-weight:700; margin-top:4px}
+  .cmdstates{display:flex; flex-wrap:wrap; gap:7px; margin-top:12px}
+  .cmdstates span{font-size:13px; font-weight:800; padding:6px 11px; border-radius:99px;
+    border:1px solid var(--line); color:var(--muted); background:var(--panel2)}
+  .cmdstates span.on{border-color:var(--green); color:#a7f3d0; background:#0a2418}
+  .evolucoes{
+    margin-bottom:12px; background:var(--panel); border:1px solid var(--amber);
+    border-radius:var(--radius); padding:14px;
+  }
+  .evolucoes h3{margin:0 0 4px; font-size:16px}
+  .evolucoes p{margin:0 0 8px; color:var(--muted); font-size:13px; line-height:1.45}
+  .evolucoes ul{margin:0; padding-left:18px; color:var(--muted); font-size:13.5px; line-height:1.55}
+  .evolucoes li b{color:var(--ink)}
+  /* computador: Evoluções no canto direito superior; celular: esquerda, no fluxo */
+  @media (min-width:1180px){
+    .evolucoes{position:fixed; right:16px; top:16px; width:262px; z-index:30;
+      max-height:52vh; overflow:auto; box-shadow:0 14px 40px rgba(0,0,0,.55)}
+  }
   @media (prefers-reduced-motion: reduce){ *{transition:none !important; animation:none !important} html{scroll-behavior:auto} }
 </style>
 </head>
@@ -317,6 +360,40 @@
     <button class="topbtn" id="btnEye" type="button">👁 Olhinho<small>chat do Kai</small></button>
     <button class="topbtn" id="btnCG" type="button">CG<small>comandos de gestos</small></button>
     <div class="cllpill on" id="cllPill"><i></i><span>CLL ligada</span></div>
+  </div>
+
+  <!-- BARRA SUPERIOR: KORVIL (1 toque = todos) + IAs (1 toque = só ela; segurar = configurações) -->
+  <div class="korvilbar" id="korvilBar">
+    <button id="btnKorvil" type="button">KORVIL<small id="korvilState">todos ligados</small></button>
+  </div>
+  <div class="sheet" id="iaSheet"></div>
+
+  <!-- EVOLUÇÕES: aprendizado do ALFA (celular esquerda; computador direita superior) -->
+  <aside class="evolucoes" id="evolucoesBox">
+    <h3>⬆ Evoluções — ALFA aprendendo</h3>
+    <p>Funções novas registradas pelo ALFA conforme entram e são usadas:</p>
+    <ul id="alfaList"></ul>
+  </aside>
+
+  <!-- COMANDO POR VOZ / LEITURA LABIAL: Kor CG, Kor CG CLL, Kor CG CGM -->
+  <div class="cmdbox" id="cmdBox">
+    <h3>🎙 Comando para ligar e desligar</h3>
+    <p>Fale para o <b style="color:var(--ink)">K-LONE</b> (ou fale sem voz, na leitura labial):
+    <b style="color:var(--ink)">“Kor CG”</b> liga/desliga <b style="color:var(--ink)">todos</b> os comandos de gestos;
+    <b style="color:var(--ink)">“Kor CG CLL”</b> só a leitura labial;
+    <b style="color:var(--ink)">“Kor CG CGM”</b> só os gestos de mão.
+    Mesmo padrão para qualquer IA e função: <b style="color:var(--ink)">“Kai ligar”</b>, <b style="color:var(--ink)">“K-ONVERSA desligar”</b>.
+    Ele entende “core”, “cor” no comando, “c g”, “c l l”, “c g m”.</p>
+    <div class="menurow">
+      <button class="big green" id="btnCmdVoice" type="button">🎙 Ligar escuta de comando</button>
+    </div>
+    <div class="addrow">
+      <input id="cmdInput" type="text" maxlength="60" placeholder="Ou escreva o comando: Kor CG CGM" autocomplete="off">
+      <button id="btnCmdSend" type="button">Executar</button>
+    </div>
+    <div class="cmdresult" id="cmdResult" aria-live="polite"></div>
+    <div class="cmdstates" id="cmdStates"></div>
+    <p style="margin:12px 0 0">Para entrar no aplicativo instalado e no computador, é pela <b style="color:var(--ink)">atualização da versão</b> do KORVIL — aqui a função fica pronta e testável para as duas.</p>
   </div>
 
   <!-- opções do olhinho -->
@@ -573,7 +650,7 @@ var FEATURE_PTS = LIP_OUTER.concat(LIP_INNER);
 
 /* ---------- todas as IAs e setores do KORVIL ---------- */
 var IAS = [
-  { name:"Kor",          spoken:["kor","k o r","k ou r","ka o erre","cá ó erre"] },
+  { name:"Kor",          spoken:["kor","core","k o r","k ou r","ka o erre","cá ó erre"] },
   { name:"Kai",          spoken:["kai","k a i","cai"] },
   { name:"K-B.D",        spoken:["k b d","ka be de","k be d"] },
   { name:"K-ONVERSA",    spoken:["k conversa","ka conversa","conversa"] },
@@ -642,6 +719,12 @@ function corIsKor(units, i){
 }
 function canonicalize(text){
   if (!text) return "";
+  /* K-LONE: letras faladas viram a sigla certa */
+  text = String(text)
+    .replace(/\bc\s+g\s+m\b/gi, "CGM")
+    .replace(/\bc\s+l\s+l\b/gi, "CLL")
+    .replace(/\bc\s+g\b/gi, "CG")
+    .replace(/\b(cg|cll|cgm)\b/gi, function(m){ return m.toUpperCase(); });
   var rawTokens = String(text).trim().split(/\s+/).filter(Boolean);
   var units = [];
   rawTokens.forEach(function(tok, ri){
@@ -720,7 +803,11 @@ var SYNC_PHRASES = [
   "Abrir tela de evoluções",
   "Ligar a luz",
   "Desligar a luz",
-  "Fechar tudo"
+  "Fechar tudo",
+  /* comandos de ligar/desligar (voz e leitura labial) */
+  "Kor CG",
+  "Kor CG CLL",
+  "Kor CG CGM"
 ];
 var CONTEXTS = ["Geral", "Chat do Kai", "Aplicativos", "Tela de evoluções", "Casa", "IAs do KORVIL"];
 
@@ -736,6 +823,7 @@ var state = {
   lastSeq: null, lastResult: null, pending: null,
   records: [], bindings: [], actionConfirms: {}, chatLines: [],
   magicArmed: false, magicTarget: null,
+  iasOn: {}, alfaLog: [], cmdSr: null, cmdListening: false,
   sr: null, srText: "", srFinal: ""
 };
 SYNC_PHRASES.forEach(function(t){ state.phrases.push({ text:t, examples:[], freq:0 }); });
@@ -841,7 +929,9 @@ function saveProfileNow(){
       }),
       records: state.records,
       bindings: state.bindings,
-      actionConfirms: state.actionConfirms
+      actionConfirms: state.actionConfirms,
+      iasOn: state.iasOn,
+      alfaLog: state.alfaLog
     };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
     saveDirty = false;
@@ -911,6 +1001,12 @@ function loadProfile(){
       if (typeof profile.cg[k] === "boolean") state.cg[k] = profile.cg[k];
     });
     if (CONTEXTS.indexOf(profile.context) >= 0) state.context = profile.context;
+    if (profile.iasOn) Object.keys(profile.iasOn).forEach(function(k){
+      if (typeof profile.iasOn[k] === "boolean") state.iasOn[k] = profile.iasOn[k];
+    });
+    (profile.alfaLog || []).forEach(function(e){
+      if (e && typeof e.text === "string") state.alfaLog.push({ at: e.at || "", text: e.text });
+    });
     setSaveStatus("💾 Perfil carregado deste aparelho: " + trainedCount() +
       " frase(s) sincronizada(s), " + state.records.length + " registro(s). Salvando automaticamente.");
   } catch (e) {
@@ -926,10 +1022,10 @@ document.addEventListener("visibilitychange", function(){
 /* ---------- CG / CLL / olhinho / painel do Kor ---------- */
 var CG_ITEMS = [
   { key:"cll",    name:"CLL — Leitura Labial", desc:"Comando de gesto da boca: falar sem voz e acontecer. É este arquivo." },
-  { key:"maos",   name:"Gestos de mão",         desc:"Comandos com a mão (liga no aplicativo nativo)." },
-  { key:"cabeca", name:"Gestos de cabeça",      desc:"Comandos virando a cabeça (liga no aplicativo nativo)." },
-  { key:"olhos",  name:"Gestos de olhos",       desc:"Comandos com o olhar (liga no aplicativo nativo)." },
-  { key:"corpo",  name:"Gestos de corpo",       desc:"Comandos com o corpo (liga no aplicativo nativo)." }
+  { key:"maos",   name:"CGM — Gestos de mão",         desc:"Comandos com a mão (liga no aplicativo nativo)." },
+  { key:"cabeca", name:"CGCB — Gestos de cabeça",      desc:"Comandos virando a cabeça (liga no aplicativo nativo)." },
+  { key:"olhos",  name:"CGO — Gestos de olhos",       desc:"Comandos com o olhar (liga no aplicativo nativo)." },
+  { key:"corpo",  name:"CGCP — Gestos de corpo",       desc:"Comandos com o corpo (liga no aplicativo nativo)." }
 ];
 function renderCG(){
   var box = $("cgList"); box.innerHTML = "";
@@ -1463,6 +1559,7 @@ $("btnSync").addEventListener("click", function(){
   startSync();
 });
 function startSync(){
+  if (window.__stopCmdVoice) window.__stopCmdVoice();
   if (!state.cg.cll) { toast("Ligue o CLL no CG primeiro."); return; }
   if (!state.lastLandmarks || performance.now() - state.lastLandmarkAt > 1000) {
     toast("Não estou vendo seu rosto. Enquadre o rosto, com luz, e toque de novo.");
@@ -1577,6 +1674,7 @@ function sampleFrame(now){
 /* ---------- falar sem voz ---------- */
 $("btnTest").addEventListener("click", startTest);
 function startTest(){
+  if (window.__stopCmdVoice) window.__stopCmdVoice();
   if (state.recording || state.sync) return;
   if (!state.cg.cll) { toast("Ligue o CLL no CG primeiro."); return; }
   if (!state.lastLandmarks || performance.now() - state.lastLandmarkAt > 1000) {
@@ -1646,6 +1744,9 @@ function finishTest(){
     return;
   }
   state.lastSeq = seq;
+  if (heardVoice && window.__tryCommand && window.__tryCommand(heardVoice, "voz")) {
+    hideCaption(); updateButtons(); return;
+  }
   recognize(seq, heardVoice);
   updateButtons();
 }
@@ -1807,6 +1908,11 @@ function recognize(seq, heardVoice){
   }
 }
 function acceptResult(text, conf, action, corrected){
+  if (window.__tryCommand && window.__tryCommand(text, "leitura labial")) {
+    pushChat(text, conf, corrected);
+    renderPhrases();
+    return;
+  }
   var p = ensurePhrase(text);
   p.freq = (p.freq || 0) + 1; /* frequência de uso melhora a precisão */
   if (action) state.actionConfirms[action.key] = (state.actionConfirms[action.key] || 0) + 1;
@@ -1958,7 +2064,9 @@ $("btnDownloadProfile").addEventListener("click", function(){
     }),
     records: state.records,
     bindings: state.bindings,
-    actionConfirms: state.actionConfirms
+    actionConfirms: state.actionConfirms,
+    iasOn: state.iasOn,
+    alfaLog: state.alfaLog
   };
   var blob = new Blob([JSON.stringify(profile)], { type: "application/json" });
   var a = document.createElement("a");
@@ -2014,6 +2122,354 @@ window.LipTest = {
   matchAction: matchAction, voiceConfirms: voiceConfirms, state: state,
   saveProfileNow: saveProfileNow, storageKey: STORAGE_KEY
 };
+</script>
+<script>
+"use strict";
+/* ============================================================
+   Comando por voz e leitura labial + barra KORVIL/IAs + ALFA.
+   "Kor CG" = todos os comandos de gestos (liga/desliga)
+   "Kor CG CLL" = só leitura labial | "Kor CG CGM" = só mão
+   "[IA] CG [sigla]" e "[IA] ligar/desligar" para qualquer IA.
+   K-LONE interpreta: core/cor no comando, c g, c l l, c g m,
+   nomes sem traço/ponto/maiúscula. Estado salvo no aparelho.
+   ============================================================ */
+var CG_SIGLAS = { cll:"CLL", cgm:"maos", cgcb:"cabeca", cgo:"olhos", cgcp:"corpo" };
+var CG_LABEL = { cll:"CLL — leitura labial", maos:"CGM — gestos de mão",
+  cabeca:"CGCB — gestos de cabeça", olhos:"CGO — gestos de olhos", corpo:"CGCP — gestos de corpo" };
+var IA_FUNC = {
+  "Kor":"olhos, câmera e visão", "Kai":"arquiteto: estratégia e memória",
+  "K-B.D":"lógica, SQL e dados", "K-ONVERSA":"boca, voz e comunicação",
+  "K-LONE":"ouvidos: interpretação da voz", "K-EDITOR":"mãos: edição e criação",
+  "Forja":"mala de ferramentas do corpo", "Alfa":"cérebro: criação, missão e aprendizado",
+  "Ômega":"pés: refina, organiza e executa", "S.O.K":"sangue e movimento: sistematiza tudo",
+  "KOD":"língua: código e conexão", "K.L":"roupa/vestuário do corpo",
+  "K-OMFOME":"estômago", "Estrutuário":"esqueleto: estrutura",
+  "Escrituário":"dedos: extensões e pontes", "Gênesis":"espírito: origem e memória",
+  "Armagedom":"pele e alma, ligado ao coração: guarda", "Apocalipse":"corpo e pernas: revelação",
+  "K-UANTUS":"carteira: dinheiro", "KORVIL":"armadura: tudo junto funcionando",
+  "K-TREINAMENTO":"setor treino", "K-ALMA":"setor saúde e beleza",
+  "K-AFORTUNADO":"setor sorte e dinheiro"
+};
+function iaIsOn(name){ return state.iasOn[name] !== false; }
+function allIasOn(){ return IAS.every(function(ia){ return iaIsOn(ia.name); }); }
+function anyIaOn(){ return IAS.some(function(ia){ return iaIsOn(ia.name); }); }
+
+/* ---------- ALFA: registro de aprendizado/evoluções ---------- */
+var ALFA_BASE = [
+  "Comando por voz e leitura labial: “Kor CG” todos, “Kor CG CLL” só leitura labial, “Kor CG CGM” só gestos de mão",
+  "Barra superior KORVIL: 1 toque liga/desliga todos; cada IA sozinha; segurar abre configurações",
+  "K-LONE interpretando a voz com o dicionário KORVIL (core/cor, c g, c l l, c g m, nomes sem sinais)"
+];
+function alfaLearn(text){
+  var exists = ALFA_BASE.concat(state.alfaLog.map(function(e){ return e.text; }))
+    .some(function(t){ return t === text; });
+  if (!exists) {
+    state.alfaLog.push({ at: new Date().toISOString(), text: text });
+    scheduleSave();
+  }
+  renderAlfa();
+}
+function renderAlfa(){
+  var items = ALFA_BASE.map(function(t){ return { text:t, base:true }; })
+    .concat(state.alfaLog.slice().reverse());
+  $("alfaList").innerHTML = items.map(function(e){
+    return "<li>" + esc(e.text) + "</li>";
+  }).join("");
+}
+
+/* ---------- barra KORVIL + IAs ---------- */
+function renderKorvilBar(){
+  var bar = $("korvilBar");
+  bar.querySelectorAll(".iachip").forEach(function(c){ c.remove(); });
+  IAS.forEach(function(ia){
+    var on = iaIsOn(ia.name);
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "iachip" + (on ? " on" : "");
+    b.innerHTML = esc(ia.name) + "<small>" + (on ? "● ligada" : "○ desligada") + "</small>";
+    b.title = ia.name + " — toque liga/desliga só ela; segure abre configurações";
+    var timer = null, held = false;
+    b.addEventListener("pointerdown", function(){
+      held = false;
+      timer = setTimeout(function(){ held = true; openIaConfig(ia.name); vibrate(50); }, 500);
+    });
+    ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
+      b.addEventListener(ev, function(){ clearTimeout(timer); });
+    });
+    b.addEventListener("click", function(){
+      if (held) { held = false; return; }
+      setIa(ia.name, !iaIsOn(ia.name), "toque na barra superior");
+    });
+    bar.appendChild(b);
+  });
+  var all = allIasOn(), any = anyIaOn();
+  $("btnKorvil").classList.toggle("allon", all);
+  $("korvilState").textContent = all ? "todos ligados — toque desliga todos"
+    : any ? "alguns ligados — toque liga todos" : "todos desligados — toque liga todos";
+  renderCmdStates();
+}
+function setIa(name, on, source){
+  state.iasOn[name] = on;
+  addRecord("IA " + (on ? "ligada" : "desligada"), name + " (" + source + ")");
+  alfaLearn("Ligar/desligar a IA " + name + " sozinha, sem desligar o KORVIL");
+  renderKorvilBar(); scheduleSave();
+  toast(name + (on ? " ligada." : " desligada.") + " As outras continuam como estavam.");
+}
+$("btnKorvil").addEventListener("click", function(){
+  var target = !allIasOn();
+  IAS.forEach(function(ia){ state.iasOn[ia.name] = target; });
+  addRecord("KORVIL", target ? "todos ligados com 1 toque" : "todos desligados com 1 toque");
+  alfaLearn("Botão KORVIL ligando/desligando todas as IAs com 1 toque");
+  renderKorvilBar(); scheduleSave(); vibrate(60);
+  toast(target ? "KORVIL: todos ligados." : "KORVIL: todos desligados.");
+});
+function openIaConfig(name){
+  var sheet = $("iaSheet");
+  var on = iaIsOn(name);
+  sheet.innerHTML =
+    "<h3>" + esc(name) + " — configurações e funções</h3>" +
+    "<p><b style='color:var(--ink)'>" + esc(IA_FUNC[name] || "função do KORVIL") + "</b> • " +
+    (on ? "● ligada" : "○ desligada") +
+    ". Toque no ícone dela liga/desliga só ela, sem desligar o KORVIL. " +
+    "Comando falado: “" + esc(name) + " ligar”, “" + esc(name) + " desligar”, “" + esc(name) + " CG CLL”.</p>" +
+    '<div class="menurow">' +
+    '<button class="big ' + (on ? "rec" : "green") + '" id="iaToggle" type="button">' +
+      (on ? "Desligar só " + esc(name) : "Ligar só " + esc(name)) + "</button>" +
+    '<button class="big" id="iaCG" type="button">CG — comandos de gestos</button>' +
+    '<button class="big" id="iaSync" type="button">Sincronizar / melhorar CLL</button>' +
+    '<button class="big ghost" id="iaClose" type="button">Fechar</button></div>';
+  sheet.classList.add("show");
+  $("iaToggle").addEventListener("click", function(){
+    setIa(name, !iaIsOn(name), "configurações da IA");
+    openIaConfig(name);
+  });
+  $("iaCG").addEventListener("click", function(){
+    sheet.classList.remove("show"); toggleSheet("cgSheet");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  $("iaSync").addEventListener("click", function(){
+    sheet.classList.remove("show");
+    $("syncSec").scrollIntoView({ behavior: "smooth" });
+  });
+  $("iaClose").addEventListener("click", function(){ sheet.classList.remove("show"); });
+  sheet.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+/* ---------- estados visíveis do CG ---------- */
+function renderCmdStates(){
+  var box = $("cmdStates");
+  if (!box) return;
+  box.innerHTML = Object.keys(CG_LABEL).map(function(k){
+    return '<span class="' + (state.cg[k] ? "on" : "") + '">' +
+      esc(CG_LABEL[k].split(" — ")[0]) + (state.cg[k] ? " ● ligado" : " ○ desligado") + "</span>";
+  }).join("") + '<span class="' + (allIasOn() ? "on" : "") + '">KORVIL ' +
+    (allIasOn() ? "● todos ligados" : anyIaOn() ? "◐ alguns ligados" : "○ todos desligados") + "</span>";
+}
+
+/* ---------- K-LONE: interpretar o comando ---------- */
+function cmdTokens(text){
+  var t = norm(canonicalize(text));
+  /* letras faladas: ce ge ele eme ka erre */
+  var letterWord = { ce:"c", ge:"g", ele:"l", eme:"m", ka:"k", erre:"r" };
+  var toks = t.split(" ").filter(Boolean).map(function(w){ return letterWord[w] || w; });
+  /* junta letras soltas: c g -> cg, c l l -> cll, c g m -> cgm, k o r -> kor */
+  var out = [], i = 0;
+  while (i < toks.length) {
+    var seq = "";
+    var j = i;
+    while (j < toks.length && toks[j].length === 1) { seq += toks[j]; j++; }
+    if (seq.length >= 2) { out.push(seq); i = j; }
+    else { out.push(toks[i]); i++; }
+  }
+  return out;
+}
+function findIaIn(tokens){
+  /* procura nome de IA (falado, sem sinais) em qualquer posição */
+  var best = null;
+  IAS.forEach(function(ia){
+    var variants = ia.spoken.concat([norm(ia.name)]);
+    variants.forEach(function(v){
+      var words = norm(v).split(" ").filter(Boolean);
+      for (var i = 0; i + words.length <= tokens.length; i++) {
+        var ok = true;
+        for (var k = 0; k < words.length; k++)
+          if (tokens[i + k] !== words[k]) { ok = false; break; }
+        if (ok && (!best || words.length > best.len))
+          best = { name: ia.name, len: words.length, at: i };
+      }
+    });
+  });
+  /* "cor" só é Kor dentro de comando com CG ou ligar/desligar */
+  if (!best && tokens.indexOf("cor") >= 0 &&
+      (tokens.indexOf("cg") >= 0 || tokens.some(function(w){
+        return ["ligar","liga","desligar","desliga","ativar","ativa","desativar","desativa"].indexOf(w) >= 0;
+      })))
+    best = { name: "Kor", len: 1, at: tokens.indexOf("cor") };
+  return best;
+}
+function parseCommand(text){
+  if (!text) return null;
+  var tokens = cmdTokens(text);
+  var verb = null;
+  tokens.forEach(function(w){
+    if (["ligar","liga","ligue","ativar","ativa","ative","acender","acende","abrir","abre","abra"].indexOf(w) >= 0) verb = "on";
+    if (["desligar","desliga","desligue","desativar","desativa","desative","apagar","apaga","fechar","fecha","feche"].indexOf(w) >= 0) verb = "off";
+  });
+  var ia = findIaIn(tokens);
+  var cgAt = tokens.indexOf("cg");
+  if (cgAt >= 0) {
+    /* sigla depois do CG, ou nome da função */
+    for (var i = cgAt + 1; i < tokens.length; i++) {
+      if (CG_SIGLAS[tokens[i]])
+        return { type:"cg-one", key: CG_SIGLAS[tokens[i]], verb: verb, ia: ia ? ia.name : "Kor" };
+    }
+    var rest = tokens.slice(cgAt + 1).join(" ");
+    if (/leitura labial|labial/.test(rest)) return { type:"cg-one", key:"cll", verb: verb, ia: ia ? ia.name : "Kor" };
+    if (/mao|maos/.test(rest)) return { type:"cg-one", key:"maos", verb: verb, ia: ia ? ia.name : "Kor" };
+    if (/cabeca/.test(rest)) return { type:"cg-one", key:"cabeca", verb: verb, ia: ia ? ia.name : "Kor" };
+    if (/olho|olhos/.test(rest)) return { type:"cg-one", key:"olhos", verb: verb, ia: ia ? ia.name : "Kor" };
+    if (/corpo/.test(rest)) return { type:"cg-one", key:"corpo", verb: verb, ia: ia ? ia.name : "Kor" };
+    /* só "[IA] CG": todos os comandos do CG */
+    return { type:"cg-all", verb: verb, ia: ia ? ia.name : "Kor" };
+  }
+  /* sigla sozinha com verbo: "ligar CLL", "desligar CGM" */
+  for (var s = 0; s < tokens.length; s++) {
+    if (CG_SIGLAS[tokens[s]] && verb)
+      return { type:"cg-one", key: CG_SIGLAS[tokens[s]], verb: verb, ia: ia ? ia.name : "Kor" };
+  }
+  /* "[IA] ligar/desligar" */
+  if (ia && verb) return { type:"ia", name: ia.name, verb: verb };
+  if (tokens.indexOf("korvil") >= 0 && verb) return { type:"korvil-all", verb: verb };
+  return null;
+}
+function showCmdResult(understood, detail){
+  var box = $("cmdResult");
+  box.innerHTML = "✓ K-LONE entendeu: " + esc(understood) + "<small>" + esc(detail) + "</small>";
+  box.classList.add("show");
+  renderCmdStates();
+}
+function executeCommand(cmd, rawText, source){
+  var understood = canonicalize(rawText);
+  if (cmd.type === "cg-all") {
+    var allOn = CG_ITEMS.every(function(i){ return state.cg[i.key]; });
+    var target = cmd.verb ? cmd.verb === "on" : !allOn;
+    CG_ITEMS.forEach(function(i){ state.cg[i.key] = target; });
+    addRecord("Comando " + source, "“" + understood + "” → CG " + (target ? "todos ligados" : "todos desligados"));
+    alfaLearn("“Kor CG” ligando/desligando todos os comandos de gestos por " + source);
+    renderCG(); updateButtons(); renderKorvilBar(); scheduleSave();
+    showCmdResult(understood, "CG total " + (target ? "LIGADO: todos os comandos de gestos" : "DESLIGADO: todos os comandos de gestos") + " • via " + source);
+    toast(target ? "CG total ligado: todos os comandos de gestos." : "CG total desligado.");
+  } else if (cmd.type === "cg-one") {
+    var on = cmd.verb ? cmd.verb === "on" : !state.cg[cmd.key];
+    state.cg[cmd.key] = on;
+    addRecord("Comando " + source, "“" + understood + "” → " + CG_LABEL[cmd.key] + (on ? " ligado" : " desligado"));
+    alfaLearn("“" + cmd.ia + " CG " + CG_LABEL[cmd.key].split(" — ")[0] + "” ligando/desligando só " + CG_LABEL[cmd.key] + " por " + source);
+    renderCG(); updateButtons(); renderKorvilBar(); scheduleSave();
+    showCmdResult(understood, CG_LABEL[cmd.key] + (on ? " LIGADO" : " DESLIGADO") + " • os outros ficam como estavam • via " + source);
+    toast(CG_LABEL[cmd.key] + (on ? " ligado." : " desligado."));
+  } else if (cmd.type === "ia") {
+    var iaOn = cmd.verb === "on";
+    state.iasOn[cmd.name] = iaOn;
+    addRecord("Comando " + source, "“" + understood + "” → " + cmd.name + (iaOn ? " ligada" : " desligada"));
+    alfaLearn("“" + cmd.name + " " + (iaOn ? "ligar" : "desligar") + "” por " + source + ", sem mexer nas outras IAs");
+    renderKorvilBar(); scheduleSave();
+    showCmdResult(understood, cmd.name + (iaOn ? " LIGADA" : " DESLIGADA") + " • as outras IAs ficam como estavam • via " + source);
+    toast(cmd.name + (iaOn ? " ligada." : " desligada."));
+  } else if (cmd.type === "korvil-all") {
+    var kOn = cmd.verb === "on";
+    IAS.forEach(function(ia){ state.iasOn[ia.name] = kOn; });
+    addRecord("Comando " + source, "“" + understood + "” → KORVIL " + (kOn ? "todos ligados" : "todos desligados"));
+    alfaLearn("“KORVIL " + (kOn ? "ligar" : "desligar") + "” todos por " + source);
+    renderKorvilBar(); scheduleSave();
+    showCmdResult(understood, "KORVIL: " + (kOn ? "TODOS LIGADOS" : "TODOS DESLIGADOS") + " • via " + source);
+    toast(kOn ? "KORVIL: todos ligados." : "KORVIL: todos desligados.");
+  }
+  vibrate(60);
+  return true;
+}
+window.__tryCommand = function(text, source){
+  var cmd = parseCommand(text);
+  if (!cmd) return false;
+  return executeCommand(cmd, text, source || "voz");
+};
+
+/* ---------- escuta de comando por voz (K-LONE) ---------- */
+function stopCmdVoice(){
+  if (state.cmdSr) {
+    var sr = state.cmdSr; state.cmdSr = null; state.cmdListening = false;
+    try { sr.onend = null; sr.stop(); } catch(e){}
+  }
+  var b = $("btnCmdVoice");
+  if (b) b.textContent = "🎙 Ligar escuta de comando";
+}
+window.__stopCmdVoice = stopCmdVoice;
+function startCmdVoice(){
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    toast("Este navegador não transcreve voz. Abra no Chrome do celular, ou escreva o comando na caixinha.");
+    return;
+  }
+  stopCmdVoice();
+  try {
+    var sr = new SR();
+    sr.lang = "pt-BR"; sr.continuous = true; sr.interimResults = true;
+    sr.onresult = function(ev){
+      for (var i = ev.resultIndex; i < ev.results.length; i++) {
+        var r = ev.results[i];
+        var heard = r[0].transcript.trim();
+        if (!r.isFinal) {
+          if (heard) showCmdResult(canonicalize(heard), "ouvindo… fale o comando inteiro");
+          continue;
+        }
+        if (!heard) continue;
+        if (!window.__tryCommand(heard, "voz"))
+          showCmdResult(canonicalize(heard),
+            "não é comando de ligar/desligar. Tente: “Kor CG”, “Kor CG CLL”, “Kor CG CGM”, “Kai desligar”.");
+      }
+    };
+    sr.onerror = function(e){
+      if (e && (e.error === "not-allowed" || e.error === "service-not-allowed")) {
+        stopCmdVoice();
+        toast("Microfone bloqueado para comando. Permita o microfone no cadeado do Chrome, uma vez só.");
+      }
+    };
+    sr.onend = function(){
+      if (state.cmdSr === sr && state.cmdListening && !state.sync && !state.recording) {
+        try { sr.start(); } catch(e){}
+      }
+    };
+    state.cmdSr = sr; state.cmdListening = true;
+    sr.start();
+    $("btnCmdVoice").textContent = "■ Parar escuta de comando";
+    showCmdResult("escutando…", "fale: “Kor CG”, “Kor CG CLL” ou “Kor CG CGM”");
+    addRecord("Comando por voz", "escuta ligada (K-LONE interpretando)");
+  } catch(e) {
+    toast("Não consegui ligar a escuta de comando neste navegador.");
+  }
+}
+$("btnCmdVoice").addEventListener("click", function(){
+  if (state.cmdListening) { stopCmdVoice(); toast("Escuta de comando desligada."); }
+  else startCmdVoice();
+});
+function runTypedCommand(){
+  var v = $("cmdInput").value.trim();
+  if (!v) { toast("Escreva o comando primeiro. Ex.: Kor CG CGM"); return; }
+  if (!window.__tryCommand(v, "escrito"))
+    showCmdResult(canonicalize(v),
+      "não entendi como comando. Tente: “Kor CG”, “Kor CG CLL”, “Kor CG CGM”, “Kai ligar”, “K-ONVERSA desligar”.");
+  else $("cmdInput").value = "";
+}
+$("btnCmdSend").addEventListener("click", runTypedCommand);
+$("cmdInput").addEventListener("keydown", function(e){ if (e.key === "Enter") runTypedCommand(); });
+
+/* sincronizar de novo também grava os comandos na leitura labial */
+renderKorvilBar();
+renderAlfa();
+renderCmdStates();
+if (window.LipTest) {
+  window.LipTest.parseCommand = parseCommand;
+  window.LipTest.cmdTokens = cmdTokens;
+}
 </script>
 </body>
 </html>
