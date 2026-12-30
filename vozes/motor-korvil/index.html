@@ -1,0 +1,52 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motor KORVIL — Vozes da K-ONVERSA</title>
+<style>body{font-family:system-ui;background:#05070d;color:#e8f6ff;margin:0;padding:16px}h1{font-size:20px}
+label{display:block;margin:12px 0 4px}input[type=range]{width:100%}select,textarea,button{width:100%;padding:12px;border-radius:10px;border:1px solid #1de9ff;background:#0a1220;color:#fff;font-size:16px}
+button{background:#063b4d;margin-top:10px}.val{color:#1de9ff}</style></head><body>
+<h1>Motor KORVIL — Vozes da K-ONVERSA</h1>
+<p>Sem bip. Sem instalar nada. A voz humana baixa uma vez e fica guardada no aparelho. Mexe numa caixinha de cada vez: muda muito e na hora, e salva automático sozinho.</p>
+<label>IA</label><select id="ia"></select>
+<label>Voz humana base</label><select id="vozKokoro">
+<option value="pf_dora">Feminina brasileira</option>
+<option value="pm_alex">Masculina brasileira 1</option>
+<option value="pm_santa">Masculina brasileira 2</option></select>
+<label>Frase de teste</label><textarea id="frase">Estou ouvindo. Eu sou a K-ONVERSA, a voz do KORVIL. Quer que eu fale de novo?</textarea>
+<div id="caixas"></div>
+<button id="ouvir">Ouvir motor KORVIL</button>
+<button id="aparelho">Ouvir voz do aparelho (comparar)</button>
+<button id="parar">Parar</button>
+<p id="status"></p>
+<script type="module">
+import {falar,falarAparelho,parar} from "./motor.js";
+const IAS=["Kai","Kor","K-ALMA","K-TP","SISTEMA K","K-ONVERSA","ALFA","K-B.D","Ômega","K-LONE","K-EDITOR","KOD"];
+const CAMPOS=[["graveAgudo","Grave ou agudo",-1,1,0],["timbre","Timbre",-1,1,0],["sotaque","Sotaque",-1,1,0],
+["idade","Idade da voz",-1,1,0],["tipo","Tipo de voz",-1,1,0],["velocidade","Velocidade",.3,2.4,1],
+["volume","Volume",0,2,1],["pausas","Pausas",0,2,.35],["ritmo","Ritmo",.4,2,1],
+["emocao","Emoção",-1,1,0],["clareza","Clareza",-1,1,0],["energia","Energia",-1,1,0],
+["suavidade","Suavidade",-1,1,0],["presenca","Presença",-1,1,0],["naturalidade","Naturalidade",-1,1,0]];
+const chave="korvil-motor-korvil-v1";
+let tudo=JSON.parse(localStorage.getItem(chave)||"{}");
+const ia=document.getElementById("ia"); IAS.forEach(n=>ia.add(new Option(n,n)));
+const caixas=document.getElementById("caixas");
+function cfg(){ return tudo[ia.value] ||= {vozKokoro:"pf_dora"}; }
+function salvar(){ localStorage.setItem(chave,JSON.stringify(tudo)); }
+function montar(){
+  const c=cfg(); document.getElementById("vozKokoro").value=c.vozKokoro||"pf_dora";
+  caixas.innerHTML="";
+  for(const [k,nome,min,max,def] of CAMPOS){
+    const l=document.createElement("label"); l.innerHTML=nome+' <span class="val"></span>';
+    const r=document.createElement("input"); r.type="range"; r.min=min; r.max=max; r.step=.01; r.value=c[k]??def;
+    const mostra=()=>l.querySelector(".val").textContent=Number(r.value).toFixed(2);
+    r.oninput=()=>{ c[k]=Number(r.value); salvar(); mostra(); };
+    mostra(); caixas.append(l,r);
+  }
+}
+ia.onchange=montar;
+document.getElementById("vozKokoro").onchange=e=>{cfg().vozKokoro=e.target.value;salvar();};
+const st=t=>document.getElementById("status").textContent=t;
+document.getElementById("ouvir").onclick=()=>falar(document.getElementById("frase").value,cfg(),st);
+document.getElementById("aparelho").onclick=()=>falarAparelho(document.getElementById("frase").value,cfg());
+document.getElementById("parar").onclick=parar;
+montar();
+</script></body></html>
