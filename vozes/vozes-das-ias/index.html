@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vozes das IAs — K-ONVERSA</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#050b14;color:#eef4ff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  header{position:sticky;top:0;background:#050b14ee;border-bottom:2px solid #00e5ff;padding:16px}
+  h1{margin:0 0 4px;font-size:26px}
+  .sub{color:#9fd8ff;margin:0;line-height:1.45}
+  .placar{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .caixa{flex:1 1 100px;background:#0b101c;border:1px solid #00e5ff;border-radius:14px;padding:10px;text-align:center}
+  .caixa b{display:block;font-size:24px}
+  .caixa span{color:#9fd8ff;font-size:13px}
+  #aviso{margin-top:12px;background:#07182b;border:1px solid #00f5d4;border-radius:14px;padding:12px;line-height:1.5}
+  #aviso.alerta{border-color:#ffb703;color:#ffe9b0}
+  main{padding:14px;max-width:760px;margin:0 auto}
+  .ia{background:#0b101c;border:1px solid #173a55;border-radius:16px;padding:12px;margin-bottom:10px}
+  .ia .nome{font-weight:800;font-size:18px}
+  .ia .central{color:#7fa8c9;font-size:13px;margin-top:2px}
+  .botoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  button{border:1px solid #00e5ff;background:#02182e;color:#eef4ff;border-radius:999px;
+         padding:10px 14px;font-size:15px;font-weight:700;cursor:pointer;min-height:44px}
+  button[aria-pressed="true"]{background:linear-gradient(90deg,#762ed0,#00a8c8);border-color:#00f5d4;color:#fff}
+  button.ouvir{border-color:#00f5d4}
+  section.ponte{background:#0b101c;border:1px solid #173a55;border-radius:16px;padding:14px;margin:18px 0}
+  section.ponte h2{margin:0 0 8px;font-size:19px}
+  section.ponte p{color:#c8dcf2;line-height:1.5}
+  textarea{width:100%;min-height:110px;background:#050b14;color:#eef4ff;border:1px solid #00e5ff;border-radius:12px;padding:10px}
+  .limite{color:#9fd8ff;font-size:14px;line-height:1.55;padding:0 14px 28px;max-width:760px;margin:0 auto}
+</style>
+</head>
+<body>
+<header>
+  <h1>Vozes das IAs</h1>
+  <p class="sub">K-ONVERSA · escolha a voz de cada IA: masculina ou feminina.
+     São 26 IAs, metade/metade — <strong>13 masculinas e 13 femininas</strong>.
+     Quem ainda não foi escolhido fica “a escolher”.</p>
+  <div class="placar" aria-live="polite">
+    <div class="caixa"><b id="n-masc">0</b><span>masculinas / 13</span></div>
+    <div class="caixa"><b id="n-fem">0</b><span>femininas / 13</span></div>
+    <div class="caixa"><b id="n-falta">0</b><span>a escolher</span></div>
+  </div>
+  <div id="aviso" aria-live="polite"></div>
+</header>
+
+<main>
+  <div id="lista"></div>
+
+  <section class="ponte">
+    <h2>Salvar para o aplicativo</h2>
+    <p>A escolha fica salva neste aparelho automaticamente. Para o app
+       nativo/configurações lerem a mesma escolha, exporte o JSON abaixo
+       (baixar ou copiar) e importe na ponte do aplicativo; para trazer
+       de volta, cole o JSON e toque em Importar.</p>
+    <div class="botoes">
+      <button type="button" id="exportar">Exportar JSON</button>
+      <button type="button" id="copiar">Copiar JSON</button>
+      <button type="button" id="importar">Importar do texto abaixo</button>
+    </div>
+    <p><textarea id="json" aria-label="Configuração das vozes em JSON" spellcheck="false"></textarea></p>
+  </section>
+</main>
+
+<p class="limite">Limite real: esta página mora no repositório da K-ONVERSA e não
+  muda sozinha as configurações nativas do Android. Quem abre esta tela é o
+  aplicativo KORVIL/K-ONVERSA, pelo botão “Vozes das IAs” nas configurações
+  dele; a prévia usa a voz pt-BR do próprio aparelho quando ela existe.</p>
+
+<script src="vozes-das-ias.js"></script>
+<script>
+(function () {
+  'use strict';
+  var api = window.KORVIL_VOZES_DAS_IAS;
+  var estado = api.carregar();
+  var lista = document.getElementById('lista');
+  var aviso = document.getElementById('aviso');
+  var campoJson = document.getElementById('json');
+  var perfisCentral = {}; // genero atual em vozes/vozes.json, so para mostrar
+
+  function mostrarAviso(texto, alerta) {
+    aviso.textContent = texto;
+    aviso.className = alerta ? 'alerta' : '';
+  }
+
+  function atualizarPlacar() {
+    var c = api.contar(estado);
+    document.getElementById('n-masc').textContent = c.masculinas;
+    document.getElementById('n-fem').textContent = c.femininas;
+    document.getElementById('n-falta').textContent = c.aEscolher;
+    var msgs = api.avisos(estado);
+    mostrarAviso(msgs.join(' '), c.passouMasculinas > 0 || c.passouFemininas > 0);
+    campoJson.value = JSON.stringify(api.paraJSON(estado), null, 2);
+  }
+
+  function desenhar() {
+    lista.innerHTML = '';
+    api.IAS.forEach(function (ia, i) {
+      var caixa = document.createElement('div');
+      caixa.className = 'ia';
+
+      var nome = document.createElement('div');
+      nome.className = 'nome';
+      nome.textContent = (i + 1) + '. ' + ia.nome;
+      caixa.appendChild(nome);
+
+      if (ia.central && perfisCentral[ia.central]) {
+        var central = document.createElement('div');
+        central.className = 'central';
+        central.textContent = 'Perfil atual na Central de Vozes: ' + perfisCentral[ia.central];
+        caixa.appendChild(central);
+      }
+
+      var botoes = document.createElement('div');
+      botoes.className = 'botoes';
+      [['masculina', 'Masculina'], ['feminina', 'Feminina'], [null, 'A escolher']].forEach(function (op) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = op[1];
+        b.setAttribute('aria-pressed', estado[ia.id] === op[0] ? 'true' : 'false');
+        b.addEventListener('click', function () {
+          estado[ia.id] = op[0];
+          api.salvar(estado);
+          desenhar();
+        });
+        botoes.appendChild(b);
+      });
+
+      var ouvir = document.createElement('button');
+      ouvir.type = 'button';
+      ouvir.className = 'ouvir';
+      ouvir.textContent = 'Ouvir prévia';
+      ouvir.addEventListener('click', function () {
+        api.ouvirPrevia(ia, estado[ia.id], function (msg) { mostrarAviso(msg, false); });
+      });
+      botoes.appendChild(ouvir);
+
+      caixa.appendChild(botoes);
+      lista.appendChild(caixa);
+    });
+    atualizarPlacar();
+  }
+
+  document.getElementById('exportar').addEventListener('click', function () {
+    var texto = JSON.stringify(api.paraJSON(estado), null, 2);
+    var url = URL.createObjectURL(new Blob([texto], { type: 'application/json' }));
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'vozes-das-ias.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    mostrarAviso('JSON exportado: vozes-das-ias.json', false);
+  });
+
+  document.getElementById('copiar').addEventListener('click', function () {
+    campoJson.select();
+    var feito = false;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(campoJson.value).then(function () {
+        mostrarAviso('JSON copiado.', false);
+      }, function () { mostrarAviso('Não consegui copiar sozinho: o texto está selecionado, copie na mão.', true); });
+      feito = true;
+    }
+    if (!feito) {
+      try { document.execCommand('copy'); mostrarAviso('JSON copiado.', false); }
+      catch (e) { mostrarAviso('Não consegui copiar sozinho: o texto está selecionado, copie na mão.', true); }
+    }
+  });
+
+  document.getElementById('importar').addEventListener('click', function () {
+    try {
+      estado = api.normalizar(JSON.parse(campoJson.value));
+      api.salvar(estado);
+      desenhar();
+      mostrarAviso('Configuração importada e salva neste aparelho.', false);
+    } catch (e) {
+      mostrarAviso('Esse texto não é um JSON válido das Vozes das IAs; nada foi mudado.', true);
+    }
+  });
+
+  desenhar();
+
+  // Ponte com a Central existente: mostra o genero atual de vozes.json
+  // (sem alterar nada la). Se nao carregar, a tela funciona igual.
+  if (window.fetch) {
+    fetch('../vozes.json', { cache: 'no-store' }).then(function (r) {
+      return r.ok ? r.json() : null;
+    }).then(function (dados) {
+      if (dados && dados.vozes) {
+        Object.keys(dados.vozes).forEach(function (k) {
+          if (dados.vozes[k] && dados.vozes[k].genero) perfisCentral[k] = dados.vozes[k].genero;
+        });
+        desenhar();
+      }
+    }).catch(function () { /* offline: segue sem essa informacao */ });
+  }
+})();
+</script>
+</body>
+</html>
