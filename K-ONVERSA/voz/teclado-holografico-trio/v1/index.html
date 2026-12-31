@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- konversa-trio-teclado v1 postagem 2026-12-31 -->
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K-ONVERSA — Trio de voz do Teclado Holográfico</title>
+<style>body{margin:0;background:#000;color:#dbeafe;font-family:system-ui,sans-serif;padding:20px;text-align:center}h1{color:#38bdf8}button,a.btn{background:#082f49;color:#bae6fd;border:1px solid #38bdf8;border-radius:50%;width:84px;height:84px;font-size:30px;margin:10px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}a{color:#7dd3fc}#txt{min-height:48px;font-size:18px}</style>
+</head><body>
+<h1>Trio de voz — Teclado Holográfico</h1>
+<p>Reutiliza a base da K-ONVERSA (<a href="../../../index.html">K-ONVERSA</a>), sem recriar. Teclado: <a href="https://korvil-app.github.io/sistemak/tecnologia/acessibilidade/teclado-holografico/v4/">Sistema K v4</a></p>
+<button id="mic" title="Microfone: ativar/desativar">🎤</button>
+<button id="spk" title="Alto-falante: falar a resposta">🔊</button>
+<button id="live" title="Telefone ao vivo: conversa direta">📞</button>
+<p id="txt">Toque no microfone e fale. Toque no alto-falante para ouvir. Telefonezinho = ao vivo direto.</p>
+<p><button style="border-radius:12px;width:auto;height:auto;padding:12px 18px;font-size:16px" onclick="baixar()">Baixar completo</button>
+<button style="border-radius:12px;width:auto;height:auto;padding:12px 18px;font-size:16px" onclick="copiar()">Copiar código completo</button></p>
+<script>
+let rec=null,ouvindo=false,aoVivo=false,ultimo='';
+const txt=document.getElementById('txt');
+function falar(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';speechSynthesis.speak(u)}catch(e){}}
+function ouvir(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){txt.textContent='Reconhecimento de voz não liberado neste navegador; no programa do aparelho usa a base K-ONVERSA.';return}
+ rec=new SR();rec.lang='pt-BR';rec.continuous=aoVivo;rec.interimResults=true;
+ rec.onresult=e=>{ultimo=[...e.results].map(r=>r[0].transcript).join(' ');txt.textContent=ultimo;
+   if(e.results[e.results.length-1].isFinal&&aoVivo)falar('Entendi: '+ultimo)};
+ rec.onend=()=>{ouvindo=false};rec.start();ouvindo=true;txt.textContent='Ouvindo… fale.'}
+document.getElementById('mic').onclick=()=>{if(ouvindo&&rec){rec.stop();txt.textContent='Microfone desligado.'}else ouvir()};
+document.getElementById('spk').onclick=()=>falar(ultimo||'K-ONVERSA pronta. Fale pelo microfone.');
+document.getElementById('live').onclick=e=>{aoVivo=!aoVivo;e.target.style.background=aoVivo?'#0369a1':'#082f49';
+ txt.textContent=aoVivo?'Ao vivo direto: fale, eu ouço e respondo.':'Ao vivo desligado.';if(aoVivo&&!ouvindo)ouvir();if(!aoVivo&&rec)rec.stop()};
+function baixar(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>'+document.documentElement.outerHTML],{type:'text/html'}));a.download='konversa-trio-teclado.html';a.click()}
+function copiar(){navigator.clipboard&&navigator.clipboard.writeText('<!doctype html>'+document.documentElement.outerHTML);txt.textContent='Código completo copiado.'}
+</script></body></html>

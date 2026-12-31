@@ -1,0 +1,19 @@
+{
+  "nome": "konversa-trio-teclado",
+  "versao": "v1",
+  "marcador": "konversa-trio-teclado v1 postagem 2026-12-31",
+  "dono": "K-ONVERSA",
+  "local": "K-ONVERSA/voz/teclado-holografico-trio/v1/",
+  "reutiliza": "K-ONVERSA/index.html (base existente, nao recriado)",
+  "trio": [
+    "microfone reconhecimento",
+    "alto-falante",
+    "telefone ao vivo"
+  ],
+  "interligacao": {
+    "sistemak": "tecnologia/acessibilidade/teclado-holografico/v4/",
+    "kor": "gesto/teclado-holografico-ativacao/v2/",
+    "armageddon": "vigilancia/bloqueio-teclado-holografico/v2/"
+  },
+  "teste_moto_g15": "pendente"
+}
