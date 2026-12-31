@@ -1,0 +1,25 @@
+{
+ "repo": "konversa",
+ "data": "2026-12-31",
+ "arquivos": [
+  "2026-12-14/goals-originais/k-onversa-voice-automation-repository/GOAL.md",
+  "bibliotecas-todos-repos-v1/konversa/biblioteca-korvil/README.md",
+  "bibliotecas-todos-repos-v1/konversa/biblioteca-korvil/index.html",
+  "estruturario/biblioteca/01-ias-04-k-onversa.html",
+  "estruturario/biblioteca/06-codigos-comandos-07-codigos-da-k-onversa.html",
+  "konversa-anuncios/anuncios-korvil.js",
+  "konversa-konecta-repo/K-ONVERSA/README.md",
+  "konversa-konecta-repo/K-ONVERSA/algoritmo/README.md",
+  "konversa-konecta-repo/K-ONVERSA/canais/canais.json",
+  "konversa-konecta-repo/K-ONVERSA/contas/README.md",
+  "konversa-konecta-repo/K-ONVERSA/direct/README.md",
+  "konversa-konecta-repo/K-ONVERSA/feed/README.md",
+  "konversa-konecta-repo/konecta/README.md",
+  "konversa-konecta-repo/konecta/algoritmo/README.md",
+  "konversa-konecta-repo/konecta/canais/canais.json",
+  "konversa-konecta-repo/konecta/contas/README.md",
+  "konversa-konecta-repo/konecta/direct/README.md",
+  "konversa-konecta-repo/konecta/feed/README.md",
+  "korvil-pesquisa-combinada-v1/repos/konversa/entregar-voz/entregar.js"
+ ]
+}

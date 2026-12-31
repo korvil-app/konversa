@@ -1,0 +1,11 @@
+{
+ "ia": "konversa",
+ "funcao": "voz",
+ "versao": "v2-frente1-2026-12-31",
+ "base_codigo_aberto": "Kokoro (Apache-2.0) e voz nativa do navegador",
+ "cdn_oficial": "https://cdn.jsdelivr.net/npm/kokoro-js@1/+esm",
+ "offline_principal": "voz nativa do aparelho (speechSynthesis) quando existe + divisao de frases e estimativa de duracao — sem API",
+ "exige_download": "Kokoro: download da biblioteca (CDN) + pesos do modelo de voz na 1a vez (internet; dezenas a centenas de MB conforme quantizacao). Depois cache. Sem download, usa a voz nativa do aparelho (qualidade/idiomas dependem das vozes instaladas); fora do navegador, so frases/duracao executam.",
+ "teste": "node teste-offline.mjs",
+ "api": "so agrega; nenhuma chave neste pacote"
+}
