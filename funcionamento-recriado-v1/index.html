@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K-ONVERSA — Voz, chamada e comunidade</title><style>*{box-sizing:border-box}body{margin:0;background:#050510;color:#eef;font-family:system-ui,Arial,sans-serif;padding:16px;max-width:860px;margin:auto}
+h1{font-size:22px}h2{font-size:17px;margin-top:26px}.card{background:#101024;border:1px solid #00ff5e;border-radius:16px;padding:14px;margin:10px 0}
+button{background:#00ff5e;color:#000;border:0;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer;margin:4px}
+button.sec{background:#1c1c38;color:#eef;border:1px solid #00ff5e}input,textarea,select{width:100%;background:#0a0a1c;color:#eef;border:1px solid #444;border-radius:10px;padding:10px;margin:5px 0}
+small{color:#aab}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tabs button{opacity:.55}.tabs button.on{opacity:1}
+details{background:#101024;border:1px solid #333;border-radius:14px;padding:12px;margin:8px 0}summary{cursor:pointer;font-weight:700}
+.switch{float:right}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#00ff5e;color:#000;padding:10px 18px;border-radius:99px;font-weight:700;display:none}
+img.logo{width:54px;height:54px;object-fit:contain;vertical-align:middle}video,canvas,img.prev{max-width:100%;border-radius:14px;background:#000}
+.orb{width:150px;height:150px;border-radius:50%;margin:20px auto;background:radial-gradient(circle at 35% 35%,#fff,#00ff5e 45%,#000);animation:p 2s infinite alternate}
+@keyframes p{from{transform:scale(.94)}to{transform:scale(1.05)}}.bar{height:14px;background:#222;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#00ff5e}
+a{color:#00ff5e}</style></head><body>
+<img class="logo" src="../icon.svg" onerror="this.remove()" alt=""> <b>K-ONVERSA — Voz, chamada e comunidade</b>
+<p><small>Funcionamento recriado de forma original para o KORVIL, grátis e no navegador, sem chave paga. Limites reais no README desta pasta.</small></p>
+<h2>Som e vozes</h2><label>Língua falada <select id="lang"><option>pt-BR</option><option>pt-PT</option><option>en-US</option><option>es-ES</option><option>de-DE</option><option>fr-FR</option><option>it-IT</option><option>ja-JP</option><option>ko-KR</option><option>zh-CN</option><option>ru-RU</option><option>id-ID</option></select></label>
+<div class="tabs row"><button data-t="f" class="on">Feminino</button><button data-t="m">Masculino</button><button data-t="minha">Minha</button></div><div id="vozes"></div>
+<h2>Criar voz</h2><div class="row"><button onclick="show('design')">Design de voz</button><button class="sec" onclick="show('clone')">Clonar voz</button></div>
+<div id="design" class="card" style="display:none"><b>Descreva a voz</b>
+<textarea id="desc" maxlength="500" placeholder="Ex.: homem, de 31 anos, com voz sutil, sábio"></textarea><small id="cnt">0/500 — mínimo 20</small>
+<div id="presets" class="row"></div><button class="sec" onclick="shuffle()">Embaralhar ideias</button>
+<textarea id="prev" maxlength="600">Olá! Sou a sua nova voz personalizada. Escreva algo para eu falar.</textarea>
+<button class="sec" onclick="genText()">Gerar texto</button> <button onclick="genVoice()">Gerar e ouvir</button>
+<button onclick="saveDesign()">Salvar voz</button></div>
+<div id="clone" class="card" style="display:none"><b>Leia em voz alta, em lugar tranquilo, com a sua própria voz:</b>
+<p>“Hoje eu vou testar a minha voz com calma, falando natural, no meu tom e no meu ritmo, para ela ficar guardada do meu jeito.”</p>
+<button id="rec">Segure para gravar</button><small>Solte para terminar. Mínimo 3 segundos.</small><div id="cloneOut"></div></div>
+<h2>Chamada de voz</h2><div class="card"><div class="orb"></div><div id="timer" style="text-align:center">00:00</div>
+<div class="row" style="justify-content:center"><button onclick="callStart()">Ligar</button><button class="sec" onclick="callStop()">Desligar</button>
+<button class="sec" onclick="toast('Microfone '+(mic=!mic?'ligado':'desligado'))">Microfone</button>
+<button class="sec" onclick="location.href='https://korvil-app.github.io/kor/funcionamento-recriado-v1/'">Câmera (K-O.R)</button></div></div>
+<h2>Comunidade de criações</h2><div class="tabs row"><button class="on">Destaques</button><button>Imagens</button><button>Vídeos</button><button>Desenvolvimento web</button></div>
+<input id="criacao" placeholder="Descreva sua criação para publicar aqui (fica no aparelho)"><button onclick="addCriacao()">Publicar</button><div id="comunidade"></div><div class="toast" id="toast"></div>
+<script>const $=id=>document.getElementById(id);function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){localStorage.setItem(k,JSON.stringify(v))}};
+let tab='f',mic=true,voices=[];
+const personas={f:[['Alma Serena','suave e acolhedora',1.15,.95],['Conversadora Viva','alegre e natural',1.25,1.05],['Narradora Épica','poderosa e clara',.95,.9],['Amiga Doce','jovem e gentil',1.35,1.0]],
+m:[['Kai Sábio','homem de 31 anos, voz sutil e sábia',.85,.92],['Locutor Nobre','grave e claro',.75,.95],['Detetive Calmo','baixo e direto',.7,.88],['Professor Paciente','calmo e didático',.9,.9]]};
+function loadVoices(){voices=speechSynthesis.getVoices();render()}
+speechSynthesis.onvoiceschanged=loadVoices;
+function speak(t,pitch=1,rate=1){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=$('lang').value;u.pitch=pitch;u.rate=rate;
+const v=voices.find(v=>v.lang.startsWith(u.lang.slice(0,2)));if(v)u.voice=v;speechSynthesis.speak(u)}
+function render(){const el=$('vozes');el.innerHTML='';
+ if(tab==='minha'){const mine=store.get('korvil-vozes-minhas',[]);
+  if(!mine.length)el.innerHTML='<div class="card">Sem vozes personalizadas. Toque em Criar voz abaixo.</div>';
+  mine.forEach((v,i)=>{const d=document.createElement('div');d.className='card';
+   d.innerHTML=`<b>${v.nome}</b> 🔒 Privado · ${v.tipo} · ${v.data} <button>Ouvir</button> <button class="sec">Renomear</button> <button class="sec">Excluir</button>`;
+   const b=d.querySelectorAll('button');
+   b[0].onclick=()=>{if(v.audio){new Audio(v.audio).play()}else speak($('prev').value,v.pitch,v.rate);store.set('korvil-voz-atual',v.nome);toast('Voz atual: '+v.nome)};
+   b[1].onclick=()=>{const n=prompt('Novo nome (até 50)',v.nome);if(n){v.nome=n.slice(0,50);store.set('korvil-vozes-minhas',mine);render()}};
+   b[2].onclick=()=>{mine.splice(i,1);store.set('korvil-vozes-minhas',mine);render()};el.appendChild(d)});return}
+ personas[tab].forEach(p=>{const d=document.createElement('div');d.className='card';d.innerHTML=`<b>${p[0]}</b> — ${p[1]} <button>Ouvir e escolher</button>`;
+  d.querySelector('button').onclick=()=>{speak('Olá, Criador. Eu sou '+p[0]+'.',p[2],p[3]);store.set('korvil-voz-atual',p[0]);toast('Voz atual: '+p[0])};el.appendChild(d)})}
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));render()});
+function show(id){$('design').style.display=id==='design'?'block':'none';$('clone').style.display=id==='clone'?'block':'none'}
+const ideias=['Idealista fervoroso, jovem e enérgico','Comandante severo, voz firme e pausada','Contador de histórias caloroso e lento','Locutor do horário nobre, claro e confiante','Detetive rabugento, baixo e direto','Matriarca cansada, suave e sábia','Compartilhadora energética, alegre e rápida','Heroína trágica, intensa e emocionante'];
+function shuffle(){$('presets').innerHTML='';[...ideias].sort(()=>Math.random()-.5).slice(0,5).forEach(t=>{const b=document.createElement('button');b.className='sec';b.textContent=t;b.onclick=()=>{$('desc').value=t;count()};$('presets').appendChild(b)})}
+function count(){$('cnt').textContent=$('desc').value.length+'/500 — mínimo 20';$('cnt').style.color=$('desc').value.length<20?'#f66':'#aab'}
+$('desc').oninput=count;shuffle();count();
+function genText(){$('prev').value='Respira fundo. Nem toda tempestade exige resposta; às vezes, o silêncio também é sabedoria.'}
+function params(){let h=0;for(const c of $('desc').value)h=(h*31+c.charCodeAt(0))%997;return{pitch:.7+(h%70)/100,rate:.85+(h%30)/100}}
+function genVoice(){if($('desc').value.length<20)return toast('Descreva com pelo menos 20 caracteres');const p=params();speak($('prev').value,p.pitch,p.rate);toast('Voz criada com sucesso')}
+function saveDesign(){if($('desc').value.length<20)return toast('Descreva com pelo menos 20 caracteres');const mine=store.get('korvil-vozes-minhas',[]);const p=params();
+ mine.push({nome:'Minha voz design '+(mine.length+1),tipo:'Design',data:new Date().toISOString().slice(0,10),pitch:p.pitch,rate:p.rate,desc:$('desc').value});
+ store.set('korvil-vozes-minhas',mine);toast('Voz guardada com sucesso');tab='minha';render()}
+let mr,chunks,t0;const rec=$('rec');
+rec.onpointerdown=async()=>{try{const s=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];mr=new MediaRecorder(s);
+ mr.ondataavailable=e=>chunks.push(e.data);mr.onstop=()=>{s.getTracks().forEach(t=>t.stop());
+  if(Date.now()-t0<3000)return toast('Gravação muito curta: pelo menos 3 segundos');
+  const r=new FileReader();r.onload=()=>{const mine=store.get('korvil-vozes-minhas',[]);
+   mine.push({nome:'Minha voz clonada '+(mine.length+1),tipo:'Voz',data:new Date().toISOString().slice(0,10),audio:r.result});
+   store.set('korvil-vozes-minhas',mine);$('cloneOut').innerHTML='Voz criada com sucesso.';toast('Voz criada com sucesso')};
+  r.readAsDataURL(new Blob(chunks,{type:mr.mimeType}))};t0=Date.now();mr.start();rec.textContent='Gravando... solte para terminar'}
+ catch(e){toast('Permita o microfone para clonar')}};
+rec.onpointerup=()=>{if(mr&&mr.state==='recording')mr.stop();rec.textContent='Segure para gravar'};
+let callInt,sec=0;function callStart(){sec=0;clearInterval(callInt);callInt=setInterval(()=>{sec++;$('timer').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')},1000);speak('Ligando. Estou ouvindo, Criador.')}
+function callStop(){clearInterval(callInt);speechSynthesis.cancel();toast('Chamada encerrada')}
+function renderCom(){const c=store.get('korvil-comunidade',[]);$('comunidade').innerHTML=c.map(x=>`<div class="card">${x}</div>`).join('')||'<small>Nenhuma criação ainda.</small>'}
+function addCriacao(){if(!$('criacao').value.trim())return;const c=store.get('korvil-comunidade',[]);c.unshift($('criacao').value);store.set('korvil-comunidade',c);$('criacao').value='';renderCom()}
+loadVoices();renderCom();</script></body></html>
